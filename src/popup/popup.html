@@ -28,7 +28,7 @@
         <p class="eyebrow">Syncing</p>
         <h1 id="workTitle">—</h1>
         <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="meter"><i id="meterFill"></i></div>
-        <p class="note" id="workStage">Waiting for the helper…</p>
+        <p class="note" id="workStage">Starting…</p>
       </section>
 
       <section class="stage" id="stageReady" hidden>
@@ -49,11 +49,11 @@
       </section>
 
       <section class="stage" id="stageHelper" hidden>
-        <p class="eyebrow">Helper not running</p>
-        <h1>Start the helper on this computer</h1>
+        <p class="eyebrow">Offline</p>
+        <h1>Can't reach the sync server</h1>
         <p class="note">
-          Ayah Sync does its listening in a small helper app. Open <b>run.bat</b> in the
-          <b>server</b> folder and leave its window open, then check again.
+          Check your internet connection and try again. If you run the helper on your own
+          computer, open <b>run.bat</b> in the <b>server</b> folder and leave it open.
         </p>
         <button class="primary" id="retryBtn">Check again</button>
       </section>

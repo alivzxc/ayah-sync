@@ -776,6 +776,7 @@ function tlTick() {
   // timeline no longer describes what is playing.
   if (location.href !== lastHref) {
     if (videoKey(location.href) !== videoKey(lastHref)) {
+      stopStreaming();
       clearTimeline();
       hideCard();
       helloTimeline();
@@ -800,6 +801,13 @@ function tlTick() {
   const i = ayahIndexAt(t);
   els.fill.style.width = els.head.style.left = `${Math.min(100, (v.currentTime / tl.duration) * 100)}%`;
 
+  if (i < 0 && tl.partial && tl.ayahs[0].t0 - t > 1) {
+    if (tlIdx !== -4) {
+      tlIdx = -4;
+      setStatus('Listening… the verses show up a few seconds behind the first time.', 'wait');
+    }
+    return;
+  }
   if (i < 0) {
     // Before the first ayah: show what is coming.
     const first = tl.ayahs[0];
@@ -809,6 +817,15 @@ function tlTick() {
     return;
   }
   const a = tl.ayahs[i];
+  // Streaming sync: past what has been heard so far, say so instead of
+  // leaving the last known ayah up.
+  if (tl.partial && t > a.t1 + 1.5 && !(tl.ayahs[i + 1] && tl.ayahs[i + 1].t0 - t < 1)) {
+    if (tlIdx !== -4) {
+      tlIdx = -4;
+      setStatus('Listening… the verses show up a few seconds behind the first time.', 'wait');
+    }
+    return;
+  }
   renderAyah(a, tl.ayahs[i + 1] || null);
   tlIdx = i;
 
@@ -916,18 +933,166 @@ const LIVE_STATUS = {
   stopped: 'Stopped.',
 };
 
+// ========================================================= cloud streaming
+// When the cloud helper can't download a video itself, we send it the audio
+// the video is playing, in ~15 s pieces tagged with the video time of their
+// first sample. A pause, seek or ad ends the current *segment*; playback that
+// carries on smoothly continues it.
+const PIECE_S = 15;
+const FIRST_PIECE_S = 12; // a little sooner for the very first result
+const OUT_SR = 16000;
+let cap = null;
+
+function startStreaming(duration) {
+  if (cap) return;
+  const v = findVideo();
+  if (!v) return setStatus('No video found on this page.', 'err');
+  let stream;
+  try {
+    stream = v.captureStream();
+  } catch {
+    return setStatus('This site does not let extensions hear its video. Use the local helper instead.', 'err');
+  }
+  cap = { v, duration, stream, ctx: null, seg: null, segN: 0, segT0: 0, segSamples: 0, buf: [], bufLen: 0, bufT0: 0, pos: 0, pieces: 0 };
+  // YouTube swaps the audio track when an ad starts or ends (and on some
+  // seeks): re-attach to whichever track is current.
+  const hook = () => {
+    if (!cap) return;
+    const tracks = stream.getAudioTracks().filter((t) => t.readyState === 'live');
+    if (!tracks.length) return;
+    if (!cap.ctx) {
+      const ctx = new AudioContext();
+      const proc = ctx.createScriptProcessor(4096, 1, 1);
+      proc.onaudioprocess = (e) => onCapturedBlock(e.inputBuffer);
+      proc.connect(ctx.destination); // writes silence: the page's own audio is untouched
+      cap.ctx = ctx;
+      cap.proc = proc;
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+        setTimeout(() => {
+          if (cap?.ctx?.state === 'suspended') {
+            setStatus('Click this card to start syncing.', 'wait');
+            host?.addEventListener('pointerdown', () => cap?.ctx?.resume(), { once: true });
+          }
+        }, 800);
+      }
+    }
+    if (cap.trackId === tracks[0].id) return;
+    try {
+      cap.src?.disconnect();
+    } catch {}
+    cap.src = cap.ctx.createMediaStreamSource(new MediaStream([tracks[0]]));
+    cap.src.connect(cap.proc);
+    cap.trackId = tracks[0].id;
+    tracks[0].addEventListener('ended', hook, { once: true });
+  };
+  stream.addEventListener('removetrack', hook);
+  stream.addEventListener('addtrack', hook);
+  hook();
+}
+
+function stopStreaming() {
+  if (!cap) return;
+  flushPiece(true);
+  try {
+    cap.ctx?.close();
+  } catch {}
+  cap = null;
+}
+
+function isAdPlaying() {
+  return !!document.querySelector('.ad-showing, .ad-interrupting');
+}
+
+function onCapturedBlock(buf) {
+  if (!cap) return;
+  const v = cap.v;
+  const inRate = buf.sampleRate;
+  const data = buf.getChannelData(0);
+  const blockS = data.length / inRate;
+  if (v.paused || v.seeking || v.ended || isAdPlaying() || !isConnectedVideo(v)) {
+    flushPiece(true);
+    cap.seg = null;
+    return;
+  }
+  // The block just captured ends at about the video's current position.
+  const t0 = v.currentTime - blockS;
+  const expected = cap.segT0 + cap.segSamples / OUT_SR;
+  if (!cap.seg || Math.abs(t0 - expected) > 0.6) {
+    flushPiece(true);
+    cap.seg = `s${cap.segN++}`;
+    cap.segT0 = Math.max(0, t0);
+    cap.segSamples = 0;
+    cap.pos = 0;
+  }
+  // Resample to 16 kHz (linear) as 16-bit samples.
+  const step = inRate / OUT_SR;
+  const out = new Int16Array(Math.ceil((data.length - cap.pos) / step));
+  let k = 0;
+  for (let x = cap.pos; x < data.length - 1; x += step) {
+    const i = Math.floor(x);
+    const f = x - i;
+    const s = data[i] * (1 - f) + data[i + 1] * f;
+    out[k++] = Math.max(-32768, Math.min(32767, Math.round(s * 32767)));
+  }
+  cap.pos = Math.max(0, cap.pos + k * step - data.length);
+  if (!cap.bufLen) cap.bufT0 = cap.segT0 + cap.segSamples / OUT_SR;
+  cap.buf.push(out.subarray(0, k));
+  cap.bufLen += k;
+  cap.segSamples += k;
+  const target = (cap.pieces ? PIECE_S : FIRST_PIECE_S) * OUT_SR;
+  if (cap.bufLen >= target) flushPiece(false);
+}
+
+function isConnectedVideo(v) {
+  return v.isConnected && (!cap.duration || Math.abs(v.duration - cap.duration) <= 5);
+}
+
+function flushPiece(final) {
+  if (!cap || !cap.bufLen || !cap.seg) return;
+  if (final && cap.bufLen < OUT_SR * 1.5) {
+    // Too short to recognise anything: drop it.
+    cap.buf = [];
+    cap.bufLen = 0;
+    return;
+  }
+  const pcm = new Int16Array(cap.bufLen);
+  let o = 0;
+  for (const b of cap.buf) {
+    pcm.set(b, o);
+    o += b.length;
+  }
+  cap.buf = [];
+  cap.bufLen = 0;
+  cap.pieces++;
+  const bytes = new Uint8Array(pcm.buffer);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  chrome.runtime
+    .sendMessage({ type: 'STREAM_PIECE', seg: cap.seg, t0: +cap.bufT0.toFixed(3), final, pcm: btoa(bin) })
+    .catch(() => {});
+}
+
 // ================================================================== messages
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (msg?.type === 'TL_MEDIA') {
     const v = findVideo();
-    sendResponse({ src: v ? v.currentSrc || v.src || '' : '', duration: v ? v.duration : 0 });
+    sendResponse({ src: v ? v.currentSrc || v.src || '' : '', duration: v ? v.duration : 0, ad: isAdPlaying() });
     return;
   }
   switch (msg?.type) {
     case 'TL_LOAD':
       loadTimeline(msg.timeline);
+      if (msg.timeline && !msg.timeline.partial) stopStreaming();
+      break;
+    case 'STREAM_START':
+      startStreaming(msg.duration);
+      break;
+    case 'STREAM_STOP':
+      stopStreaming();
       break;
     case 'TL_CLEAR':
+      stopStreaming();
       clearTimeline();
       hideCard();
       break;

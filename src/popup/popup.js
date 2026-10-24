@@ -10,13 +10,14 @@ const stages = {
 };
 
 const STAGE_TEXT = {
-  queued: 'Waiting for the helper…',
+  queued: 'Starting…',
+  listening: 'Listening to the video… keep it playing.',
   download: 'Fetching the audio…',
   transcribe: 'Recognising the recitation…',
   align: 'Timing every word…',
 };
 // How much of the bar each stage owns.
-const STAGE_SPAN = { queued: [0, 0.03], download: [0.03, 0.15], transcribe: [0.15, 0.85], align: [0.85, 1] };
+const STAGE_SPAN = { queued: [0, 0.03], listening: [0.03, 0.1], download: [0.03, 0.15], transcribe: [0.15, 0.85], align: [0.85, 1] };
 
 const PREVIEW = {
   uthmani: ['بِسْمِ', 'ٱللَّهِ', 'ٱلرَّحْمَٰنِ', 'ٱلرَّحِيمِ'],
@@ -64,8 +65,13 @@ function render() {
   // Helper status (top right)
   const h = $('helper');
   h.className = `helper ${helper == null ? '' : helper.ok ? 'on' : 'off'}`;
-  $('helperText').textContent = helper == null ? 'Checking…' : helper.ok ? 'Helper on' : 'Helper off';
-  h.title = helper?.ok ? `${helper.model || ''} · ${helper.device === 'cuda' ? 'GPU' : 'CPU'}` : '';
+  $('helperText').textContent =
+    helper == null ? 'Checking…' : !helper.ok ? 'Offline' : helper.cloud ? 'Cloud' : 'Helper on';
+  h.title = helper?.ok
+    ? helper.cloud
+      ? 'Syncing on the Ayah Sync server'
+      : `On this computer · ${helper.model || ''} · ${helper.device === 'cuda' ? 'GPU' : 'CPU'}`
+    : '';
 
   if (!state) return;
   const sync = state.sync || { status: 'idle' };
@@ -117,8 +123,9 @@ function render() {
       li.append(left, right);
       list.append(li);
     }
-    $('readyNote').textContent =
-      `${s.ayahs} ayah${s.ayahs === 1 ? '' : 's'}, every word timed. The card on the page follows the video.`;
+    $('readyNote').textContent = sync.partial
+      ? `${s.ayahs} ayah${s.ayahs === 1 ? '' : 's'} so far. Keep the video playing and the rest syncs as it goes.`
+      : `${s.ayahs} ayah${s.ayahs === 1 ? '' : 's'}, every word timed. The card on the page follows the video.`;
     return;
   }
 

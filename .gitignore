@@ -1,6 +1,7 @@
 # dependencies and build output
 node_modules/
 dist/
+dist-test/
 release/
 
 # helper: Python environment, downloaded audio and saved timelines

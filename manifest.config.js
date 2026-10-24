@@ -1,12 +1,15 @@
 import { defineManifest } from '@crxjs/vite-plugin';
 import pkg from './package.json' with { type: 'json' };
 
+// Test builds can point at a stand-in server (server/cloud_local.py).
+const CLOUD = process.env.VITE_CLOUD_URL || 'https://alivzxc--ayah-sync-api.modal.run';
+
 export default defineManifest({
   manifest_version: 3,
   name: 'Ayah Sync',
   version: pkg.version,
   description:
-    'Follows Quran recitation videos word by word and shows the translation. Needs the Ayah Sync helper running on your computer.',
+    'Follows Quran recitation videos word by word, with the translation underneath.',
   icons: {
     16: 'icons/icon16.png',
     48: 'icons/icon48.png',
@@ -21,11 +24,13 @@ export default defineManifest({
     type: 'module',
   },
   permissions: ['tabCapture', 'activeTab', 'offscreen', 'storage', 'scripting'],
+  // The hosted sync server (cloud/app.py).
+  host_permissions: [`${CLOUD}/*`],
   // The offscreen document streams captured audio to the local recognition
   // server over a WebSocket; allow only that connection.
   content_security_policy: {
     extension_pages:
-      "script-src 'self'; object-src 'self'; connect-src 'self' ws://127.0.0.1:8790 ws://localhost:8790",
+      `script-src 'self'; object-src 'self'; connect-src 'self' ws://127.0.0.1:8790 ws://localhost:8790 ${CLOUD}`,
   },
   content_scripts: [
     {

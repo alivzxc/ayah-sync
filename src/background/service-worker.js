@@ -32,6 +32,8 @@ const state = {
 };
 
 const HELPER_URL = 'ws://127.0.0.1:8790';
+// The hosted helper (cloud/app.py), used when no local helper is running.
+const CLOUD_URL = import.meta.env.VITE_CLOUD_URL || 'https://alivzxc--ayah-sync-api.modal.run';
 const trCache = {}; // lang -> Promise<{ref: text}>
 const HELPER_DOWN = 'The helper is not running. Open run.bat in the server folder, then try again.';
 
@@ -44,7 +46,7 @@ const restored = chrome.storage.session
   .then((r) => {
     if (r?.qltState) Object.assign(state, r.qltState);
     // A sync that was mid-flight when the worker was recycled lost its socket.
-    if (state.sync?.status === 'working') {
+    if (state.sync?.status === 'working' && state.sync.mode !== 'cloud') {
       state.sync = { ...state.sync, status: 'error', error: 'The sync was interrupted. Try again.' };
     }
   })
@@ -148,7 +150,8 @@ function videoKey(href) {
 }
 
 const STAGE_TEXT = {
-  queued: 'Waiting for the helper…',
+  queued: 'Starting…',
+  listening: 'Listening to the video…',
   download: 'Fetching the audio…',
   transcribe: 'Recognising the recitation…',
   align: 'Timing every word…',
@@ -198,17 +201,168 @@ function summarize(timeline) {
 
 const IDLE_SYNC = { status: 'idle', tabId: null, key: null, stage: null, pct: 0, summary: null, error: null };
 
-async function startSync(force = false) {
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+// --- Cloud sync ----------------------------------------------------------------
+async function installId() {
+  const r = await chrome.storage.local.get('qltInstall').catch(() => ({}));
+  if (r.qltInstall) return r.qltInstall;
+  const id = crypto.randomUUID();
+  await chrome.storage.local.set({ qltInstall: id }).catch(() => {});
+  return id;
+}
+
+async function cloudHealth(timeoutMs = 4000) {
+  try {
+    const r = await fetch(`${CLOUD_URL}/v1/health`, { signal: AbortSignal.timeout(timeoutMs) });
+    const d = await r.json();
+    return d.ok ? { ok: true, cloud: true, model: d.model, device: 'cloud' } : null;
+  } catch {
+    return null;
+  }
+}
+
+async function cloudPost(path, body, isJson = true) {
+  const r = await fetch(`${CLOUD_URL}${path}`, {
+    method: 'POST',
+    headers: { 'Content-Type': isJson ? 'application/json' : 'application/octet-stream' },
+    body: isJson ? JSON.stringify(body) : body,
+    signal: AbortSignal.timeout(120000),
+  });
+  let d = {};
+  try {
+    d = await r.json();
+  } catch {}
+  if (!r.ok || d.error) throw new Error(d.error || `The sync server answered ${r.status}. Try again in a minute.`);
+  return d;
+}
+
+let streamQueue = [];
+let streamBusy = false;
+
+/** Hand a timeline (complete or so far) to the tab and remember it. */
+async function deliver(tabId, key, timeline, complete, duration) {
+  const tl = { ...timeline, duration: duration || timeline.duration, partial: !complete };
+  await chrome.storage.session.set({ [`qltTL_${tabId}`]: { key, timeline: tl } }).catch(() => {});
+  if (tl.ayahs?.length) {
+    state.sync = {
+      ...state.sync,
+      status: 'ready',
+      pct: complete ? 1 : state.sync.pct,
+      summary: summarize(tl),
+      partial: !complete,
+    };
+    tellCard(tabId, { type: 'TL_LOAD', timeline: tl });
+  }
+  if (complete) {
+    state.stream = null;
+    state.sync.mode = 'local';
+    tellCard(tabId, { type: 'STREAM_STOP' });
+  }
+  flushState();
+}
+
+async function startCloudSync(tab, key, force) {
+  // The video's length identifies it (and ads have their own). Wait out an ad.
+  let duration = 0;
+  for (let i = 0; i < 120; i++) {
+    let m = null;
+    try {
+      m = await chrome.tabs.sendMessage(tab.id, { type: 'TL_MEDIA' });
+    } catch {}
+    if (state.sync.tabId !== tab.id || state.sync.status !== 'working') return;
+    if (!m?.ad && m?.duration > 0 && isFinite(m.duration)) {
+      duration = m.duration;
+      break;
+    }
+    if (m?.ad && !state.sync.waitingAd) {
+      state.sync.waitingAd = true;
+      tellCard(tab.id, { type: 'TL_PROGRESS', text: 'Waiting for the ad to finish…' });
+    }
+    if (!m?.ad && i >= 20) break; // no playable video showed up
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+  const fail = (error) => {
+    state.sync = { ...state.sync, status: 'error', error };
+    state.stream = null;
+    flushState();
+    tellCard(tab.id, { type: 'TL_PROGRESS', text: error, error: true });
+    tellCard(tab.id, { type: 'STREAM_STOP' });
+  };
+  if (!duration || !isFinite(duration)) {
+    return fail(state.sync.waitingAd ? 'The ad is still playing. Press Sync again once the video starts.' : 'Start the video playing, then press Sync.');
+  }
+  let d;
+  try {
+    d = await cloudPost('/v1/start', { key, url: tab.url, duration, install: await installId(), force });
+  } catch (err) {
+    return fail(err.message || 'Could not reach the sync server.');
+  }
+  if (d.complete) return deliver(tab.id, key, d.timeline, true, duration);
+  state.sync = { ...state.sync, mode: 'cloud', stage: 'listening' };
+  state.stream = { tabId: tab.id, session: d.session, key, duration };
+  streamQueue = [];
+  flushState();
+  tellCard(tab.id, { type: 'TL_PROGRESS', text: 'Listening… keep the video playing.' });
+  if (d.timeline?.ayahs?.length) deliver(tab.id, key, d.timeline, false, duration);
+  tellCard(tab.id, { type: 'STREAM_START', duration });
+}
+
+async function onStreamPiece(tabId, msg) {
+  await restored;
+  const st = state.stream;
+  if (!st || tabId == null || st.tabId !== tabId) return;
+  streamQueue.push(msg);
+  if (streamQueue.length > 6) streamQueue.splice(0, streamQueue.length - 6); // fell behind: newest matter most
+  if (streamBusy) return;
+  streamBusy = true;
+  try {
+    while (streamQueue.length && state.stream === st) {
+      const p = streamQueue.shift();
+      const bin = atob(p.pcm);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const q = `session=${st.session}&seg=${encodeURIComponent(p.seg)}&t0=${p.t0}&final=${p.final ? 1 : 0}`;
+      let d;
+      try {
+        d = await cloudPost(`/v1/piece?${q}`, bytes, false);
+      } catch (err) {
+        if (/expired|limit|longer|more audio/i.test(err.message)) {
+          state.stream = null;
+          state.sync = { ...state.sync, status: state.sync.summary ? 'ready' : 'error', error: err.message };
+          flushState();
+          tellCard(tabId, { type: 'STREAM_STOP' });
+          if (!state.sync.summary) tellCard(tabId, { type: 'TL_PROGRESS', text: err.message, error: true });
+          break;
+        }
+        continue; // a network blip: skip this piece, keep going
+      }
+      if (state.stream !== st) break;
+      await deliver(tabId, st.key, d.timeline || { ayahs: [] }, !!d.complete, st.duration);
+    }
+  } finally {
+    streamBusy = false;
+  }
+}
+
+// Lets the automated tests start a sync without clicking the popup.
+self.qltStartSync = (force, tab) => startSync(force, tab);
+
+async function startSync(force = false, testTab = null) {
+  const [tab] = testTab ? [testTab] : await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab?.id || !/^https?:/.test(tab.url || '')) {
     state.sync = { ...IDLE_SYNC, status: 'error', error: 'Open a page with a video first.' };
     return flushState();
   }
   if (state.capturing) await teardown(); // one mode at a time
+  if (state.stream) tellCard(state.stream.tabId, { type: 'STREAM_STOP' });
+  state.stream = null;
   const key = videoKey(tab.url);
   state.sync = { ...IDLE_SYNC, status: 'working', tabId: tab.id, key, stage: 'queued' };
   flushState();
   tellCard(tab.id, { type: 'TL_PROGRESS', text: STAGE_TEXT.queued });
+
+  // A helper running on this computer is used first (free, private); otherwise
+  // the hosted one.
+  if (!(await pingHelper(700)).ok) return startCloudSync(tab, key, force);
 
   // The page's own link to the video file: the helper's fallback when it can't
   // download from the page address (Instagram / TikTok often need a login).
@@ -269,6 +423,8 @@ async function startSync(force = false) {
 
 async function clearSync(tabId) {
   const id = tabId ?? state.sync.tabId;
+  if (state.stream) tellCard(state.stream.tabId, { type: 'STREAM_STOP' });
+  state.stream = null;
   if (id != null) {
     await chrome.storage.session.remove(`qltTL_${id}`).catch(() => {});
     tellCard(id, { type: 'TL_CLEAR' });
@@ -431,8 +587,16 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       return true;
 
     case 'PING_HELPER':
-      pingHelper().then(sendResponse);
+      (async () => {
+        const local = await pingHelper(800);
+        if (local.ok) return sendResponse(local);
+        sendResponse((await cloudHealth()) || { ok: false });
+      })();
       return true;
+
+    case 'STREAM_PIECE':
+      onStreamPiece(sender?.tab?.id, msg);
+      return false;
 
     case 'SYNC_START':
       startSync(!!msg.force);
@@ -574,6 +738,7 @@ chrome.windows.onFocusChanged.addListener(async (winId) => {
 chrome.tabs.onRemoved.addListener((tabId) => {
   if (state.capturing && tabId === state.tabId) stopCapture();
   chrome.storage.session.remove(`qltTL_${tabId}`).catch(() => {});
+  if (state.stream?.tabId === tabId) state.stream = null;
   if (state.sync.tabId === tabId) {
     state.sync = { ...IDLE_SYNC };
     flushState();
