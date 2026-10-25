@@ -67,7 +67,7 @@ gpu_image = (
     .add_local_file(ROOT / "server/ctc_align.py", "/root/server/ctc_align.py")
     .add_local_file(ROOT / "server/quran_matcher.py", "/root/server/quran_matcher.py")
     .add_local_file(ROOT / "server/engine.py", "/root/server/engine.py")
-    .add_local_dir(ROOT / "src/data", "/src/data")
+    .add_local_dir(ROOT / "src/data", "/root/src/data")
 )
 fetch_image = (
     modal.Image.debian_slim(python_version="3.12")
@@ -150,6 +150,11 @@ class Syncer:
         audio = audio[need - first:]
         e = self.engine
         stream.add_piece(seg, audio, e.asr, e.matcher, self.ctc, e.MULTILINGUAL, final=final)
+        new = np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32767
+        last = (seg["chunks"][-1]["text"][:40] if seg["chunks"] else "")
+        print(f"piece {sid[:8]}/{seg_id} t0={t0:.1f} seg.t0={seg['t0']:.1f} secs={len(new) / 16000:.1f} "
+              f"rms={float(np.sqrt((new ** 2).mean())):.3f} final={final} n={seg['n'] / 16000:.1f}s "
+              f"cut={seg['cut'] / 16000:.1f}s ayahs={len(seg['ayahs'])} last_text={last!r}")
 
         # Forget audio no later piece can need.
         keep = []

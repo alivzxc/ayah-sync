@@ -33,7 +33,7 @@ const state = {
 
 const HELPER_URL = 'ws://127.0.0.1:8790';
 // The hosted helper (cloud/app.py), used when no local helper is running.
-const CLOUD_URL = import.meta.env.VITE_CLOUD_URL || 'https://alivzxc--ayah-sync-api.modal.run';
+const CLOUD_URL = import.meta.env.VITE_CLOUD_URL || 'https://alivzxc--ayah-sync-api.us-east.modal.run';
 const trCache = {}; // lang -> Promise<{ref: text}>
 const HELPER_DOWN = 'The helper is not running. Open run.bat in the server folder, then try again.';
 
@@ -309,7 +309,10 @@ async function startCloudSync(tab, key, force) {
 async function onStreamPiece(tabId, msg) {
   await restored;
   const st = state.stream;
-  if (!st || tabId == null || st.tabId !== tabId) return;
+  if (!st || tabId == null || st.tabId !== tabId) {
+    if (tabId != null) tellCard(tabId, { type: 'STREAM_ACK', ok: false, error: `no stream (${st ? 'other tab' : 'none'})` });
+    return;
+  }
   streamQueue.push(msg);
   if (streamQueue.length > 6) streamQueue.splice(0, streamQueue.length - 6); // fell behind: newest matter most
   if (streamBusy) return;
@@ -324,7 +327,9 @@ async function onStreamPiece(tabId, msg) {
       let d;
       try {
         d = await cloudPost(`/v1/piece?${q}`, bytes, false);
+        tellCard(tabId, { type: 'STREAM_ACK', ok: true, ayahs: d.timeline?.ayahs?.length || 0 });
       } catch (err) {
+        tellCard(tabId, { type: 'STREAM_ACK', ok: false, error: String(err.message || err).slice(0, 80) });
         if (/expired|limit|longer|more audio/i.test(err.message)) {
           state.stream = null;
           state.sync = { ...state.sync, status: state.sync.summary ? 'ready' : 'error', error: err.message };
@@ -345,6 +350,7 @@ async function onStreamPiece(tabId, msg) {
 
 // Lets the automated tests start a sync without clicking the popup.
 self.qltStartSync = (force, tab) => startSync(force, tab);
+self.qltDebug = () => ({ stream: state.stream, queued: streamQueue.length, busy: streamBusy, sync: state.sync.status, error: state.sync.error });
 
 async function startSync(force = false, testTab = null) {
   const [tab] = testTab ? [testTab] : await chrome.tabs.query({ active: true, currentWindow: true });

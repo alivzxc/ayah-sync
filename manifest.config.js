@@ -2,7 +2,7 @@ import { defineManifest } from '@crxjs/vite-plugin';
 import pkg from './package.json' with { type: 'json' };
 
 // Test builds can point at a stand-in server (server/cloud_local.py).
-const CLOUD = process.env.VITE_CLOUD_URL || 'https://alivzxc--ayah-sync-api.modal.run';
+const CLOUD = process.env.VITE_CLOUD_URL || 'https://alivzxc--ayah-sync-api.us-east.modal.run';
 
 export default defineManifest({
   manifest_version: 3,

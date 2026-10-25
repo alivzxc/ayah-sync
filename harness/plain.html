@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Plain video page</title>
+  <style>body{margin:0;background:#111;color:#ddd;font:14px system-ui} video{width:860px;margin:24px;display:block}</style></head>
+  <body>
+    <!-- A page with nothing but a video, for testing the real extension without YouTube. -->
+    <video id="v" controls autoplay></video>
+    <script>document.getElementById('v').src = '/cache/' + (new URLSearchParams(location.search).get('media') || 'Youtube_jEUu_bfiJHQ.webm');</script>
+  </body>
+</html>

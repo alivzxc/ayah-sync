@@ -942,8 +942,13 @@ const PIECE_S = 15;
 const FIRST_PIECE_S = 12; // a little sooner for the very first result
 const OUT_SR = 16000;
 let cap = null;
+let streamAck = '';
+let streamAcks = 0;
+// What the capture is doing, readable from the page for troubleshooting.
+const capState = (x) => document.documentElement.setAttribute('data-ayah-sync', x);
 
 function startStreaming(duration) {
+  capState(cap ? 'already running' : 'starting');
   if (cap) return;
   const v = findVideo();
   if (!v) return setStatus('No video found on this page.', 'err');
@@ -953,42 +958,64 @@ function startStreaming(duration) {
   } catch {
     return setStatus('This site does not let extensions hear its video. Use the local helper instead.', 'err');
   }
-  cap = { v, duration, stream, ctx: null, seg: null, segN: 0, segT0: 0, segSamples: 0, buf: [], bufLen: 0, bufT0: 0, pos: 0, pieces: 0 };
+  const ctx = new AudioContext();
+  cap = { v, duration, stream, ctx, node: null, seg: null, segN: 0, segT0: 0, segSamples: 0, lastEnd: -1, buf: [], bufLen: 0, bufT0: 0, pos: 0, pieces: 0 };
+  const mine = cap;
+  if (ctx.state === 'suspended') {
+    ctx.resume().catch(() => {});
+    setTimeout(() => {
+      if (cap === mine && ctx.state === 'suspended') {
+        setStatus('Click this card to start syncing.', 'wait');
+        host?.addEventListener('pointerdown', () => ctx.resume(), { once: true });
+      }
+    }, 800);
+  }
+  // The worklet runs on the audio thread, so a busy page can't make it drop
+  // samples (the main-thread ScriptProcessor did, constantly, on YouTube).
+  ctx.audioWorklet
+    .addModule(chrome.runtime.getURL('worklet/page-capture-worklet.js'))
+    .then(() => {
+      if (cap !== mine) return;
+      const node = new AudioWorkletNode(ctx, 'qlt-page-capture', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [1] });
+      node.port.onmessage = (e) => onCapturedBatch(e.data);
+      const mute = ctx.createGain();
+      mute.gain.value = 0; // keeps the graph running; the page's own audio is untouched
+      node.connect(mute).connect(ctx.destination);
+      // Chrome moves an AudioContext whose output is pure silence onto a slow,
+      // low-power clock after ~30 s, and the capture then falls behind the
+      // video and drops audio. A constant far below hearing keeps it real-time.
+      const keepAwake = ctx.createConstantSource();
+      keepAwake.offset.value = 1e-6;
+      keepAwake.connect(ctx.destination);
+      keepAwake.start();
+      cap.node = node;
+      capState('worklet ready');
+      hook();
+    })
+    .catch((err) => {
+      capState(`error: ${err}`);
+      setStatus('Could not start listening to this video.', 'err');
+    });
+
   // YouTube swaps the audio track when an ad starts or ends (and on some
   // seeks): re-attach to whichever track is current.
   const hook = () => {
-    if (!cap) return;
+    if (cap !== mine || !cap.node) return;
     const tracks = stream.getAudioTracks().filter((t) => t.readyState === 'live');
     if (!tracks.length) return;
-    if (!cap.ctx) {
-      const ctx = new AudioContext();
-      const proc = ctx.createScriptProcessor(4096, 1, 1);
-      proc.onaudioprocess = (e) => onCapturedBlock(e.inputBuffer);
-      proc.connect(ctx.destination); // writes silence: the page's own audio is untouched
-      cap.ctx = ctx;
-      cap.proc = proc;
-      if (ctx.state === 'suspended') {
-        ctx.resume().catch(() => {});
-        setTimeout(() => {
-          if (cap?.ctx?.state === 'suspended') {
-            setStatus('Click this card to start syncing.', 'wait');
-            host?.addEventListener('pointerdown', () => cap?.ctx?.resume(), { once: true });
-          }
-        }, 800);
-      }
-    }
-    if (cap.trackId === tracks[0].id) return;
+    const track = tracks[tracks.length - 1];
+    if (cap.trackId === track.id) return;
     try {
       cap.src?.disconnect();
     } catch {}
-    cap.src = cap.ctx.createMediaStreamSource(new MediaStream([tracks[0]]));
-    cap.src.connect(cap.proc);
-    cap.trackId = tracks[0].id;
-    tracks[0].addEventListener('ended', hook, { once: true });
+    cap.src = ctx.createMediaStreamSource(new MediaStream([track]));
+    cap.src.connect(cap.node);
+    cap.trackId = track.id;
+    capState(`listening ctx=${ctx.state}`);
+    track.addEventListener('ended', hook, { once: true });
   };
   stream.addEventListener('removetrack', hook);
   stream.addEventListener('addtrack', hook);
-  hook();
 }
 
 function stopStreaming() {
@@ -1004,26 +1031,45 @@ function isAdPlaying() {
   return !!document.querySelector('.ad-showing, .ad-interrupting');
 }
 
-function onCapturedBlock(buf) {
+function onCapturedBatch({ data, end, rate }) {
   if (!cap) return;
+  cap.rx = (cap.rx || 0) + data.length;
+  cap.firstStart ??= end - data.length;
+  cap.span = end - cap.firstStart;
+  cap.maxDelay = Math.max(cap.maxDelay || 0, cap.ctx.currentTime - end / rate);
   const v = cap.v;
-  const inRate = buf.sampleRate;
-  const data = buf.getChannelData(0);
-  const blockS = data.length / inRate;
-  if (v.paused || v.seeking || v.ended || isAdPlaying() || !isConnectedVideo(v)) {
+  const inRate = rate;
+  if (v.paused || v.seeking || v.ended || v.playbackRate !== 1 || isAdPlaying() || !isConnectedVideo(v)) {
     flushPiece(true);
     cap.seg = null;
+    cap.lastEnd = end;
     return;
   }
-  // The block just captured ends at about the video's current position.
-  const t0 = v.currentTime - blockS;
+  // Which moment of the video is this? The batch reached us a little after it
+  // was captured; measure that delay on the audio clock and take it off the
+  // video's current position.
+  const delay = cap.ctx.currentTime - end / inRate;
+  const t0 = v.currentTime - delay - data.length / inRate;
+  cap.lastEnd = end;
   const expected = cap.segT0 + cap.segSamples / OUT_SR;
-  if (!cap.seg || Math.abs(t0 - expected) > 0.6) {
+  const drift = t0 - expected;
+  // A short hiccup (the player stalling for a moment, a dropped batch) is
+  // bridged with silence so the segment carries on; only a real jump --
+  // a seek the events above missed -- starts a new one.
+  if (!cap.seg || drift < -0.6 || drift > 2) {
+    if (cap.seg) cap.restarts = `${cap.restarts || ''} ${drift.toFixed(2)}@${v.currentTime.toFixed(0)}`.slice(-120);
     flushPiece(true);
     cap.seg = `s${cap.segN++}`;
     cap.segT0 = Math.max(0, t0);
     cap.segSamples = 0;
     cap.pos = 0;
+  } else if (drift > 0.15) {
+    const pad = new Int16Array(Math.round(drift * OUT_SR));
+    if (!cap.bufLen) cap.bufT0 = expected;
+    cap.buf.push(pad);
+    cap.bufLen += pad.length;
+    cap.segSamples += pad.length;
+    cap.padded = (cap.padded || 0) + drift;
   }
   // Resample to 16 kHz (linear) as 16-bit samples.
   const step = inRate / OUT_SR;
@@ -1038,6 +1084,7 @@ function onCapturedBlock(buf) {
   cap.pos = Math.max(0, cap.pos + k * step - data.length);
   if (!cap.bufLen) cap.bufT0 = cap.segT0 + cap.segSamples / OUT_SR;
   cap.buf.push(out.subarray(0, k));
+  capState(`${cap.seg} pieces=${cap.pieces} buffered=${(cap.bufLen / OUT_SR).toFixed(1)}s t=${v.currentTime.toFixed(1)} padded=${(cap.padded || 0).toFixed(2)}s acks=${streamAcks} last=${streamAck} rx/span=${(cap.rx / cap.span).toFixed(3)} maxDelay=${(cap.maxDelay || 0).toFixed(2)} vt-ct=${(v.currentTime - cap.ctx.currentTime).toFixed(2)} restarts:${cap.restarts || ''}`);
   cap.bufLen += k;
   cap.segSamples += k;
   const target = (cap.pieces ? PIECE_S : FIRST_PIECE_S) * OUT_SR;
@@ -1090,6 +1137,12 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
       break;
     case 'STREAM_STOP':
       stopStreaming();
+      break;
+    case 'STREAM_ACK':
+      // The background worker's word on each piece (shown in the page's
+      // data-ayah-sync attribute, for troubleshooting).
+      streamAck = msg.ok ? `ok:${msg.ayahs}` : `failed: ${msg.error}`;
+      streamAcks++;
       break;
     case 'TL_CLEAR':
       stopStreaming();

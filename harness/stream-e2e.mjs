@@ -12,7 +12,7 @@ import { join, resolve } from 'node:path';
 const id = process.argv[2] || 'jEUu_bfiJHQ';
 const seconds = Number(process.argv[3] || 120);
 const seekTo = process.argv[4] != null ? Number(process.argv[4]) : null;
-const ext = resolve('dist-test');
+const ext = resolve(process.env.QLT_DIST || 'dist-test');
 const ref = JSON.parse(readFileSync(`server/cache/Youtube_${id}.json`, 'utf8'));
 
 const browser = await puppeteer.launch({
@@ -103,10 +103,13 @@ while (Date.now() - t0 < seconds * 1000) {
         where: root.getElementById('where')?.textContent.trim(),
         cur: words.findIndex((w) => w.classList.contains('cur')),
         verseShown: verse && !verse.classList.contains('hidden'),
+        cap: document.documentElement.getAttribute('data-ayah-sync'),
+        stop: document.documentElement.dataset.qltStop,
       };
     })
     .catch(() => null);
   if (!s) continue;
+  if (samples.length % 5 === 0) console.log('cap', s.cap, s.stop || '');
   if (s.verseShown && firstShown == null) firstShown = (Date.now() - t0) / 1000;
   samples.push(s);
 }
@@ -117,7 +120,7 @@ const got = await sw.evaluate(async () => {
   const k = Object.keys(all).find((x) => x.startsWith('qltTL_'));
   return k ? all[k].timeline : null;
 });
-const log = await (await fetch('http://127.0.0.1:8791/v1/log')).json();
+const log = await fetch('http://127.0.0.1:8791/v1/log').then((r) => r.json()).catch(() => []);
 await browser.close();
 
 console.log(`card first showed a verse ${firstShown?.toFixed(0)} s after pressing Sync`);
