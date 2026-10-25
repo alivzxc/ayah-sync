@@ -77,15 +77,27 @@ def add_piece(seg: dict, audio_all: np.ndarray, asr, matcher, ctc, multilingual=
         e["w"] = [round(x + shift, 2) for x in e["w"]]
         fresh.append(e)
 
-    # 3. splice onto what earlier windows settled
+    # 3. splice onto what earlier windows settled. A new pass may *correct*
+    #    an ayah (a different one heard at the same moment wins), but an ayah
+    #    an earlier pass found is never simply dropped because this pass
+    #    missed it -- re-aligning a growing window is not perfectly stable.
     settle = shift + SETTLE_S if w0 > 0 else -1.0
     old = [e for e in seg["ayahs"] if e["t0"] < settle]
     new = [e for e in fresh if e["t0"] >= settle]
-    if old and new and new[0]["ref"] == old[-1]["ref"]:
-        new = new[1:]
-    if old and new and old[-1]["t1"] > new[0]["t0"]:
-        old[-1] = {**old[-1], "t1": new[0]["t0"]}
-    seg["ayahs"] = old + new
+
+    def overlap(a, b):
+        return min(a["t1"], b["t1"]) - max(a["t0"], b["t0"]) > 0.3
+
+    survivors = [e for e in seg["ayahs"] if e["t0"] >= settle and not any(overlap(e, n) for n in new)]
+    tail = sorted(new + survivors, key=lambda e: e["t0"])
+    merged = []
+    for e in old + tail:
+        if merged and e["ref"] == merged[-1]["ref"] and e["t0"] - merged[-1]["t1"] < 2:
+            continue                                  # the same ayah from both passes
+        if merged and merged[-1]["t1"] > e["t0"]:
+            merged[-1] = {**merged[-1], "t1": e["t0"]}
+        merged.append(e)
+    seg["ayahs"] = merged
     seg["audio_from"] = min(w0, seg["cut"])     # later windows never start earlier
     return seg["ayahs"]
 
@@ -102,17 +114,14 @@ def window_start(seg: dict) -> int:
 
 def merge(segments, duration=None):
     """Combine several segments' ayahs (a seek splits a viewing into segments,
-    and different viewers cover different parts) into one timeline."""
-    ayahs = sorted((e for s in segments for e in s), key=lambda e: e["t0"])
+    and different viewers cover different parts) into one timeline. The most
+    complete segment is trusted first; others only fill the gaps it leaves."""
     out = []
-    for e in ayahs:
-        if out and e["t0"] < out[-1]["t1"] - 0.3:
-            # Overlap: two passes heard the same stretch. Keep the one already
-            # placed unless this one is the same ayah heard more fully.
-            if e["ref"] == out[-1]["ref"] and (e["t1"] - e["t0"]) > (out[-1]["t1"] - out[-1]["t0"]):
-                out[-1] = e
-            continue
-        out.append(e)
+    for seg in sorted(segments, key=len, reverse=True):
+        for e in seg:
+            if not any(min(e["t1"], o["t1"]) - max(e["t0"], o["t0"]) > 0.3 for o in out):
+                out.append(e)
+    out.sort(key=lambda e: e["t0"])
     passages = []
     for e in out:
         if passages and e["t0"] - passages[-1]["t1"] < 3.0:

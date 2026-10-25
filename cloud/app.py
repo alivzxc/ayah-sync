@@ -228,13 +228,14 @@ def api():
         segs = doc.get("segments") or {}
         if not segs:
             return None, False
-        # merge without importing the GPU-side code
-        ayahs = sorted((e for s in segs.values() for e in s), key=lambda e: e["t0"])
+        # same rule as stream.merge (most complete viewing first), without
+        # importing the GPU-side code
         out = []
-        for e in ayahs:
-            if out and e["t0"] < out[-1]["t1"] - 0.3:
-                continue
-            out.append(e)
+        for seg in sorted(segs.values(), key=len, reverse=True):
+            for e in seg:
+                if not any(min(e["t1"], o["t1"]) - max(e["t0"], o["t0"]) > 0.3 for o in out):
+                    out.append(e)
+        out.sort(key=lambda e: e["t0"])
         return ({"ayahs": out, "passages": [], "precise": True} if out else None), False
 
     @web.get("/v1/health")
