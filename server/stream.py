@@ -22,7 +22,7 @@ import numpy as np
 import align
 from align import SR, split_at_silence, transcribe_chunks, build_timeline
 
-WINDOW_S = 150.0     # audio re-aligned on every piece
+WINDOW_S = 90.0      # audio re-aligned on every piece
 SETTLE_S = 8.0       # ayahs starting this far into the window are taken from the new pass
 MAX_TAIL_S = 60.0    # never transcribe more than this much uncommitted audio at once
 
@@ -133,3 +133,31 @@ def merge(segments, duration=None):
     if duration:
         tl["duration"] = duration
     return tl
+
+
+def predict(ayahs, matcher, count=2):
+    """Guess the ayahs that come after the last one heard, timed at the
+    reciter's recent pace, so the card can keep going while the server is
+    still catching up. Marked "predicted"; the next real result replaces them.
+    Stops at the end of a surah (what comes next there is anyone's guess)."""
+    import re as _re
+    if not ayahs:
+        return []
+    recent = [a for a in ayahs[-6:] if len(a["w"]) >= 3]
+    per_word = sorted((a["t1"] - a["t0"]) / len(a["w"]) for a in recent)
+    pace = per_word[len(per_word) // 2] if per_word else 0.7
+    gaps = sorted(b["t0"] - a["t1"] for a, b in zip(ayahs[-6:], ayahs[-5:]) if 0 <= b["t0"] - a["t1"] < 6)
+    gap = gaps[len(gaps) // 2] if gaps else 0.8
+    out, last = [], ayahs[-1]
+    for _ in range(count):
+        surah, n = (int(x) for x in last["ref"].split(":"))
+        ref = f"{surah}:{n + 1}"
+        if ref not in matcher.arabic:
+            break
+        words = [w for w in _re.split(r"\s+", matcher.arabic[ref].strip()) if w]
+        t0 = last["t1"] + gap
+        e = {**matcher._ayah(ref), "t0": round(t0, 2), "t1": round(t0 + pace * len(words), 2),
+             "w": [round(t0 + pace * i, 2) for i in range(len(words))], "predicted": True}
+        out.append(e)
+        last = e
+    return out

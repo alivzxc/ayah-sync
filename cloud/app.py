@@ -173,7 +173,12 @@ class Syncer:
         doc.setdefault("segments", {})[f"{sid}/{seg_id}"] = seg["ayahs"]
         doc["updated"] = time.time()
         _write(st["key"], doc)
-        return {"timeline": _timeline(doc, st.get("duration")), "complete": False}
+        tl = _timeline(doc, st.get("duration"))
+        # Keep the card moving while the next pieces are processed: guess the
+        # ayahs after what this viewer last heard.
+        if seg["ayahs"] and tl["ayahs"] and tl["ayahs"][-1]["ref"] == seg["ayahs"][-1]["ref"]:
+            tl["ayahs"] = tl["ayahs"] + stream.predict(tl["ayahs"], e.matcher)
+        return {"timeline": tl, "complete": False}
 
     @modal.method()
     def whole(self, key: str, audio: bytes, duration: float) -> bool:

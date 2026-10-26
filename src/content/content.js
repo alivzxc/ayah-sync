@@ -938,8 +938,8 @@ const LIVE_STATUS = {
 // the video is playing, in ~15 s pieces tagged with the video time of their
 // first sample. A pause, seek or ad ends the current *segment*; playback that
 // carries on smoothly continues it.
-const PIECE_S = 15;
-const FIRST_PIECE_S = 12; // a little sooner for the very first result
+const PIECE_S = 6;
+const FIRST_PIECE_S = 8; // the first result needs a few words to place the recitation
 const OUT_SR = 16000;
 let cap = null;
 let streamAck = '';
