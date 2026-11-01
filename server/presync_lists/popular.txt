@@ -1,0 +1,421 @@
+# Most-viewed recitations per reciter (find_popular.py). Lines starting with # are ignored.
+
+# Yasser Al-Dosari
+https://www.youtube.com/watch?v=_nx76MlMzFE  # 28,303,156 views, 61m, Surah Al-Muminun | by sheikh yasser al dosari | سورة المؤمنون | الشیخ یاسر الدوس
+https://www.youtube.com/watch?v=KRgppUBbqJQ  # 22,635,457 views, 21m, BEST RECITATION EVER? Al-Mu'minun - Yasir ad-Dawsari
+https://www.youtube.com/watch?v=JnvWYDDxFuA  # 18,420,288 views, 22m, EXCEPTIONAL PERFORMANCE | Surah Al-Muʼminun | (كاملة) سورة المؤمنون | Yasser Al 
+https://www.youtube.com/watch?v=ZFVM5lg7paE  # 15,890,363 views, 54m, Surah At-Tawbah by Yasser Al-Dosari - A Moving Recitation
+https://www.youtube.com/watch?v=vX-6WAwJZYY  # 15,832,088 views, 22m, ❤️😞 Yasser Al Dosari (ياسر الدوسري) | Surah Al-Mu'minun (سوره المؤمنون) 😞❤️
+https://www.youtube.com/watch?v=UZ9ihpn9tq8  # 15,127,857 views, 5m, وَلَقَدۡ أَرۡسَلۡنَا نُوحًا إِلَىٰ قَوۡمِهِۦ | سورة المؤمنون - ياسر الدوسري |23-
+https://www.youtube.com/watch?v=1JcyxMztr0w  # 12,722,506 views, 22m, Surat Al-Mu'minun - Yasser Al-Dosari | سورة المؤمنون - ياسر الدوسري
+https://www.youtube.com/watch?v=ShlFSSOh2aY  # 11,649,984 views, 72m, بخشوع وتجلى مع التحبير الرائع يفوق الوصف تلاوة للشيخ ياسر الدوسري
+https://www.youtube.com/watch?v=6okWeNmrb2M  # 10,091,581 views, 10m, (وجاءت سكرة الموت بالحق) بالأداء الشهير للشيخ ياسر الدوسري - سورة ق | Surah Qaf 
+https://www.youtube.com/watch?v=GYqzkR_AnKE  # 8,573,212 views, 25m, ما أعذبها! سورة الكهف كاملة للشيخ د. ياسر الدوسري | Surat Al-Kahf
+https://www.youtube.com/watch?v=lZ13RAoQgDQ  # 7,974,042 views, 36m, SPECTACULAR RECITATION | Surah Al-Isra(The Night Journey)سورة الإسراء‎ | Yasser 
+https://www.youtube.com/watch?v=F_MjWrWECK8  # 7,359,399 views, 21m, Surah Al-Muminun | by sheikh yasser al dosari | سورة المؤمنون | الشیخ یاسر الدوس
+
+# Mishary Rashid Alafasy
+https://www.youtube.com/watch?v=mcFkxppp9-M  # 159,433,267 views, 79m, Surah Al Baqarah full ( quick recitation ) by Sheikh Mishary Al Afasy | سورة الب
+https://www.youtube.com/watch?v=z-W_NfyAP3Q  # 72,917,010 views, 17m, Surah Yasin(full)-shaikh Mishary Rashid Al Afasy
+https://www.youtube.com/watch?v=ifGIMi82aFE  # 72,766,161 views, 9m, Surat Al-Mulk (The Sovereignty) | Mishary Rashid Alafasy | مشاري بن راشد العفاسي
+https://www.youtube.com/watch?v=4UfRsBMLBjU  # 62,429,721 views, 17m, Surah Yasin (Yaseen) | By Mishary Rashid Al-Afasy | Full With Arabic Text (HD) |
+https://www.youtube.com/watch?v=-FxEYa8joK8  # 51,065,901 views, 40m, Surat Al-Kahf - Mishary Rashed Alafasy الشيخ مشاري راشد العفاسي سورة الكهف
+https://www.youtube.com/watch?v=oB4rritKYH0  # 44,081,772 views, 17m, Yasin surasi (Ясин) Shayx Mishary Rashid Alafasy #yasin #quran
+https://www.youtube.com/watch?v=O4rfpZC5-Jk  # 42,155,023 views, 31m, Аль-Фатиха Аль-Ихлас аль-Фалак Ан-Нас Аят аль курси
+https://www.youtube.com/watch?v=NVIi8w2GHvE  # 36,765,115 views, 13m, Ar-Ruqyah by Mishary Al-'Afaasy
+https://www.youtube.com/watch?v=LQa-xhb8isk  # 32,091,258 views, 11m, Surah Rahman | By Sheikh Mishary  Rashid Al-Afasy | Full With Arabic Text (HD) |
+https://www.youtube.com/watch?v=fLHVCOLU_WI  # 31,054,233 views, 39m, سورة الكهف 2005م الشيخ مشاري راشد العفاسي Surah Al-Kahf Mishary Rashid Alafasy
+https://www.youtube.com/watch?v=7-dG0wjd8P8  # 30,179,869 views, 2m, Mustafa Mustafa - Mishary bin Rashid Alafasy with lyrics & translation
+https://www.youtube.com/watch?v=eULy-tljA4o  # 30,109,854 views, 47m, الشيخ مشاري راشد العفاسي سورة يوسف Surat Yusuf - Mishary Rashid Alafasy
+
+# Abdul Rahman Al-Sudais
+https://www.youtube.com/watch?v=Q--H5uqHP5s  # 708,593,007 views, 12m, Surah Yasin (Yaseen) | By Sheikh Abdur-Rahman As-Sudais | Full With Arabic Text 
+https://www.youtube.com/watch?v=Lbcta_bVxP4  # 358,715,703 views, 8m, Surah Ar-Rehman Full | Abdul Rahman Al-Sudais (HD)|سورة الرحمان|
+https://www.youtube.com/watch?v=JwXN2fnc8Uk  # 254,316,890 views, 5m, Surah Al-Mulk full || By Sheikh Sudais With Arabic Text (HD) |سورة الملك|
+https://www.youtube.com/watch?v=pEEOThZLEVs  # 89,953,682 views, 60m, Suras Al-Waqiah,Al-Mulk,Ya-sin,Ar-Rahman
+https://www.youtube.com/watch?v=I5K9YEbn-h8  # 74,832,556 views, 19m, Surah Rahman With Urdu Translation | سورة الرحمن | Quran with Urdu and Hindi Tra
+https://www.youtube.com/watch?v=-mqciYVx0_A  # 62,927,032 views, 59m, Surah Baqarah (Fast Recitation) Speedy and Quick Reading in 59 Minutes By Sheikh
+https://www.youtube.com/watch?v=svthOetNi5k  # 59,764,272 views, 11m, Abdul Rahman Al Ossi - Surah Ar Rahman (55) Beautiful Recitation With English Tr
+https://www.youtube.com/watch?v=NZBdk9gL5ME  # 59,252,729 views, 23m, Surah Al-Kahf | By Sheikh Abdur-Rahman As-Sudais | Full With Arabic Text (HD) | 
+https://www.youtube.com/watch?v=fbqXKDj8Dsc  # 50,041,981 views, 6m, Surah Al-Waqia (The Event) | By Sheikh Abdur-Rahman As-Sudais | With Arabic Text
+https://www.youtube.com/watch?v=HSi5X-aFy1g  # 30,731,579 views, 42m, Surah Yasin | Surah Rahman | Surah Waqiah | Surah Mulk | By Abdur Rehman AL Ossi
+https://www.youtube.com/watch?v=PD6Ov8JHTfk  # 26,170,056 views, 8m, Sheikh Sudais - Surah Rahman (Beautiful Recitation)
+https://www.youtube.com/watch?v=YtIwAJn6J7s  # 22,401,891 views, 12m, Qari Sudais Surah Yaseen - سورة يس - Qari Abdul Rahman al Sudais
+
+# Maher Al-Muaiqly
+https://www.youtube.com/watch?v=9k1U0aGQRNA  # 52,278,564 views, 23m, Surat Al Khaf Maher Al Muaiqly |  سورة الكهف بصوت الشيخ ماهر المعيقلي
+https://www.youtube.com/watch?v=95mCqQ6OkQw  # 32,964,035 views, 47m, Surat Al Khaf Maher Al Muaiqly | سورة الكهف الشيخ ماهر المعيقلي
+https://www.youtube.com/watch?v=u0qSMYkmlHc  # 27,360,941 views, 13m, الشيخ ماهر المعيقلي - سورة يس (النسخة الأصلية) | ( Surat Yasin (Official Audio
+https://www.youtube.com/watch?v=fLxGu9a3t40  # 24,150,486 views, 5m, سورة الملك (ماهر المعيقلي) Surat Al-Mulk (Maher al-Muaiqly
+https://www.youtube.com/watch?v=iwmaGYS5g5M  # 22,314,766 views, 23m, سورة الكهف - ماهر المعيقلي - جودة عالية surat alkahf - Maher Al Muaiqly
+https://www.youtube.com/watch?v=Y4y1uBvadnc  # 18,564,758 views, 7m, الشيخ ماهر المعيقلي - سورة الواقعة (النسخة الأصلية) | (Surat Al-Waqiah (Official
+https://www.youtube.com/watch?v=GXXPRwx7WGc  # 17,766,023 views, 62m, الشيخ ماهر المعيقلي - سورة آل عمران (النسخة الأصلية) | (Surat Aal 'Imran(Officia
+https://www.youtube.com/watch?v=OPeb1KKNsJI  # 9,318,188 views, 43m, Surat Al Tawba Maher Al Muaiqly سورة التوبة ماهر المعيقلي
+https://www.youtube.com/watch?v=Sp3wLZkk7cs  # 8,506,137 views, 31m, Surat Al Mulk Maher Al Muaiqly | سورة الملك  - الشيخ ماهر المعيقلي
+https://www.youtube.com/watch?v=MzrkMYUn7Rw  # 1,668,767 views, 43m, At Tawbah | سورة التوبة | Sheikh Maher al Muaqly | English Translation | الشيخ م
+https://www.youtube.com/watch?v=f5_fTBQk5ec  # 8,340,706 views, 43m, سورة التوبة .. تلاوة الشيخ ماهر المعيقلي .. Surah At-Tawbah .. Maher Al-Mueaqly
+https://www.youtube.com/watch?v=_RuRpFIvQ5A  # 7,762,302 views, 25m, الشيخ ماهر المعيقلي سورة النور | Sheikh Maher al Muaiqly Surah an Nur
+
+# Saud Al-Shuraim
+https://www.youtube.com/watch?v=z9YyESW1PeU  # 186,340,488 views, 87m, Surah Al-Baqarah Full || By Sheikh Shuraim(HD) With Arabic | سورة البقره
+https://www.youtube.com/watch?v=sqEm_q0XB_o  # 87,054,114 views, 4m, Surah  AL-Mulk Full II By Sheikh Shuraim With Arabic Text (HD)
+https://www.youtube.com/watch?v=2mxYS9Y9ccM  # 47,116,221 views, 10m, Surah Yasin (Yaseen) | By Sheikh Sa'ud Ash-Shuraim | Full With Arabic Text (HD) 
+https://www.youtube.com/watch?v=nYPC8jIfECo  # 28,802,649 views, 12m, Surah Maryam Full ||By Sheikh Shuraim With Arabic Text (HD)|سورة مريم|
+https://www.youtube.com/watch?v=wZduC_0KkYA  # 21,960,827 views, 25m, Surah Yousuf Full || Sheikh Shuraim With Arabic Text (HD)|سورة يوسف|
+https://www.youtube.com/watch?v=iiCBuHdgRwM  # 21,332,029 views, 29m, Surah Yasin | Surah Rahman | Surah Waqia | Surah Mulk | By Sheikh Saud Ash-Shura
+https://www.youtube.com/watch?v=pluaBEAn0DI  # 21,209,619 views, 6m, Surah Rahman | By Sheikh Saud Ash-Shuraim | Full With Arabic Text (HD) | 55-سورۃ
+https://www.youtube.com/watch?v=68hk7YwGDB8  # 16,498,418 views, 6m, Surah Ar-Rahman  | By Sheikh Saud Ash-Shuraim | Full With Arabic Text (HD) | 55-
+https://www.youtube.com/watch?v=3GDS79DNFhI  # 15,264,016 views, 5m, Surah As-Sajda Full || By Sheikh Shuraim With Arabic Text (HD)
+https://www.youtube.com/watch?v=RwyhPHCNXAQ  # 8,892,776 views, 17m, Surah Taha Full ||Sheikh Shuraim With Arabic Text (HD)|سورة طه|
+https://www.youtube.com/watch?v=Mat6aPjCdMY  # 7,589,872 views, 6m, Surah Al-Waqia | By Sheikh Saud Ash-Shuraim | Full With Arabic Text (HD) | 56 سو
+https://www.youtube.com/watch?v=LL66MO2G4oQ  # 6,348,675 views, 26m, {قالوا ياأبانا ما لك لا تأمنا على يوسف}تلاوة قديمة تفوق الخيال للشيخ د.سعود الشر
+
+# Saad Al-Ghamdi
+https://www.youtube.com/watch?v=Hf07tAkyCvM  # 44,182,130 views, 29m, سورة الكهف / سعد الغامدي - Surah Al-Kahf / Saad Al-Ghamdi
+https://www.youtube.com/watch?v=STXWcU6eGCI  # 37,458,596 views, 29m, الشيخ سعد الغامدي - سورة الكهف (النسخة الأصلية) | Sheikh Saad Al Ghamdi - Surat 
+https://www.youtube.com/watch?v=ykFLasD1k7k  # 24,143,863 views, 32m, الشيخ سعد الغامدي - سورة يوسف (النسخة الأصلية) | Sheikh Saad Al Ghamdi - Surat Y
+https://www.youtube.com/watch?v=9PS_MDb7Dnc  # 21,512,359 views, 13m, Surah Ya-Sin (Yaseen) | By Sheikh Saad Al-Ghamdi | Full With Arabic Text (HD) | 
+https://www.youtube.com/watch?v=jic0DRuoWjA  # 20,326,216 views, 6m, الشيخ سعد الغامدي - سورة الملك (النسخة الأصلية) | Sheikh Saad Al Ghamdi - Surat 
+https://www.youtube.com/watch?v=g_6rxPbbyoc  # 15,993,221 views, 13m, الشيخ سعد الغامدي - سورة يس (النسخة الأصلية) | Sheikh Saad Al Ghamdi - Surat Yas
+https://www.youtube.com/watch?v=6TYScxutWCw  # 9,744,070 views, 36m, سور الرزق والبركة سورة يس - الرحمن - الواقعة - الملك بصوت الشيخ سعد الغامدي
+https://www.youtube.com/watch?v=PxKmxNXqr-0  # 9,363,823 views, 17m, الشيخ سعد الغامدي - سورة مريم (النسخة الأصلية) | Sheikh Saad Al Ghamdi - Surat M
+https://www.youtube.com/watch?v=9za0hCwfbyg  # 9,123,594 views, 26m, الشيخ سعد الغامدي - سورة النور (النسخة الأصلية) | Sheikh Saad Al Ghamdi - Surat 
+https://www.youtube.com/watch?v=40vWGy_jAv4  # 8,806,150 views, 66m, Surah Al Imran Saad Al Ghamidi
+https://www.youtube.com/watch?v=Dy5uT-eYG58  # 8,791,264 views, 11m, الشيخ سعد الغامدي - سورة الحديد (النسخة الأصلية) | Sheikh Saad Al Ghamdi - Surat
+https://www.youtube.com/watch?v=m1i-Qhr_C_8  # 8,516,252 views, 8m, Surah Rahman | By Sheikh Saad Al-Ghamdi | Full With Arabic Text (HD) | 55 سورۃ ا
+
+# Abdul Basit Abdul Samad
+https://www.youtube.com/watch?v=wblLn-iV2Fc  # 128,990,566 views, 16m, BEST QURAN RECITATION IN THE WORLD
+https://www.youtube.com/watch?v=2kZenLiL4Eo  # 93,102,668 views, 17m, Surah Al Rahman - Qari Abdul Basit | Sufism
+https://www.youtube.com/watch?v=VFPsoqfzivM  # 61,652,493 views, 37m, بكاء الشيخ عبد الباسط عبد الصمد عالى الجوده كامل  مقطع يبكى القلب... HD
+https://www.youtube.com/watch?v=5I7thLd47C0  # 47,834,805 views, 8m, Beautiful Recitation Of Quran | Heart Soothing By ABDULBASIT ABDUSSAMAD
+https://www.youtube.com/watch?v=lUEuldoEZ4g  # 46,242,350 views, 17m, اطرد الشياطين من بيتك بهذه الآيات - الإخلاص والمعوذتين الفاتحة والبقرة بصوت الشي
+https://www.youtube.com/watch?v=Ga96o_Hd6DM  # 43,558,083 views, 7m, Beautiful Recitation Of Quran | Heart Soothing By ABDULBASIT ABDUSSAMAD
+https://www.youtube.com/watch?v=g6sV7lRbnn8  # 37,064,232 views, 18m, Wonderful Voice and Amazing Recitation Of Quran - Very emotional | Surah Al-Qiya
+https://www.youtube.com/watch?v=gZntw7TH-qU  # 30,285,321 views, 28m, Surah Rahman Urdu Tarjuma k Sath | Qari Al Sheikh Abdul Basit Abdul Samad
+https://www.youtube.com/watch?v=cJzMWiUno8M  # 29,443,712 views, 21m, Surah Al Rahman | Qari Abdul Basit Abdul Samad
+https://www.youtube.com/watch?v=CfDs5bT64IE  # 27,438,208 views, 34m, سورة يس - عبدالباسط عبدالصمد | SURAH YASIN - Abdulbasit Abdussamad
+https://www.youtube.com/watch?v=gxhiR7y1f_A  # 26,704,196 views, 23m, Surah Rahman Urdu Tarjuma k Sath | Qari Al Sheikh Abdul Basit Abdul Samad | Qura
+https://www.youtube.com/watch?v=1zGdic_pYwM  # 23,434,410 views, 36m, عبدالباسط عبدالصمد - سورة يس | Abdulbasit Abdussamad - SURAT YASIN ᴴᴰ
+
+# Mahmoud Khalil Al-Husary
+https://www.youtube.com/watch?v=L3pPInCv9uA  # 5,546,952 views, 4m, Sholawat Tarhim Menjelang Adzan Shubuh | Syeikh Mahmud Khalil Al-Hushariy
+https://www.youtube.com/watch?v=bqCi5nNe43c  # 3,868,958 views, 49m, Tarhim Merdu jaman dulu sebelum Adzan. #sholawattarhim #tarhim #tarhimsubuh
+https://www.youtube.com/watch?v=zp8GQ4ZtTts  # 3,553,624 views, 38m, الشيخ الحصري - سورة طه (مرتّل)
+https://www.youtube.com/watch?v=Y8f3PnOVc4A  # 3,459,016 views, 47m, سورة الكهف كاملة | من أروع ما رتل الشيخ محمود خليل الحصري | جودة عالية HD
+https://www.youtube.com/watch?v=qqaosCpinr4  # 3,455,785 views, 51m, عش أجمل 50 دقيقة مع الشيخ محمود خليل الحصري "صوت من السماء" | تلاوة إعجازية لسور
+https://www.youtube.com/watch?v=jaX7_9dvYik  # 2,410,455 views, 47m, Al-Kahf: 18
+https://www.youtube.com/watch?v=X82GH_L2YFA  # 2,300,868 views, 21m, Surah ar-Rahman - Syeikh Mahmud al-Husary (with Bahasa Indonesia subtitles)
+https://www.youtube.com/watch?v=gTJbLxhN9YY  # 2,282,162 views, 9m, Surah al-Hujurat (1-11) - Syeikh Mahmud al-Husary (with Bahasa Indonesia subtitl
+https://www.youtube.com/watch?v=_Jyo2hiBlj8  # 2,245,795 views, 24m, Sheikh Al-Hosary - Surah Maryam (Recited)
+https://www.youtube.com/watch?v=AdEuMhsPeM4  # 2,180,426 views, 11m, Sheikh Al-Hussary - Surat Al-Mulk (Murattal)
+https://www.youtube.com/watch?v=krA3W-QDzWU  # 1,791,435 views, 11m, Al-Mulk: 67
+https://www.youtube.com/watch?v=CrmJL_hLA9U  # 1,657,477 views, 23m, Yaseen: 36
+
+# Mohamed Siddiq Al-Minshawi
+https://www.youtube.com/watch?v=5NrS0WZSM8k  # 25,247,768 views, 32m, هو الله #المنشاوي ##يخترق الروح ليصل الى افاق بعيدة, الشيخ يبكي ##والجمهور ينصت 
+https://www.youtube.com/watch?v=aRUvUzhDx1o  # 15,363,956 views, 54m, الشيخ محمد صديق المنشاوي من اجمل ما قرأ سورة طه نهاوند كاملة جودة عالية HD
+https://www.youtube.com/watch?v=ncq6audWvow  # 13,350,107 views, 35m, سورة الكهف كاملة بدون صدى صوت | الشيخ محمد صديق المنشاوى رحمه الله.
+https://www.youtube.com/watch?v=6MItl7jFRU0  # 12,548,316 views, 67m, سورة الكهف كاملة | تلاوة مجودة بصوت الشيخ محمد صديق المنشاوي تريح القلب والنفس |
+https://www.youtube.com/watch?v=0KeBIr2ZKjY  # 9,100,245 views, 35m, Let's memorize Surat Al Kahf -- Mohamed Sediq El-Minshawi -- Quran Memorization 
+https://www.youtube.com/watch?v=AQ9SksFEf4k  # 9,022,667 views, 33m, الشيخ المنشاوي - سورة الكهف (مُرتَّل)
+https://www.youtube.com/watch?v=v69praWH6cs  # 8,799,096 views, 49m, رفقا بالقلوب يامنشاوي رفقا .. تلاوة إعجازية توقظ الروح وتهز الفرائص للشيخ المنشا
+https://www.youtube.com/watch?v=0dFMfvdPWWs  # 8,718,446 views, 32m, تلاوة تأخدك لعالم من الهدوء والسكينه وراحة البال | سورة يس لمنع الحسد والسحر | م
+https://www.youtube.com/watch?v=4kFCVdq7qSU  # 8,706,926 views, 44m, الشيخ المنشاوي - سورة يوسف - مُرتَّل
+https://www.youtube.com/watch?v=BjWkKeAH7iQ  # 6,844,897 views, 10m, يَا قَوْمِ إِنَّمَا هَذِهِ الْحَيَاةُ الدُّنْيَا مَتَاعٌ الشيخ محمد صديق المنشاو
+https://www.youtube.com/watch?v=6_JSXtYDTlU  # 6,743,352 views, 9m, 55 Surah Rehman  سورة الرحمن  || Urdu Translation with Roman Urdu || Mohammad Sa
+https://www.youtube.com/watch?v=VI2fKQVBgXo  # 6,731,116 views, 66m, حين يقرأ المنشاوي .. ترتجف الأرواح والقلوب خشوعًا
+
+# Ahmed Al-Ajmi
+https://www.youtube.com/watch?v=vaqQKgbaWIA  # 95,300,349 views, 27m, Surah Al-Kahf "Full" by Sheikh Ahmed Al-Ajmi
+https://www.youtube.com/watch?v=hF5QwbDW4cQ  # 16,098,007 views, 35m, سورة يوسف للقارئ احمد العجمي Surat Youssef(Ahmed Al Ajmi) l
+https://www.youtube.com/watch?v=f0EJ-MNJUOI  # 8,483,965 views, 18m, سورة مريم كاملة بصوت جميل جدا وبصوت هادئ ومريح الشيخ احمد العجمي 🌹❤
+https://www.youtube.com/watch?v=PzA3tpE02Rc  # 7,281,583 views, 12m, من أروع التلاوات لأحمد العجمي - سورة الحديد surah Al-hadid
+https://www.youtube.com/watch?v=BKbKpkzGtr8  # 6,758,433 views, 48m, سورة التوبة كاملة بصوت جميل جدا وبصوت هادئ ومريح الشيخ احمد العجمي 🌹❤
+https://www.youtube.com/watch?v=qyOU4sUVX9Q  # 4,814,943 views, 74m, سور الرزق ( يس - الرحمن - الواقعة - الملك ) الشيخ أحمد العجمي 🕋🤲🏻🕋🤲🏻
+https://www.youtube.com/watch?v=Nm2slDVD-yM  # 4,904,963 views, 27m, الشيخ احمد العجمي سورة الكهف النسخة الأصلية  Surat Al Kahf Official Audio
+https://www.youtube.com/watch?v=FbvMDUZms90  # 2,942,891 views, 25m, سورة طه كاملة بصوت جميل جدا وبصوت هادئ ومريح الشيخ احمد العجمي 🌹❤
+https://www.youtube.com/watch?v=RzGC1YlzU2U  # 2,357,600 views, 27m, Surah Kahf | Ahmed al Ajmi سورة الكهف | أحمد بن علي العجمي
+https://www.youtube.com/watch?v=a9UVXSNEPAY  # 2,004,493 views, 27m, 18 Al-Kahf - Ahmed Al-Ajmi - Surah Al-Kahf
+https://www.youtube.com/watch?v=2twStp36NQQ  # 1,799,580 views, 13m, Surah Yaseen | Ahmed al Ajmi سورة يس | أحمد بن علي العجمي
+https://www.youtube.com/watch?v=fTcbYZSVxYc  # 1,627,872 views, 12m, Surah Al-Hadid Full Recitation by Sheikh Ahmed Al-Ajmi
+
+# Nasser Al-Qatami
+https://www.youtube.com/watch?v=_8ylWl9zUiY  # 11,093,054 views, 12m, الشيخ ناصر القطامي -  سورة الواقعة ابكت المصلين  | تهجد ليلة ٢٧ رمضان ١٤٣٨هـ
+https://www.youtube.com/watch?v=6xwC6Vpz47U  # 6,128,517 views, 44m, سورة يوسف | المصحف المرئي للشيخ ناصر القطامي من رمضان ١٤٣٨هـ | Surah-Yusuf
+https://www.youtube.com/watch?v=Fck_lDnYJRo  # 6,005,636 views, 15m, تلاوه هادئـه لتستريح  |  ناصـر القطامـى
+https://www.youtube.com/watch?v=ADLO-Hm_nCQ  # 4,974,491 views, 2m, Azan by Nasir Al-Qatami
+https://www.youtube.com/watch?v=7Cw4Iq1_ork  # 4,350,849 views, 35m, سورة الكهف | المصحف المرئي للشيخ ناصر القطامي من رمضان ١٤٣٨هـ | Surah-AlKahf
+https://www.youtube.com/watch?v=ytDBZW-1K50  # 4,011,495 views, 6m, تلاوة جميلة ورائعة من سورة سبأ للشيخ ناصر القطامي | ٢٨-٢-١٤٤٠هـ
+https://www.youtube.com/watch?v=RYN8EHYpdvI  # 2,633,425 views, 20m, سورة يس | المصحف المرئي للشيخ ناصر القطامي من رمضان ١٤٣٨هـ | Surah-YaSin
+https://www.youtube.com/watch?v=T4HSmRQ2IHM  # 2,273,005 views, 7m, [ Emotional Quran Recitation ] Surah Al-Haqqah - Nasser Al Qatami [ English Tran
+https://www.youtube.com/watch?v=U2AV2TqJmfQ  # 2,236,556 views, 24m, سورة مريم | المصحف المرئي للشيخ ناصر القطامي من رمضان ١٤٣٨هـ | Surah-Maryam
+https://www.youtube.com/watch?v=7FyCCViqTq4  # 2,168,968 views, 35m, أداء مهيب وتلاوة خاشعة فضيلة الشيخ ناصر القطامي Beautiful Quran Recitation
+https://www.youtube.com/watch?v=ZYEQSi3P6dI  # 2,118,627 views, 45m, "سورة يوسف" بآداء محبر وخاشع للشيخ ناصر القطامي ~| رمضان1433
+https://www.youtube.com/watch?v=WX5a2XS_bes  # 1,809,913 views, 40m, 012 Yusuf (Nasir Al Qatami)
+
+# Islam Sobhi
+https://www.youtube.com/watch?v=pLP-x3JD1tw  # 154,275,493 views, 31m, سورة الكهف (كاملة) | القارئ اسلام صبحي
+https://www.youtube.com/watch?v=zRHS9JEeHsM  # 72,989,629 views, 35m, سورة يوسف (كاملة) | القارئ اسلام صبحي
+https://www.youtube.com/watch?v=Nnre-vnHyp0  # 51,352,891 views, 10m, Surah Ar-Rahman (complete) | Reciter: Islam Sobhi
+https://www.youtube.com/watch?v=z2YwXCjEdOM  # 38,869,162 views, 16m, سوره يس اسلام صبحي
+https://www.youtube.com/watch?v=CfUyuODfdLQ  # 32,662,651 views, 17m, سورة فصلت - كامله | القارئ اسلام صبحي | ارح قلبك هدوء
+https://www.youtube.com/watch?v=UBuzzQVpDlE  # 30,245,917 views, 18m, Quran Surat Maryam | سورة مريم ( كاملة ) اسلام صبحي
+https://www.youtube.com/watch?v=ZWS6lDIZdRs  # 23,593,990 views, 7m, السورة المنجية من عذاب القبر | سورة الملك  | تلاوه خاشعه القارئ اسلام صبحى
+https://www.youtube.com/watch?v=WXPp9Lw7Z8I  # 18,290,824 views, 6m, Surah Al-Insan - Full Recitation | Islam Sobhi | Soothe Your Heart and Find Peac
+https://www.youtube.com/watch?v=U31q1e-JH-w  # 14,120,802 views, 25m, سورة طه اسلام صبحي | تلاوة تحير العقول والقلوب
+https://www.youtube.com/watch?v=zMrxMS-YFvA  # 12,575,790 views, 29m, حصريا ولأول مرة سورة النور كاملة بصوت اسلام صبحي || Surat AnNur by Islam Sobhy
+https://www.youtube.com/watch?v=zTepHmX35BA  # 11,182,446 views, 19m, Ayat ul Kursi | 20X | Recited by Islam Sobhi | Beautiful Recitation
+https://www.youtube.com/watch?v=uhyEAoiJklk  # 8,363,067 views, 16m, Islam Sobhi | and we have nothing but to rely on God, and He has guided us to ou
+
+# Abdullah Al-Juhany
+https://www.youtube.com/watch?v=WeU9mlMSptk  # 5,136,785 views, 7m, من اروع وأجمل ماترنم به الشيخ عبدالله الجهني
+https://www.youtube.com/watch?v=eQR1-PBFExU  # 1,440,426 views, 51m, روائع الفجر | فجريات تجلَّى وأبدع فيها د. عبدالله الجهني من شهر صفر 1444 هـ
+https://www.youtube.com/watch?v=rxaMG_TSx1Q  # 1,305,925 views, 40m, جزء عَمَّ - عبدالله الجهني - Juz Amma - Abdullah Al-Juhani - (30)
+https://www.youtube.com/watch?v=f0hrvdK_BL0  # 1,266,307 views, 18m, الغريد الشيخ د. عبدالله الجهني يسطر أروع الترانيم المذهلة في أطهر البقاع! | فروض
+https://www.youtube.com/watch?v=vg4t7XtOimc  # 1,217,077 views, 21m, Sourate Al Kahf Abdullah Awad Al Juhani
+https://www.youtube.com/watch?v=w6WQc_C78fU  # 1,146,889 views, 63m, القطف الجني لتلاوات الشيخ عبدالله الجهني | شهر محرم 1446 هـ  "الحلقة السبعون"
+https://www.youtube.com/watch?v=EENya53ydcw  # 866,449 views, 24m, من أروع ما قرأ الشيخ عبد الله الجهني عام 1419 هـ سورة الأنفال من المسجد النبوي ا
+https://www.youtube.com/watch?v=EX9ZHYldDqo  # 706,603 views, 18m, تلاوة تاريخية بإبداع منقطع النظير يرتل د. عبدالله الجهني سورة إبراهيم | تهجد ليل
+https://www.youtube.com/watch?v=qVp-vJoNt28  # 459,091 views, 21m, shaikh abdullah al juhani 1419 1999 in madenah taraweeh surah nisa
+https://www.youtube.com/watch?v=mbU7Clwjrb8  # 433,743 views, 47m, Sheikh Juhany at his BEST
+https://www.youtube.com/watch?v=zRruNiOBzrE  # 385,823 views, 21m, Al-Kahf: 18
+https://www.youtube.com/watch?v=AmE4dpNaOls  # 375,023 views, 21m, Quran 18   Surah Al Kahf سورة الكهف   Sheikh Abdullah Al Juhany - With English T
+
+# Bandar Baleela
+https://www.youtube.com/watch?v=bcLSMqirwqA  # 4,243,706 views, 8m, Ihram| Makkah Fajr 8th Dul Hijjah 1434-2013 Sheikh Baleela
+https://www.youtube.com/watch?v=dXA_LxFKJ18  # 2,830,510 views, 58m, روائع الفجر | تلاوات شجيَّة ترقق القلوب للشيخ بندر بليلة من 8-14 صفر 1444 هـ
+https://www.youtube.com/watch?v=i13eD2JnUqE  # 2,179,123 views, 39m, من أروع الليالي الرمضانية التي أبدع فيها الشيخ بندر بليلة بأداء أبهر السامعين | 
+https://www.youtube.com/watch?v=ZKVvHmDe_0g  # 1,680,577 views, 6m, Inilah 8 Irama Alfatihah Syeikh Bandar Al-baleela
+https://www.youtube.com/watch?v=r8srRYD62Is  # 1,667,732 views, 22m, ليلة مميزة أبدع فيها الشيخ بندر بليلة⁩ بين البيات والحجاز الخاشع | ليلة 10 رمضان
+https://www.youtube.com/watch?v=6Ymr80SR25A  # 1,395,040 views, 8m, Syeikh Bandar Balilah - Surah Al Mulk سورة الملك | Tadabbur Daily
+https://www.youtube.com/watch?v=UW3greh0euc  # 1,308,801 views, 24m, بإبداع منقطع النظير الشيخ بندر بليلة يقرأ سورة الزمر و يحبر أجمل تحبير في آخر لي
+https://www.youtube.com/watch?v=853nev1rZ-w  # 835,837 views, 28m, روائع الفجر | سورة المؤمنون كاملة للشيخ بندر بليلة Sheikh Bandar Balilah | Surah
+https://www.youtube.com/watch?v=wvwwlZnC7Wc  # 720,803 views, 10m, Very Emotional Quran   Bandar Balila
+https://www.youtube.com/watch?v=rrPIPSiQhhQ  # 640,600 views, 9m, #Hajj 2013: Lovely Recitation by Sheikh Baleela w/ Translation | 'Isha 8th Dul H
+https://www.youtube.com/watch?v=9jRinyPPvSw  # 619,602 views, 21m, SUARA MERDU SYAIKH BANDAR BALILAH || Imam Masjidil haram
+https://www.youtube.com/watch?v=vCpdCeS72gI  # 533,377 views, 8m, AMAZING QURAN Shaykh Baleela one of best recitations you will hear.
+
+# Idris Abkar
+https://www.youtube.com/watch?v=cF6rNGjtFCY  # 12,812,382 views, 75m, Сильная Рукъя - лечение от колдовства, порчи , сглаза , Изгнание Джиннов Идрис А
+https://www.youtube.com/watch?v=aJMRZ_fxiuo  # 11,775,569 views, 75m, Complete Ruqyah AR - Cure & Protection - Black Magic & Jinn | 4K ISLAM
+https://www.youtube.com/watch?v=-gLJR0qejOI  # 8,760,529 views, 11m, Morning Dua
+https://www.youtube.com/watch?v=K1cA-E6MoBU  # 8,598,500 views, 5m, Qari Ibrahim Idris - Surah Al-Furqan: 61-77
+https://www.youtube.com/watch?v=2wFnjE8BWOo  # 6,277,224 views, 75m, 4. RUKJE (Sherim me Kuran) - Reciton Shejkh Idris Al Abkar
+https://www.youtube.com/watch?v=aT6SlNqNlAA  # 5,649,615 views, 60m, Idris Abkar relaxing and peacful Quran 1 hour | ساعة من اجمل تلاوات ادريس ابكر
+https://www.youtube.com/watch?v=IBZ9E8H9D6I  # 4,858,892 views, 75m, Ar-Ruqyah Ash-Shariah, Sihr, Jinns, Ayn, Quranheilung - Idris Abkar
+https://www.youtube.com/watch?v=OrjqowR3wOU  # 4,271,864 views, 36m, Sheikh Idrees Abkar - Quran (18) Al-Kahf - سورة الكهف
+https://www.youtube.com/watch?v=novvDVJcHso  # 4,117,358 views, 36m, Idris Abkar ~ Surah Al Kahf - full سوره الكهف
+https://www.youtube.com/watch?v=q-7sbhYCF74  # 4,043,291 views, 20m, ادريس ابكر يسطر الابداع والخشوع ويبكي المصليين سورة يوسف
+https://www.youtube.com/watch?v=GXlJ3VaNMLY  # 3,405,731 views, 60m, Surah Al-Furqan | Verse 61-77 | Qari Ibrahim Idris | 1 Hour
+https://www.youtube.com/watch?v=z0KNzQCA8d4  # 3,207,868 views, 34m, Tahajjud 2024: 28th Night | 07 April 2024 [ Qari Ibrahim Idris ]
+
+# Hazza Al-Balushi
+https://www.youtube.com/watch?v=GkjNROBu6l0  # 28,730,317 views, 13m, NEW | beautiful Quran recitation | heart soothing voice
+https://www.youtube.com/watch?v=mdhWHYXuSsU  # 28,674,337 views, 13m, Kiraat will rest your soul! S Surat Al-Hijr - Hazza al Balushi هزاع البلوشي
+https://www.youtube.com/watch?v=tnLx7mif5Vc  # 23,464,051 views, 18m, هزاع البلوشي - سورة مريم / Hazza Alblushi - Surat Mariam
+https://www.youtube.com/watch?v=DerApQ5Hrzg  # 22,445,409 views, 15m, the most beautiful Quran Recitation|| Heart Touching || Really emotional ||
+https://www.youtube.com/watch?v=sUvS9VvKSfM  # 21,568,953 views, 36m, هزاع البلوشي | ما تيسر من القرآن الكريم
+https://www.youtube.com/watch?v=HMMaA7S3xgM  # 11,327,763 views, 32m, Surah/Quran Al-Kahf (سورة الكهف) - Magnificent Recitation That Soothes the Heart
+https://www.youtube.com/watch?v=d2IUQBFXg08  # 9,039,639 views, 32m, Surah Al Kahf سورة الكهف- Hazza Al Balushi الشيخ هزاع البلوشي سورة الكهف  | With
+https://www.youtube.com/watch?v=gMasNoUHdjY  # 8,659,137 views, 13m, سورة الحجر (كاملة) | القارئ هزاع البلوشي | Surah Al-Hijr – Hazza Alblushi (Full 
+https://www.youtube.com/watch?v=7ioinIFZpos  # 6,404,097 views, 13m, سورة الفاتحة والحجر بصوت القارئ هزاع البلوشي
+https://www.youtube.com/watch?v=FxwfKJKJMdg  # 6,100,074 views, 13m, MAGNIFIQUE RÉCITATION DU CORAN A PLEURER D'ÉMOTION !! (sourate 15 Al Hijr)
+https://www.youtube.com/watch?v=0UaYKCA2-ZM  # 4,382,316 views, 13m, Surah Al Hijr  Hazza Al Balushi: Soothing Recitation   سورة الحجر   هزاع البلوشي
+https://www.youtube.com/watch?v=vVaLj5DD9TA  # 3,985,377 views, 13m, Ruhunuzu dinlendirecek Kıraat! ᴴᴰ Hicr Suresi   Hazza al Balushi هزاع البلوشي
+
+# Raad Al-Kurdi
+https://www.youtube.com/watch?v=1LSKA6wWHIg  # 58,720,342 views, 7m, فجرية جميلة وهادئة من سورة النازعات بصوت القارئ : رعد بـن محمد الكردي " Full HD
+https://www.youtube.com/watch?v=otpelZ0qI2s  # 38,846,407 views, 20m, رعد محمد الكردي من اجمل ما قرأ سورة طه
+https://www.youtube.com/watch?v=jHZMsEinTwk  # 16,425,820 views, 40m, سورة الكهف كاملة بتلاوة جميلة  للقارئ رعد الكردي من رمضان 1439 _ 2018
+https://www.youtube.com/watch?v=oB14FKhqDwA  # 15,086,767 views, 7m, Emotional Quran recitation by Qari Muhammad Al Kurdi
+https://www.youtube.com/watch?v=tWeruDNl3Qg  # 14,439,837 views, 6m, رعد  محمد الکردي - قراءة ما تيسر من {سورة  المنافقون + سورة التين} قضاء رانية - 
+https://www.youtube.com/watch?v=iaacJNE_is8  # 13,456,987 views, 35m, رعد محمد الكردي - سورة القصص كاملة / ليلة 29 رمضان 1438هـ
+https://www.youtube.com/watch?v=MlCXPjpTVZk  # 12,086,000 views, 32m, Surah Maryam Heart Soothing Quran Recitation | Muhammad Al Kurdi
+https://www.youtube.com/watch?v=5QRVRajqAQ8  # 11,962,088 views, 39m, تلاوة خاشعة لما تيسَّر من سورة هود - القارئ رعد الكردي (من صلاة التهجد رمضان 143
+https://www.youtube.com/watch?v=9CN-31h_wK4  # 7,832,911 views, 24m, ترتيل جميل للقارئ رعد محمد الکردي - سورة المؤمنون كاملة HD 1080
+https://www.youtube.com/watch?v=YrlNqqT3g5c  # 7,569,498 views, 25m, قراءة مبهرة لــ(سورة مريم) كاملة من صلاة القيام للشيخ رعد الكردي 1440/2019
+https://www.youtube.com/watch?v=oCX21DHd0M4  # 6,193,041 views, 40m, Surah Al Kahf full by Muhammad Al Kurdi
+https://www.youtube.com/watch?v=d_TuTzx0U1Y  # 5,877,423 views, 11m, تلاوة خاشعة مبكية للشيخ رعد الكردي من سورة طه 1440/2019
+
+# Muhammad Al-Luhaidan
+https://www.youtube.com/watch?v=9zu7dpztLFk  # 11,129,952 views, 18m, سورة التوبة تلاوة خاشعة ❤️ / القارئ محمد اللحيدان
+https://www.youtube.com/watch?v=UVzbB8RjSbc  # 6,509,212 views, 19m, Muhammad al-Luhaydan - Surah 19 «Maryam»
+https://www.youtube.com/watch?v=I6hIWAYwx-M  # 6,235,729 views, 25m, {شاهد كيف قرأ محمد اللحيدان سورة المؤمنون} ؟ Surat Al-Mu'minun - Muhammad Al-Luh
+https://www.youtube.com/watch?v=LNEjDiwhGkk  # 4,840,425 views, 25m, {شاهد كيف قرأ محمد اللحيدان سورة المؤمنون} ؟ Surat Al-Mu'minun - Muhammad Al-Luh
+https://www.youtube.com/watch?v=hl-WqunI66E  # 4,328,993 views, 9m, Shaykh Muhammad Al- Luhaidan.
+https://www.youtube.com/watch?v=4mKkFF8q-LI  # 3,999,665 views, 4m, Surah Al-Furqan (61-77): Sheikh Muhammad Al-Luhaidan (English/Urdu Subtitles)
+https://www.youtube.com/watch?v=MfvO-shym-8  # 2,912,120 views, 4m, quran recitation really beautiful amazing crying Emotional by Sheikh Muhammad Al
+https://www.youtube.com/watch?v=aN1LfrV_DMk  # 2,927,106 views, 15m, (My Favourite Recitation) Legendary Quran Recitation Of Surah Al-Furqan - Muhamm
+https://www.youtube.com/watch?v=Mg9gkMrgqro  # 2,721,567 views, 4m, Surah Al-Furqan [61-77] Muhammad Al Luhaidan | ‎سورة الفرقان محمد اللحيدان وكان 
+https://www.youtube.com/watch?v=MqCD3W29P0U  # 2,584,990 views, 21m, Мухаммад аль-Люхайдан - Сура «Аль-Фуркан»
+https://www.youtube.com/watch?v=35CaLzU7qvg  # 2,560,814 views, 14m, Surah Ya-Seen (Muhammad Al-Luhaidan)
+https://www.youtube.com/watch?v=eAswnbWptBM  # 2,533,246 views, 66m, محمد اللحيدان   -   روائع التلاوات
+
+# Abu Bakr Al-Shatri
+https://www.youtube.com/watch?v=AVWAVUW_sH8  # 1,173,260 views, 30m, Surah Al Kahf سورة الكهف : Sheikh Abu Bakr Shatri - English Translation
+https://www.youtube.com/watch?v=-OJJu8KKKsA  # 1,129,578 views, 2m, تلاوة نادرة للشيخ ابوبكر الشاطري سورة غافر
+https://www.youtube.com/watch?v=dHgkscIdruc  # 1,026,112 views, 9m, Abu Bakr Ash-Shatri --- Surah Ar-Rahman (VERY RARE RECITATION)
+https://www.youtube.com/watch?v=Zzwxbujhtr8  # 971,226 views, 14m, Sheikh Abu Bakr Shatri- Surah Yasin سورة يس (FULL RECITATION)!
+https://www.youtube.com/watch?v=T6xfIhz3xB4  # 812,747 views, 15m, Sheikh Abu Bakr Al-Shatri - BREATHTAKING
+https://www.youtube.com/watch?v=Ky1MwH2gx2o  # 760,029 views, 4m, Sheikh Abu Bakr Ash Shatri - Surah Naba' (Beautiful!!)
+https://www.youtube.com/watch?v=J8DZOoPff9U  # 690,618 views, 7m, Абу Бакр аш-Шатри | Сура 78 «ан-Наба»
+https://www.youtube.com/watch?v=mxIhX29wbMM  # 622,984 views, 30m, Surah Kahf | Abu Bakr ash-Shatri  سورة الكهف | ابو بكر الشاطري
+https://www.youtube.com/watch?v=IAwhT7KszNs  # 611,376 views, 14m, Surah Yaseen | Abu Bakr ash Shatri سورة يس | ابو بكر الشاطري
+https://www.youtube.com/watch?v=lT2MfjN3n6M  # 566,855 views, 8m, Surah Waqiah - Abu Bakr al-Shatri
+https://www.youtube.com/watch?v=1yHXI3UnkoY  # 561,972 views, 15m, Such a beautiful recitation, I can't find the words to describe it | Sheikh Abu 
+https://www.youtube.com/watch?v=Xchlh-GMxwE  # 489,596 views, 52m, Abu Bakr Ash-Shatri - Juz 'Amma - Taraweeh 1432
+
+# Fares Abbad
+https://www.youtube.com/watch?v=oIArofw57rg  # 6,248,773 views, 27m, سورة الكهف فارس عباد - Surah Al-kahf Fares Abbad
+https://www.youtube.com/watch?v=YemSpFfeIkM  # 5,643,379 views, 27m, القارئ فارس عباد | سورة الكهف كاملة
+https://www.youtube.com/watch?v=Jra_arHGt5w  # 5,514,800 views, 13m, أذكار الصباح بصوت مؤثر - فارس عباد Adkar sabah fares Abbad
+https://www.youtube.com/watch?v=xoql3FOiZGQ  # 4,188,482 views, 35m, سورالرزق (يس - الرحمن - الواقعة - الملك) - الشيخ فارس عباد 🕋🌙
+https://www.youtube.com/watch?v=wEZqu0U42Ac  # 2,230,118 views, 58m, فارس عباد | سورة الأعراف | fares abbad | sorat Al-A’raf
+https://www.youtube.com/watch?v=OqfAO8Zgiv4  # 2,144,559 views, 18m, القارئ فارس عباد | سورة مريم كاملة
+https://www.youtube.com/watch?v=UmaEgpN9HQ8  # 1,869,912 views, 43m, تلاوة هادئة   سورة التوبة   فارس عباد   Sorah At Tawbah   Beautiful Qur'an Recit
+https://www.youtube.com/watch?v=76y_JDKc2-U  # 1,789,759 views, 62m, رقية المنزل ♥️ سورة الكهف يس سورة الواقعة سورة الملك سورة الرحمن الشيخ فارس عباد
+https://www.youtube.com/watch?v=H9vOrb1vHNs  # 857,922 views, 13m, Surah Yasin Fares Abad سورة يس للشيخ فارس عباد
+https://www.youtube.com/watch?v=b4HvdORr_WE  # 452,077 views, 18m, سورة مريم فارس عباد - Surah Maryam Fares Abbad
+https://www.youtube.com/watch?v=MIr6b9KWeDA  # 346,150 views, 27m, سـورة الكهف كاملة بصوت القارئ فارس عباد - Surat Al-Kahf Fares Abbad
+https://www.youtube.com/watch?v=9PziXvxucm0  # 254,971 views, 27m, Fares Abbad - Al-kahf سورة الكهف - فارس عباد
+
+# Hani Ar-Rifai
+https://www.youtube.com/watch?v=lLx2AeoQxg0  # 14,280,727 views, 81m, Surah Yasin, Al-Waqiah, Al-Mulk, Ar-Rahman, Al-Kahfi Paling Merdu | Suara yang B
+https://www.youtube.com/watch?v=1c4X55oztYM  # 8,047,462 views, 6m, Beautiful Quran Surah Al-Fajr In Urdu Must See very Emotional!!
+https://www.youtube.com/watch?v=Sm_z-BjcfBs  # 6,798,686 views, 5m, কান্না ধরে রাখার চেষ্টা ব্যার্থ হবে ♥সুরা ফাজর♥, Surah Al Fajr Bangla Translatio
+https://www.youtube.com/watch?v=KhnZReOZUeQ  # 4,410,617 views, 6m, Best Ever Emotional Quran Recitation. Qari Hani ar-Rifai Sura Fajr English and M
+https://www.youtube.com/watch?v=2u_96w43poM  # 4,190,129 views, 6m, AL FAJR TANGISAN HANI AR RIFAI AL QURAN
+https://www.youtube.com/watch?v=Cs5LjdJ5OQE  # 3,407,786 views, 7m, Hani Ar Rifai dalam Tangisan   Al Fajr
+https://www.youtube.com/watch?v=X0o1HjF8D8o  # 3,269,222 views, 5m, കണ്ണീരിൽ കുതിർന്ന പാരായണം |Surah Fajr| Emotional Qur'an Recitation By Qari Hani 
+https://www.youtube.com/watch?v=H71UOuyXtYw  # 3,218,331 views, 5m, সূরা ফজর । তেলাওয়াতে কান্না যেন থামছেই না । Sheikh Hani Ar Rifai
+https://www.youtube.com/watch?v=bvJX2opbf2o  # 3,037,850 views, 9m, সূরা আল হাশরের অশ্রুসিক্ত কোরআন তেলাওয়াত । By Hani Ar-Rifa'i
+https://www.youtube.com/watch?v=mna4qxhsvA0  # 2,922,927 views, 6m, Emotional & Tearful Recitation - Surah Al-Fajr - Hani Ar-Rifai
+https://www.youtube.com/watch?v=75Xu8N3uTbA  # 2,250,603 views, 7m, Beautiful Recitation by Hani Ar-Rifai Surah Al Fajr from the Holy Quran (Emotion
+https://www.youtube.com/watch?v=YvqopEYMnMw  # 2,243,413 views, 6m, অশ্রু ধরে রাখার চেষ্টা ব্যর্থ ┇ সূরা ফজর এর অশ্রু সিক্ত তিলাওয়াত┇Recited by Han
+
+# Muhammad Ayyub
+https://www.youtube.com/watch?v=6fB-8msmDfc  # 32,154,685 views, 6m, 571 da bir quyosh chiqdi | Muhammad Ayyub qori va «Jannat bulbullari» guruhi
+https://www.youtube.com/watch?v=YE3KbNir3As  # 12,223,421 views, 2m, Ramazon nashidasi | Muhammad Ayyub qori va «Jannat bulbullari» guruhi
+https://www.youtube.com/watch?v=dIYkBnT4xv8  # 11,806,287 views, 14m, Amazing and Beneficial Teaching style of Quran
+https://www.youtube.com/watch?v=KB40IJmlZXQ  # 6,201,606 views, 2m, Qur'onim | Muhammad Ayyub qori va «Jannat bulbullari» guruhi
+https://www.youtube.com/watch?v=7lJnKt-09BI  # 5,458,443 views, 14m, محمد أيوب "رحمه الله" - سورة فاطر - إصدار المصحف المميز
+https://www.youtube.com/watch?v=K8w3XN-g4LM  # 3,151,037 views, 21m, تلاوة نادرة للشيخ محمد ايوب رحمه الله - سورة طه كاملة 1414هـ
+https://www.youtube.com/watch?v=FtfEsD1RbLg  # 2,979,032 views, 23m, قُلْ أَغَيْرَ ٱللَّهِ أَتَّخِذُ وَلِيًّا فَاطِرِ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ| سورة
+https://www.youtube.com/watch?v=7comdOtbDT8  # 2,836,583 views, 16m, حين يبعث الصوت الذكريات.. علاء المزجاجي يُحاكي الشيخ محمد أيوب - سورة فاطر
+https://www.youtube.com/watch?v=V7zn0cMh15Y  # 2,575,984 views, 9m, [VIRAL] Quran Recitation - Ayyub Asif أيوب عاصف - With Urdu Translation - The Ho
+https://www.youtube.com/watch?v=YyaCnK1Tk4I  # 1,856,287 views, 56m, سورة الانعام الشيخ محمد أيوب رحمه الله
+https://www.youtube.com/watch?v=8dc83EdaOYI  # 1,695,794 views, 11m, تلاوة تقشعر لها الأبدان للقارئ أيوب عاصف | محفل القرآن 3
+https://www.youtube.com/watch?v=5RQeZbncyN0  # 1,660,953 views, 6m, تلاوة مباركة من سورة "الأحزاب" يتلوها الشيخ محمد أيوب يوسف
+
+# Omar Hisham Al-Arabi
+https://www.youtube.com/watch?v=tQHAwV9B8hQ  # 169,247,806 views, 13m, World's most beautiful recitation of Surah Ar-Rahman (سورة الرحمن)  | Zikrullah 
+https://www.youtube.com/watch?v=eIrRj6vDddU  # 71,954,571 views, 5m, আত্মা প্রশান্তকারী কণ্ঠে আয়াতুল কুরসি ┇ Ayat Al Qursi recited by Omar Hisham al
+https://www.youtube.com/watch?v=KGUUWufvu6E  # 60,462,468 views, 9m, সূরা মুলকের স্বর্গীয়  কোরআন  তেলাওয়াত  ।  Recited By Omar Hisham Al Arabi  | S
+https://www.youtube.com/watch?v=sHDmxMrCfCw  # 59,266,586 views, 14m, Surah Ar-Rahman (Be Heaven) سورة الرحمن
+https://www.youtube.com/watch?v=_zZmKMac8wE  # 56,029,177 views, 27m, Morning Dua in Full أذكار الصباح كاملة بدقة عالية بصوت عمر هشام العربي (adhkar) 
+https://www.youtube.com/watch?v=4AQR4i9ZZ0I  # 52,024,442 views, 80m, AYATUL KURSI X 100  | PROTECTION | اية الكرسي مكررة
+https://www.youtube.com/watch?v=K-X0YrHhgq0  # 48,433,875 views, 19m, Surah Maryam (Be Heaven) سورة مريم  Omar Hisham Al Arabi
+https://www.youtube.com/watch?v=l9oasELM_sY  # 36,370,935 views, 9m, সূরা মুলক এর স্বর্গীয় তিলাওয়াতে আত্মাকে প্রশান্ত করুন ┇ Surah Mulk Recited by 
+https://www.youtube.com/watch?v=WT54-syfquk  # 33,029,099 views, 9m, AL MULK | QURAN RECITATION | سورة الملك
+https://www.youtube.com/watch?v=jYCkj6i7Hxw  # 29,339,979 views, 10m, Surah Al Waqiah (Be Heaven) Omar Hisham سورة الواقعة
+https://www.youtube.com/watch?v=6JQx2Sjel0U  # 27,724,454 views, 23m, অন্তর শীতল করা কণ্ঠে সূরা ইয়াসীন ( سورة يس) ┇ Surah Yaseen Recited by Omar Hish
+https://www.youtube.com/watch?v=p9ao_uu_DL8  # 26,212,564 views, 40m, Surah Al Kahf (Be Heaven) سورة الكهف
+
+# Salman Al-Utaybi
+https://www.youtube.com/watch?v=2F8puRkwWWw  # 10,742,598 views, 18m, Surah Maryam (Heart Touching Quran)
+https://www.youtube.com/watch?v=H5mZhZusqTM  # 8,685,549 views, 35m, Surah Yusuf (Full Chapter) - Emotional Quran Recitation
+https://www.youtube.com/watch?v=S3hSLOKL1Ww  # 5,671,628 views, 8m, Surah Al-Mulk (THE SOVEREIGNTY) - Sheikh Mansour Al-Salimi [Beautiful Recitation
+https://www.youtube.com/watch?v=kZ3IE7llMtI  # 5,078,983 views, 29m, THE CAVE - AL-KAHF (QURANIC PROTECTION AGAINST THE DAJJAL)
+https://www.youtube.com/watch?v=ZDxTYQwqSi4  # 4,454,539 views, 23m, سورة النور تلاوة عجيبة للقارئ سلمان العتيبي
+https://www.youtube.com/watch?v=xCggU9cKBr0  # 3,621,870 views, 30m, سورة الكهف || القارئ منصور السالمي 1444هـ Surah al-Kahf _ Mansour Al-Salmi
+https://www.youtube.com/watch?v=P4_--6zN43M  # 3,293,936 views, 3m, Salman Al Utaybi | Beautiful Recitation of Quran
+https://www.youtube.com/watch?v=QMdiQn69mWw  # 3,268,219 views, 23m, Salman Al utaybi  Surah Noor with English Sub
+https://www.youtube.com/watch?v=O2b06ZTlWqw  # 2,959,973 views, 22m, Surah Al nour Salman Al Utaybi - سورة النور سلمان العتيبي - (NO Ads) (بدون اعلان
+https://www.youtube.com/watch?v=b0QMCJwJDhI  # 2,788,861 views, 4m, Soothing Recitation of Surah Maryam | Sheikh Mansour al Salimi
+https://www.youtube.com/watch?v=pdmK_bD2w1Y  # 2,454,091 views, 28m, Surah Kahf ( سورة الكهف ) Beautiful Recitation By Sheikh Alaa Aqel | SURAH KAHF 
+https://www.youtube.com/watch?v=NNwBpnT0YZ0  # 2,271,833 views, 36m, Surah Hud Salman Al Utaybi - سورة هود سلمان العتيبي - (NO Ads) (بدون اعلانات)
+
+# Ali Jaber
+https://www.youtube.com/watch?v=4XhSM8d1lD0  # 26,317,178 views, 7m, Syekh Ali Jaber - Surah Al Mulk | Tadabbur Daily
+https://www.youtube.com/watch?v=PZc4625CvAo  # 10,510,649 views, 27m, تلاوة من تراويح الحرم المكي من سورتي النمل والقصص الشيخ علي جابر 19-9-1407هـ
+https://www.youtube.com/watch?v=Aidcc5oMW90  # 6,508,816 views, 4m, Subhanallah, Sheikh Ali Jaber's voice is very melodious - Maghrib prayer in cong
+https://www.youtube.com/watch?v=BrpGpuKruEU  # 3,973,071 views, 9m, 56. SURAT AL WAQI'AH - TILAWAH ​​AL QURAN SYEKH ALI JABER
+https://www.youtube.com/watch?v=VFgkUzffLng  # 3,315,158 views, 29m, الشيخ علي جابر - سورة الكهف كاملة بجودة عالية
+https://www.youtube.com/watch?v=O9GzTNRFcBQ  # 3,356,495 views, 35m, حين يتلو الشيخ علي جابر.. يوقظ الإيمان وتطمئن القلوب
+https://www.youtube.com/watch?v=HkRRnH1vRGY  # 2,923,392 views, 55m, صلاة التراويح في الحرم المكي ليلة 28-9-1406هـ  الشيخ علي جابر Ali Jaber
+https://www.youtube.com/watch?v=ZehqB0mb9PI  # 2,878,446 views, 55m, Taraweeh Makkah en 1985 par le sheikh Ali Jaber (Rahimahullah) français
+https://www.youtube.com/watch?v=xn1_yJ_FCiA  # 2,846,443 views, 59m, حين يتلو الشيخ علي جابر.. يوقظ الإيمان ويهز القلوب بذكر الله
+https://www.youtube.com/watch?v=gWeWJepztdo  # 2,265,790 views, 52m, تلاوة هادئة الشيخ علي جابر رحمه الله سورة الاعراف كاملة مع كتابة الايات Sheikh A
+https://www.youtube.com/watch?v=T6e_Nm6DvJM  # 1,823,233 views, 18m, Sheikh Ali Jaber - Quran (19) Maryam -  سورة مريم
+https://www.youtube.com/watch?v=L7Y3SDL-x5U  # 1,469,873 views, 10m, تلاوة هادئة لشيخ علي جابر.
+
+# Abdulrahman Al-Ossi
+https://www.youtube.com/watch?v=AeXOlgA-XuM  # 60,924,232 views, 39m, Surah Yasin, Surah Ar-Rahman & Surah Al-Waqiah Full - Abdul Rahman Al Ossi
+https://www.youtube.com/watch?v=SBpMHyb0qOE  # 39,804,634 views, 51m, Surah Ar Rahman, Surah Yasin, Surah Al Mulk & Al Waqiah - Abdul Rahman Al Ossi
+https://www.youtube.com/watch?v=CrA0PfweJhQ  # 32,120,395 views, 28m, صلاة التراويح  للقارئ عبدالرحمن العوسي في جامع علي بن ابي طالب رضي الله عنه بالا
+https://www.youtube.com/watch?v=TwT6k6j7qJI  # 26,908,212 views, 11m, Surah Waqiah (سورة الواقعة) -  Spellbinding Quran VIDEO with EXPLANATION
+https://www.youtube.com/watch?v=EqAVOHrYUfI  # 15,738,919 views, 8m, INCREDIBLE & EMOTIONAL QURAN RECITATION
+https://www.youtube.com/watch?v=7P_QMvVCxoE  # 14,262,150 views, 32m, Surah Yasin | Surah Rahman | Surah Waqiah | Surah Mulk | By Sheikh Abdur-Rahman 
+https://www.youtube.com/watch?v=DtWlFYDaAk8  # 14,044,941 views, 51m, Best Quran Recitation ar Rahman! Nice koran telawat! Emotional Koran telawat! Ne
+https://www.youtube.com/watch?v=kFUi3ikZFvk  # 13,966,267 views, 32m, Best Quran Recitation | Emotional Recitation | Emotional Dua-e-Qunoot by Abdur R
+https://www.youtube.com/watch?v=wXAhbvs8Ic4  # 12,178,851 views, 17m, Dua Khatam Al Quran 2016 Abdul Rahman Al Ossi
+https://www.youtube.com/watch?v=JLR-A1CRrk8  # 11,953,767 views, 12m, Most heart touching recitation of Surah Waqiah (سورة الواقعة) With Stunning Visu
+https://www.youtube.com/watch?v=OaiOf0-kISM  # 11,650,004 views, 11m, Al Rahman
+https://www.youtube.com/watch?v=aAC9Xx7yI94  # 9,496,918 views, 22m, أجمل وأروع تلاوة لسورة الشورى بصوت القارئ عبدالرحمن العوسي1437هـ أنشر المقطع واك
+
+# Sherif Mostafa
+https://www.youtube.com/watch?v=5LBD5jPHGrA  # 37,108,919 views, 28m, سورة طه (كاملة)❤️ || تلاوة هادئة  بنبرة جميلة و خاشعة || انعزل عن ضجيج العالم قل
+https://www.youtube.com/watch?v=LISUeayOn1Q  # 21,193,197 views, 26m, سورة مريم (كاملة)❤️😍 || (شريف مصطفي) || هدوء وراحة وسكينة😴|| Quran Surat Maryam
+https://www.youtube.com/watch?v=Pk-VloTakvI  # 17,398,803 views, 56m, الرقية الشرعية لعلاج (الحسد والعين والمس) || القارئ شريف مصطفى🌹Al-Roqia Sherif M
+https://www.youtube.com/watch?v=PlgsOOp53Ak  # 7,870,587 views, 9m, أرح سمعك..تلاوة هادئة تريح القلب والعقل💜🎧 | آيات من سورة النور🌸|| شريف مصطفى
+https://www.youtube.com/watch?v=MW_gjJ5j6Yk  # 6,812,199 views, 13m, سورة الواقعة كاملة❤️ || تلاوة تريح القلب والعقل اسمعها للاخير🎧 || القارئ شريف مص
+https://www.youtube.com/watch?v=hEjXkTP4XKg  # 5,527,544 views, 29m, হৃদয় বিগলিত কণ্ঠে সূরা আত ত্বহা (طه‎)  তেলাওয়াত । By Sherif Mostafa
+https://www.youtube.com/watch?v=JTwtPT76LU8  # 5,343,497 views, 8m, Surah Al-Mulk (complete) ❤️ || A recitation as serene as the night 😴🎧 || Sharif 
+https://www.youtube.com/watch?v=PHK7IcZZ-fk  # 3,938,394 views, 7m, إصدار جديد! سورة الإنسان كاملة مرئية 🥰 || تلاوة تلامس نبضات قلبك❤️ || شريف مصطفى
+https://www.youtube.com/watch?v=kTsXw4CRFr8  # 3,819,865 views, 27m, سورة العنكبوت (كاملة)🧡||حصرياً لأول مرة!! || إملئ قلبك هدوءاً وسكينه😴❤️|| شريف م
+https://www.youtube.com/watch?v=KQ_TWSC9ViQ  # 3,734,308 views, 19m, سورة الحجر كاملة مرئية 💙🦋تلاوة حصرية من أروع التلاوات🤍||القارئ شريف مصطفى🌸💙
+https://www.youtube.com/watch?v=--hLuyMDsFk  # 3,671,209 views, 15m, The 5 most famous young reciters compete in one verse | Islam Sobhi - Abdel Rahm
+https://www.youtube.com/watch?v=pm3YyRc2hZE  # 3,351,221 views, 60m, ساعة كاملة 🕛🎧 | تلاوة تقشعر لها الأبدان بصوت شريف مصطفى🥺❤️Reciter Sherif Mostafa
+
+# Muhammad Al-Kurdi
+https://www.youtube.com/watch?v=DPbGv3yVVts  # 6,803,432 views, 14m, إبداع القارئ رعد الكردي في رمضان 1439 تلاوة خيالية من سورة هود
+https://www.youtube.com/watch?v=HEbDHXprygc  # 6,597,518 views, 40m, 🕌 СУРА ''АЛЬ КАХФ'' - МУХАММАД АЛЬ-КУРДИ. В ПЯТНИЦУ ПРОЩАЕТСЯ ГРЕХИ МЕЖДУ ДВУМЯ 
+https://www.youtube.com/watch?v=wN8wOOZfqgw  # 6,218,295 views, 40m, Сура Аль - Кахф ( سورة الكهف ) чтец Раыд Мухаммад Курди - Рамадан - 2018 г
+https://www.youtube.com/watch?v=R0fpTUJ8aXw  # 5,828,785 views, 27m, "ترتيل جميل" سورة العنكبوت كاملة للشيخ رعد الكردي ١٤٤٠/٢٠١٩
+https://www.youtube.com/watch?v=N69iZPwRneM  # 5,797,812 views, 21m, سورة يس "كاملة" للقارئ رعد محمد الكردي
+https://www.youtube.com/watch?v=UL_yfShDPjA  # 5,738,260 views, 23m, رعد بن محمد الكردي " قراءة لما تيسر من سورة طه (1- 104) ليلة 29 رمضان 1437هـ
+https://www.youtube.com/watch?v=wIZO07zCTVg  # 5,230,764 views, 35m, من اروع تلاوات القارئ رعد الكردي ترتيل مميز لـــ|سورة يونس|
+https://www.youtube.com/watch?v=LPbICilymPk  # 4,876,816 views, 18m, رعد الكردي , يذهل الجميع 'بسورة يس' في أجمل الليالي | ليلة 29 رمضان 1442
+https://www.youtube.com/watch?v=FOEc3A-eHj8  # 4,177,825 views, 77m, سورة آل عمران كاملة للقارئ رعد الكردي  full surah Aal Imaraan Raad Alkurdi
+https://www.youtube.com/watch?v=ADnzFn94VMk  # 4,120,799 views, 15m, تلاوة مليئة بالترنم ۝سورة محمد كاملة للقارئ الشيخ رعد الكردي ليلة ٢٧رمضان١٤٤٠/٢٠
+https://www.youtube.com/watch?v=azRV6zSEXvo  # 4,098,251 views, 6m, Surah An-Naazi'aat with English translation | Sheikh Raad alkurdi
+https://www.youtube.com/watch?v=s1w9t4YwJeg  # 4,067,570 views, 45m, لأول مرة تلاوة مرئية مبهرة | سورة يوسف "كاملة" 4k
+
+# Ahmad Al-Nufais
+https://www.youtube.com/watch?v=jfZ_tCupttk  # 59,512,706 views, 32m, آيات السكينة لدفع القلق والهموم | AYAT OF TRANQUILITY - SAKINAH
+https://www.youtube.com/watch?v=iFY0WpGIYU4  # 35,400,164 views, 7m, Surah Al-Mulk  | Official Video by Ridjaal Ahmed
+https://www.youtube.com/watch?v=nRuai8aXeHQ  # 28,546,755 views, 36m, Very calming recitation of Surah AL KAHF (the Cave) سورة الكهف ⋮ Zikrullah TV
+https://www.youtube.com/watch?v=rP0B2d7-lR8  # 22,332,094 views, 8m, Beautiful Quran Recitation Surat Al Mulk سورة الملك Abu Usamah
+https://www.youtube.com/watch?v=ovS16H7YYUE  # 18,997,614 views, 9m, Beautiful Recitation (Surah Imran/Dhariyat): Sheikh Mansour As-Salimi الشيخ منصو
+https://www.youtube.com/watch?v=vJfJrBuBb0g  # 8,595,899 views, 5m, سورة النبأ | عثمان مشعل الحداد
+https://www.youtube.com/watch?v=RbGKc4d-a80  # 8,092,454 views, 7m, Surah Al-Mulk (The Sovereignty) | سورة الملك | Ridjaal Ahmed
+https://www.youtube.com/watch?v=LfB0HYIfc-M  # 7,419,788 views, 6m, هو الله | الأكثر استماعًا تلاوة أخاذة من #رمضان١٤٤٠ (Must listen! Emotional Reci
+https://www.youtube.com/watch?v=Nnd641CP1k8  # 6,643,392 views, 11m, Voice from Heart Beautiful Quran Recitation by Sheikh Ahmed Mokhtar | AWAZ
+https://www.youtube.com/watch?v=Um8O5JPWawg  # 6,560,959 views, 33m, Surah Al Kahf - Ahmad Al-Shalabi [ 018 ] I Bacaan Quran Merdu
+https://www.youtube.com/watch?v=ihXqEaojzOE  # 6,452,021 views, 42m, ما سمعها محزون إلا سرّي عنه !!💛
+https://www.youtube.com/watch?v=nfasn-qi2GA  # 5,915,179 views, 40m, Surah Yusuf - Ahmad Al-Shalabi [ 012 ] I Bacaan Quran Merdu
+
+# Abdullah Al-Mousa
+https://www.youtube.com/watch?v=HbUvKev2iMI  # 13,891,950 views, 24m, سورة الشعراء تلاوة عطرة لشيخ عبدالله الموسى  رابط التحميل في الوصف
+https://www.youtube.com/watch?v=i2tIdjc1Wuo  # 9,866,598 views, 8m, Beautiful Voice | Amazing Quran Recitation | Surah As-Sajdah by Sheikh Abdullah 
+https://www.youtube.com/watch?v=YUkCw45EDOg  # 6,140,332 views, 6m, عبدالله الموسى (إن تعذبهم فإنهم عبادك وإن تغفرلهم فإنك أنت العزيزالحكيم) Abdulla
+https://www.youtube.com/watch?v=8beHevH9PLo  # 2,460,492 views, 7m, عبدالله الموسى (ونادى أصحاب النار أصحاب الجنة) الأعراف Abdullah Almousa (Quran) 
+https://www.youtube.com/watch?v=O-esw6z1meE  # 2,230,181 views, 5m, عبدالله الموسى (فسبحان الله حين تمسون وحين تصبحون) الروم Abdullah Almousa (Quran
+https://www.youtube.com/watch?v=lYOdYf8NYxg  # 1,982,991 views, 23m, عبدالله الموسى (سورة طه كاملة) رمضان ١٤٤٠هـ Abdullah Almousa
+https://www.youtube.com/watch?v=yTxK1fYIMOA  # 1,844,020 views, 36m, عبدالله الموسى (سورة يوسف كاملة) ١٤٣٨هـ
+https://www.youtube.com/watch?v=oYTXn2sgZJ4  # 906,576 views, 16m, القارئ | عبدالله الموسى  سورة يس كاملة
+https://www.youtube.com/watch?v=o8PcYyokzyQ  # 860,517 views, 25m, القارئ | عبدالله الموسى سورة طه كاملة Best Recitation for Surat Taha- Abdullah A
+https://www.youtube.com/watch?v=5GBKVz_GwEY  # 856,101 views, 28m, القارئ | عبدالله الموسى سورة الكهف كاملة Surah Al Kahf (The Cave) Abdullah Al Mo
+https://www.youtube.com/watch?v=8b0KnvrqvHE  # 739,859 views, 36m, عبدالله الموسى (سورة يونس كاملة) رمضان ١٤٤٠هـ Abdullah Almousa
+https://www.youtube.com/watch?v=nYaQsaHjjRo  # 693,863 views, 14m, الحجرات و ق | بالأداء العراقي المؤثر يرتل الشيخ عبدالله الموسى | ليلة 28 مضان 14

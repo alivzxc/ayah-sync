@@ -14,6 +14,7 @@ Each video: update check -> skip if the server already has it -> download
 (yt-dlp) -> whole-video sync on this GPU -> upload. Needs server/.presync_token.
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -23,6 +24,7 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+FAILED = HERE / "presync_lists" / ".failed"     # video ids that crashed once already
 SERVER = "https://alivzxc--ayah-sync-api.us-east.modal.run"
 YT_ID = re.compile(r"(?:[?&]v=|youtu\.be/|/shorts/|/embed/|/live/)([A-Za-z0-9_-]{11})")
 
@@ -105,6 +107,10 @@ def main():
     for n, vid in enumerate(ids, 1):
         tag = f"[{n}/{len(ids)}] {vid}"
         try:
+            if FAILED.exists() and FAILED.read_text().split().count(vid) >= 2:
+                say(f"{tag}: crashed twice before, skipping")
+                failed += 1
+                continue
             if not force and on_server(vid):
                 say(f"{tag}: already in the library, skipping")
                 skipped += 1
@@ -128,8 +134,18 @@ def main():
             say(f"{tag}: server said {e.code} {e.read()[:200]!r}")
             failed += 1
         except Exception as e:
-            say(f"{tag}: failed: {str(e).splitlines()[-1][:200]}")
+            msg = str(e).splitlines()[-1][:200] if str(e) else type(e).__name__
+            say(f"{tag}: failed: {msg}")
             failed += 1
+            if "CUDA" in str(e) or "device-side" in str(e):
+                # A CUDA error leaves the GPU unusable for this process: note the
+                # video (a second crash skips it) and start over; finished videos
+                # are skipped because the server already has them.
+                FAILED.parent.mkdir(exist_ok=True)
+                with FAILED.open("a") as f:
+                    f.write(vid + "\n")
+                say("Graphics card error: restarting and carrying on…\n")
+                os.execv(sys.executable, [sys.executable, "-u", *sys.argv])
     say(f"\nDone: {done} added, {skipped} already there, {failed} failed.")
 
 
