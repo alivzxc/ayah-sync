@@ -214,7 +214,8 @@ def fetch_and_align(url: str, key: str, duration: float) -> str:
 
 
 # ---------------------------------------------------------------------- web
-@app.function(image=web_image, volumes={"/tl": timelines}, max_containers=3, scaledown_window=300)
+@app.function(image=web_image, volumes={"/tl": timelines}, max_containers=3, scaledown_window=300,
+              secrets=[modal.Secret.from_name("ayah-sync-admin")])
 @modal.concurrent(max_inputs=40)
 @modal.asgi_app()
 def api():
@@ -245,7 +246,7 @@ def api():
 
     @web.get("/v1/health")
     def health():
-        return {"ok": True, "model": MODELS[0], "device": "cloud"}
+        return {"ok": True, "model": MODELS[0], "device": "cloud", "v": 3}
 
     @web.post("/v1/start")
     async def start(req: Request):
@@ -298,6 +299,22 @@ def api():
         if out.get("error"):
             return err(404, out["error"])
         return out
+
+    @web.post("/v1/upload")
+    async def upload(req: Request):
+        """A whole-video timeline synced elsewhere (server/presync.py on a home
+        connection, which YouTube doesn't block). Needs the admin token."""
+        import hmac
+        import os
+        token = req.headers.get("authorization", "").removeprefix("Bearer ").strip()
+        if not token or not hmac.compare_digest(token, os.environ.get("ADMIN_TOKEN", "")):
+            return err(403, "Not allowed.")
+        body = await req.json()
+        key, tl = str(body.get("key") or ""), body.get("timeline")
+        if not re.fullmatch(r"yt:[A-Za-z0-9_-]{11}", key) or not isinstance(tl, dict) or not tl.get("ayahs"):
+            return err(400, "Bad upload.")
+        _write(key, {"complete": True, "timeline": tl, "updated": time.time(), "source": "presync"})
+        return {"ok": True, "ayahs": len(tl["ayahs"])}
 
     @web.get("/v1/timeline")
     def get_timeline(key: str):
