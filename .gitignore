@@ -18,3 +18,4 @@ __pycache__/
 # pre-sync upload key (private)
 server/.presync_token
 server/presync_lists/.failed
+server/presync_lists/.done

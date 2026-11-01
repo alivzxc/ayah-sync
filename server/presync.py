@@ -25,6 +25,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FAILED = HERE / "presync_lists" / ".failed"     # video ids that crashed once already
+DONE = HERE / "presync_lists" / ".done"         # video ids uploaded from this computer
 SERVER = "https://alivzxc--ayah-sync-api.us-east.modal.run"
 YT_ID = re.compile(r"(?:[?&]v=|youtu\.be/|/shorts/|/embed/|/live/)([A-Za-z0-9_-]{11})")
 
@@ -86,7 +87,7 @@ def upload(vid, tl, token):
 def main():
     args = sys.argv[1:]
     force = "--force" in args
-    args = [a for a in args if a != "--force"]
+    args = [a for a in args if a not in ("--force", "--check-server")]
     if not args:
         say(__doc__)
         return
@@ -111,7 +112,13 @@ def main():
                 say(f"{tag}: crashed twice before, skipping")
                 failed += 1
                 continue
-            if not force and on_server(vid):
+            if not force and DONE.exists() and vid in DONE.read_text().split():
+                skipped += 1
+                continue
+            # (Asking the server costs about a minute per video because it reloads
+            # its library, so the local .done list is the skip check; only the
+            # server could have it otherwise via another computer, which is rare.)
+            if not force and "--check-server" in sys.argv and on_server(vid):
                 say(f"{tag}: already in the library, skipping")
                 skipped += 1
                 continue
@@ -127,6 +134,9 @@ def main():
                 failed += 1
                 continue
             r = upload(vid, tl, token)
+            DONE.parent.mkdir(exist_ok=True)
+            with DONE.open("a") as f:
+                f.write(vid + " ")
             passages = ", ".join(f"{p['from']}–{p['to']}" for p in tl.get("passages", []))
             say(f"{tag}: synced {r['ayahs']} ayahs ({passages}) in {time.time() - t:.0f}s, uploaded ✓")
             done += 1
