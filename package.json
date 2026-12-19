@@ -1,7 +1,7 @@
 {
   "name": "ayah-sync",
-  "version": "0.2.0",
-  "description": "Follows Quran recitation videos word by word and shows the translation. Needs the Ayah Sync helper running on your computer.",
+  "version": "0.2.1",
+  "description": "Follows Quran recitation videos word by word and shows the translation.",
   "type": "module",
   "scripts": {
     "fetch-data": "node scripts/fetch-quran-data.mjs",

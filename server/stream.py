@@ -24,6 +24,8 @@ from align import SR, split_at_silence, transcribe_chunks, build_timeline
 
 WINDOW_S = 90.0      # audio re-aligned on every piece
 SETTLE_S = 8.0       # ayahs starting this far into the window are taken from the new pass
+MAX_PAD_S = 120.0    # longest run of lost audio replaced with silence
+HOLE_S = 4.0         # a whole viewing may miss this much at any one spot
 MAX_TAIL_S = 60.0    # never transcribe more than this much uncommitted audio at once
 
 
@@ -100,6 +102,38 @@ def add_piece(seg: dict, audio_all: np.ndarray, asr, matcher, ctc, multilingual=
     seg["ayahs"] = merged
     seg["audio_from"] = min(w0, seg["cut"])     # later windows never start earlier
     return seg["ayahs"]
+
+
+def place(seg: dict, t0: float, pcm: bytes):
+    """Fit an int16 piece starting at video time t0 onto the end of `seg`.
+    A piece lost on the way is replaced with silence, so later ayahs keep their
+    times; audio the segment already has (a piece sent twice) is cut off.
+    Returns (pcm to append, the [start, end] video time really heard or None)."""
+    have = seg["t0"] + seg["n"] / SR
+    gap = round((t0 - have) * SR)
+    heard = pcm
+    if gap < -0.05 * SR:
+        heard = pcm[-gap * 2:]
+        gap = 0
+    elif gap <= 0.05 * SR:
+        gap = 0
+    if not heard:
+        return b"", None
+    gap = min(gap, int(MAX_PAD_S * SR))
+    start = have + gap / SR
+    return bytes(gap * 2) + heard, [start, start + len(heard) / 2 / SR]
+
+
+def heard_all(spans, duration) -> bool:
+    """Did this viewing hear the whole video? (Pauses may lose a moment.)"""
+    if not duration or not spans:
+        return False
+    at = 0.0
+    for a, b in sorted(spans):
+        if a - at > HOLE_S:
+            return False
+        at = max(at, b)
+    return duration - at <= HOLE_S
 
 
 def window_start(seg: dict) -> int:

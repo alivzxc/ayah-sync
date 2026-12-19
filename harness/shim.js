@@ -53,6 +53,7 @@
   window.chrome = {
     runtime: {
       getURL: (p) => '/' + p,
+      getManifest: () => ({ version: q.get('ver') || '0.2.1' }),
       sendMessage: (msg) => respond(msg),
       onMessage: { addListener: (fn) => listeners.push(fn) },
     },

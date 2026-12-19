@@ -961,6 +961,8 @@ function startStreaming(duration) {
   const ctx = new AudioContext();
   cap = { v, duration, stream, ctx, node: null, seg: null, segN: 0, segT0: 0, segSamples: 0, lastEnd: -1, buf: [], bufLen: 0, bufT0: 0, pos: 0, pieces: 0 };
   const mine = cap;
+  cap.lastBatch = performance.now();
+  cap.watch = setInterval(() => watchCapture(mine), 1000);
   if (ctx.state === 'suspended') {
     ctx.resume().catch(() => {});
     setTimeout(() => {
@@ -1018,8 +1020,51 @@ function startStreaming(duration) {
   stream.addEventListener('addtrack', hook);
 }
 
+/** Says why nothing is being heard instead of showing "Listening…" forever,
+ * and restarts a capture that has gone quiet while the video plays. */
+function watchCapture(c) {
+  if (cap !== c) return clearInterval(c.watch);
+  const v = c.v;
+  const now = performance.now();
+  if (v.paused || v.ended) {
+    // No audio arrives while paused, so the last part has to be sent from here.
+    flushPiece(true);
+    c.seg = null;
+  }
+  const loud = now - (c.lastSound || 0) < 8000;
+  let why = '';
+  if (isAdPlaying()) why = 'Waiting for the ad to finish…';
+  else if (v.ended) why = 'The video has ended.';
+  else if (v.paused) why = 'Press play to keep syncing.';
+  else if (v.playbackRate !== 1) why = 'Set the video speed to Normal to sync it.';
+  else if (c.ctx.state === 'suspended') why = 'Click this card to start syncing.';
+  if (why || v.seeking || v.readyState < 3) c.lastBatch = now;
+  if (now - c.lastBatch > 8000) {
+    const restarts = (c.stalls || 0) + 1;
+    if (restarts <= 3) {
+      const { duration } = c;
+      stopStreaming();
+      startStreaming(duration);
+      if (cap) {
+        cap.stalls = restarts;
+        cap.segN = c.segN; // the server keeps segments by name
+      }
+      return;
+    }
+    why = 'Cannot hear this video. Reload the page and press Sync again.';
+  } else if (!why && c.pieces >= 2 && !loud) {
+    why = 'The video is silent. Check that it is not muted.';
+  }
+  const text = why || 'Listening… keep the video playing.';
+  if (!tl && c.said !== text) {
+    c.said = text;
+    setStatus(text, 'wait');
+  }
+}
+
 function stopStreaming() {
   if (!cap) return;
+  clearInterval(cap.watch);
   flushPiece(true);
   try {
     cap.ctx?.close();
@@ -1033,6 +1078,13 @@ function isAdPlaying() {
 
 function onCapturedBatch({ data, end, rate }) {
   if (!cap) return;
+  cap.lastBatch = performance.now();
+  for (let i = 0; i < data.length; i += 64) {
+    if (Math.abs(data[i]) > 0.002) {
+      cap.lastSound = cap.lastBatch;
+      break;
+    }
+  }
   cap.rx = (cap.rx || 0) + data.length;
   cap.firstStart ??= end - data.length;
   cap.span = end - cap.firstStart;

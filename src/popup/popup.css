@@ -36,6 +36,8 @@
 html, body { margin: 0; }
 body {
   width: 340px;
+  position: relative; /* the What's new card covers the popup */
+  --wn-accent: #1f5f4b;
   background: var(--paper);
   color: var(--ink);
   font: 14px/1.5 var(--text);
@@ -236,3 +238,5 @@ label.set { cursor: pointer; }
   color: var(--ink);
   cursor: pointer;
 }
+
+body > .wn { border-radius: 0; }

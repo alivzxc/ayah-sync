@@ -3,7 +3,7 @@ Ground-truth check against the DEPLOYED cloud helper: stream a quran.com
 recitation to /v1/piece in 15 s pieces (as the extension does, but as fast as
 the server answers) and score the timeline against quran.com's word timings.
 
-Usage:  python test_cloud.py [chapter] [recitation_id] [server]
+Usage:  python test_cloud.py [chapter] [recitation_id] [server] [piece to lose]
 """
 import json
 import re
@@ -19,6 +19,7 @@ from quran_matcher import normalize_arabic
 
 chapter = int(sys.argv[1]) if len(sys.argv) > 1 else 67
 recitation = int(sys.argv[2]) if len(sys.argv) > 2 else 7
+LOSE = int(sys.argv[4]) if len(sys.argv) > 4 else -1    # index of a piece to lose on the way
 SERVER = sys.argv[3] if len(sys.argv) > 3 else "https://alivzxc--ayah-sync-api.us-east.modal.run"
 UA = {"User-Agent": "Mozilla/5.0"}
 
@@ -51,6 +52,9 @@ lat, tl = [], None
 for k, p in enumerate(range(0, len(pcm), step)):
     chunk = pcm[p: p + step]
     final = p + step >= len(pcm)
+    if k == LOSE:
+        print(f"piece {k:2d}: not sent (--lose)")
+        continue
     t = time.time()
     r = post(f"/v1/piece?session={sid}&seg=s0&t0={p / align.SR}&final={int(final)}", chunk.tobytes(),
              "application/octet-stream")
@@ -74,4 +78,7 @@ for v in meta["timestamps"]:
             errs.append(abs(got[seg[0] - 1] - seg[1] / 1000))
 errs = np.array(errs)
 print(f"words {len(errs)} | within 200 ms {(errs <= .2).mean()*100:.1f}% | within 1 s {(errs <= 1).mean()*100:.1f}%")
+again = post("/v1/start", json.dumps({"key": key, "url": "", "duration": len(audio) / align.SR, "install": "test"}).encode(),
+             "application/json")
+print("saved as finished for the next viewer:", again.get("complete"))
 print("ayah sequence exact:", [e["ref"] for e in tl["ayahs"]] == [v["verse_key"] for v in meta["timestamps"]])

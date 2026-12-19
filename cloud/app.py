@@ -138,6 +138,10 @@ class Syncer:
             return {"timeline": doc["timeline"], "complete": True}
 
         seg = st["segs"].get(seg_id) or {**stream.new_segment(t0), "pieces": []}
+        pcm, heard = stream.place(seg, t0, pcm)
+        if heard is None:                          # a repeat of audio we already have
+            return {"timeline": _timeline(doc, st.get("duration")), "complete": False}
+        st.setdefault("heard", []).append(heard)
         start = seg["n"]
         sessions[f"a/{sid}/{seg_id}/{start}"] = pcm
         seg["pieces"].append([start, len(pcm) // 2])
@@ -172,6 +176,14 @@ class Syncer:
             return {"timeline": doc["timeline"], "complete": True}
         doc.setdefault("segments", {})[f"{sid}/{seg_id}"] = seg["ayahs"]
         doc["updated"] = time.time()
+        # One viewing that heard the video start to finish settles it: the next
+        # viewers get it at once and cost no GPU time.
+        mine = [s["ayahs"] for s in st["segs"].values()]
+        if any(mine) and stream.heard_all(st["heard"], st.get("duration")):
+            tl = stream.merge(mine, st["duration"])
+            tl["key"] = st["key"]
+            _write(st["key"], {"complete": True, "timeline": tl, "updated": time.time(), "source": "viewing"})
+            return {"timeline": tl, "complete": True}
         _write(st["key"], doc)
         tl = _timeline(doc, st.get("duration"))
         # Keep the card moving while the next pieces are processed: guess the
@@ -246,7 +258,7 @@ def api():
 
     @web.get("/v1/health")
     def health():
-        return {"ok": True, "model": MODELS[0], "device": "cloud", "v": 3}
+        return {"ok": True, "model": MODELS[0], "device": "cloud", "v": 4}
 
     @web.post("/v1/start")
     async def start(req: Request):

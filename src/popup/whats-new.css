@@ -1,0 +1,22 @@
+/* Release "What's new" popup. Glass card tinted by --wn-accent (set it on .wn or any ancestor), mono keycap button.
+   Pair with whats-new.js. .wn-badge.has-new gets a small dot until the popup has been shown. */
+.wn{position:absolute;inset:0;z-index:8;display:grid;place-items:center;padding:18px;border-radius:26px;background:rgba(6,6,9,.46);opacity:0;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:opacity .3s ease,backdrop-filter .5s ease,-webkit-backdrop-filter .5s ease}
+.wn.show{opacity:1;-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2)}
+.wn-card{position:relative;width:min(400px,100%);padding:20px 22px 18px;border-radius:28px;color:#fff;overflow:hidden;isolation:isolate;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:linear-gradient(160deg,var(--wn-accent,#e5232b),color-mix(in srgb,var(--wn-accent,#e5232b) 42%,#05050a));border:1px solid rgba(255,255,255,.24);
+  box-shadow:0 28px 60px rgba(0,0,0,.55),0 6px 18px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.4);
+  transform:translateY(16px) scale(.97);opacity:0;filter:blur(7px);transition:transform .62s cubic-bezier(.2,.9,.25,1.03),opacity .35s ease,filter .42s ease}
+.wn.show .wn-card{transform:none;opacity:1;filter:none}
+.wn-kick{font:700 10.5px ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.72);white-space:pre}
+.wn-card h3{margin:6px 0 16px;font-size:25px;line-height:1.08;font-weight:700;letter-spacing:-.018em;color:#fff}
+.wn-card ul{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.wn-card li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}
+.wn-card li i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 13px ui-monospace,Consolas,monospace;font-style:normal;color:#fff;background:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.wn-card li b{display:block;font-size:14.5px;font-weight:700}
+.wn-card li span{display:block;margin-top:2px;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.74)}
+.wn-btn{margin-top:18px;width:100%;padding:13px 14px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.6);border-bottom:4px solid rgba(0,0,0,.3);background:#f3f2ef;color:#17161b;
+  font:700 12px/1 ui-monospace,"Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;
+  box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(0,0,0,.28);transition:transform .22s cubic-bezier(.2,.9,.25,1.03),border-bottom-width .12s ease,background .2s ease}
+.wn-btn:hover{transform:translateY(-2px);background:#fff}.wn-btn:active{transform:translateY(2px);border-bottom-width:1px}
+.wn-badge.has-new:after{content:"";position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--wn-accent,#e5232b);box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+@media (prefers-reduced-motion:reduce){.wn,.wn *{transition-duration:.01s!important}}

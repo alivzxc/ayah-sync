@@ -326,7 +326,14 @@ async function onStreamPiece(tabId, msg) {
       const q = `session=${st.session}&seg=${encodeURIComponent(p.seg)}&t0=${p.t0}&final=${p.final ? 1 : 0}`;
       let d;
       try {
-        d = await cloudPost(`/v1/piece?${q}`, bytes, false);
+        try {
+          d = await cloudPost(`/v1/piece?${q}`, bytes, false);
+        } catch (err) {
+          // Usually a network blip: send it once more (the server ignores repeats).
+          if (/expired|limit|longer|more audio/i.test(err.message)) throw err;
+          await new Promise((r) => setTimeout(r, 1000));
+          d = await cloudPost(`/v1/piece?${q}`, bytes, false);
+        }
         tellCard(tabId, { type: 'STREAM_ACK', ok: true, ayahs: d.timeline?.ayahs?.length || 0 });
       } catch (err) {
         tellCard(tabId, { type: 'STREAM_ACK', ok: false, error: String(err.message || err).slice(0, 80) });
@@ -338,7 +345,7 @@ async function onStreamPiece(tabId, msg) {
           if (!state.sync.summary) tellCard(tabId, { type: 'TL_PROGRESS', text: err.message, error: true });
           break;
         }
-        continue; // a network blip: skip this piece, keep going
+        continue; // still failing: skip this piece, the server leaves a gap for it
       }
       if (state.stream !== st) break;
       await deliver(tabId, st.key, d.timeline || { ayahs: [] }, !!d.complete, st.duration);

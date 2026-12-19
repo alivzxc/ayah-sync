@@ -1,5 +1,19 @@
 /** Popup: start a sync (or live listening) for this tab, and reading settings. */
 
+import './whats-new.js';
+
+// Shown once to people who update. Keys must match the version in package.json.
+const NOTES = {
+  '0.2.1': {
+    title: 'Works without setup',
+    items: [
+      ['No helper needed', 'Open a recitation, press Sync verses, and the Ayah Sync server does the rest.'],
+      ['Popular videos are ready', 'Hundreds of well-known recitations are already synced and start straight away.'],
+      ['Clearer status', 'If the video is paused, muted or sped up, the verse card now tells you what to change.'],
+    ],
+  },
+};
+
 const $ = (id) => document.getElementById(id);
 const stages = {
   idle: $('stageIdle'),
@@ -241,4 +255,13 @@ $('sizeUp').addEventListener('click', () => resize(2));
   render();
   refresh();
   checkHelper();
+  const news = await window.WhatsNew.init({
+    version: chrome.runtime.getManifest().version,
+    notes: NOTES,
+    storage: chrome.storage.local,
+    key: 'qltSeenVersion',
+    userDataKeys: ['qltInstall', 'qltScript', 'qltFontSize', 'qltAmbient', 'qltLang', 'showTranslation'],
+    host: document.body,
+  });
+  setTimeout(() => news.show(), 450);
 })();
