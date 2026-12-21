@@ -21,7 +21,7 @@ const PORT = 5190;
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript',
   '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png',
-  '.mp3': 'audio/mpeg', '.webm': 'audio/webm', '.m4a': 'audio/mp4', '.opus': 'audio/ogg',
+  '.mp3': 'audio/mpeg', '.wasm': 'application/wasm', '.onnx': 'application/octet-stream', '.webm': 'audio/webm', '.m4a': 'audio/mp4', '.opus': 'audio/ogg',
 };
 
 function sendFile(req, res, file) {
@@ -56,6 +56,10 @@ createServer((req, res) => {
 
   if (path === '/popup') {
     const html = readFileSync(join(root, 'dist/src/popup/popup.html'), 'utf8')
+      .replace('<head>', '<head><script src="/harness/shim.js"></script>');
+    res.writeHead(200, { 'Content-Type': TYPES['.html'] }).end(html);
+  } else if (path === '/offscreen') {
+    const html = readFileSync(join(root, 'dist/src/offscreen/offscreen.html'), 'utf8')
       .replace('<head>', '<head><script src="/harness/shim.js"></script>');
     res.writeHead(200, { 'Content-Type': TYPES['.html'] }).end(html);
   } else if (path === '/card') {

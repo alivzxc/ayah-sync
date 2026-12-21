@@ -30,7 +30,7 @@ export default defineManifest({
   // server over a WebSocket; allow only that connection.
   content_security_policy: {
     extension_pages:
-      `script-src 'self'; object-src 'self'; connect-src 'self' ws://127.0.0.1:8790 ws://localhost:8790 ${CLOUD}`,
+      `script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src 'self' ws://127.0.0.1:8790 ws://localhost:8790 ${CLOUD}`,
   },
   content_scripts: [
     {

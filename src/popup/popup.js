@@ -4,6 +4,14 @@ import './whats-new.js';
 
 // Shown once to people who update. Keys must match the version in package.json.
 const NOTES = {
+  '0.3.0': {
+    title: 'Syncs on your computer',
+    items: [
+      ['Works on any recitation', 'Press Sync verses and Ayah Sync listens to the video right here in Chrome. No daily limit, nothing uploaded.'],
+      ['Faster', 'Verses show up a second or two after they are recited.'],
+      ['Popular videos are ready', 'Well-known recitations are already synced and start straight away.'],
+    ],
+  },
   '0.2.1': {
     title: 'Works without setup',
     items: [

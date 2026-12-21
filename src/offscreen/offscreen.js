@@ -10,6 +10,8 @@
  *   4. Relay the server's verse matches back to the service worker → card.
  */
 
+import './local-sync.js';
+
 const SERVER_URL = 'ws://127.0.0.1:8790';
 const SAMPLE_RATE = 16000; // must match the server
 

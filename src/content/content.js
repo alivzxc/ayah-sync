@@ -947,7 +947,7 @@ let streamAcks = 0;
 // What the capture is doing, readable from the page for troubleshooting.
 const capState = (x) => document.documentElement.setAttribute('data-ayah-sync', x);
 
-function startStreaming(duration) {
+function startStreaming(duration, opts = {}) {
   capState(cap ? 'already running' : 'starting');
   if (cap) return;
   const v = findVideo();
@@ -959,7 +959,7 @@ function startStreaming(duration) {
     return setStatus('This site does not let extensions hear its video. Use the local helper instead.', 'err');
   }
   const ctx = new AudioContext();
-  cap = { v, duration, stream, ctx, node: null, seg: null, segN: 0, segT0: 0, segSamples: 0, lastEnd: -1, buf: [], bufLen: 0, bufT0: 0, pos: 0, pieces: 0 };
+  cap = { pieceS: opts.pieceS || PIECE_S, firstS: opts.firstS || FIRST_PIECE_S, v, duration, stream, ctx, node: null, seg: null, segN: 0, segT0: 0, segSamples: 0, lastEnd: -1, buf: [], bufLen: 0, bufT0: 0, pos: 0, pieces: 0 };
   const mine = cap;
   cap.lastBatch = performance.now();
   cap.watch = setInterval(() => watchCapture(mine), 1000);
@@ -1042,9 +1042,9 @@ function watchCapture(c) {
   if (now - c.lastBatch > 8000) {
     const restarts = (c.stalls || 0) + 1;
     if (restarts <= 3) {
-      const { duration } = c;
+      const { duration, pieceS, firstS } = c;
       stopStreaming();
-      startStreaming(duration);
+      startStreaming(duration, { pieceS, firstS });
       if (cap) {
         cap.stalls = restarts;
         cap.segN = c.segN; // the server keeps segments by name
@@ -1139,7 +1139,7 @@ function onCapturedBatch({ data, end, rate }) {
   capState(`${cap.seg} pieces=${cap.pieces} buffered=${(cap.bufLen / OUT_SR).toFixed(1)}s t=${v.currentTime.toFixed(1)} padded=${(cap.padded || 0).toFixed(2)}s acks=${streamAcks} last=${streamAck} rx/span=${(cap.rx / cap.span).toFixed(3)} maxDelay=${(cap.maxDelay || 0).toFixed(2)} vt-ct=${(v.currentTime - cap.ctx.currentTime).toFixed(2)} restarts:${cap.restarts || ''}`);
   cap.bufLen += k;
   cap.segSamples += k;
-  const target = (cap.pieces ? PIECE_S : FIRST_PIECE_S) * OUT_SR;
+  const target = (cap.pieces ? cap.pieceS : cap.firstS) * OUT_SR;
   if (cap.bufLen >= target) flushPiece(false);
 }
 
@@ -1185,7 +1185,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
       if (msg.timeline && !msg.timeline.partial) stopStreaming();
       break;
     case 'STREAM_START':
-      startStreaming(msg.duration);
+      startStreaming(msg.duration, { pieceS: msg.pieceS, firstS: msg.firstS });
       break;
     case 'STREAM_STOP':
       stopStreaming();

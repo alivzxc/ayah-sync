@@ -1,19 +1,25 @@
 {
   "name": "ayah-sync",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Follows Quran recitation videos word by word and shows the translation.",
   "type": "module",
   "scripts": {
     "fetch-data": "node scripts/fetch-quran-data.mjs",
     "fetch-fonts": "node scripts/fetch-fonts.mjs",
     "fetch-translations": "node scripts/fetch-translations.mjs",
+    "fetch-tilawa": "node scripts/fetch-tilawa.mjs",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"
   },
   "devDependencies": {
     "@crxjs/vite-plugin": "^2.0.0-beta.28",
+    "onnxruntime-node": "^1.31.1",
     "puppeteer-core": "^25.13.0",
     "vite": "^5.4.10"
+  },
+  "dependencies": {
+    "@tilawa/core": "^2.5.1",
+    "onnxruntime-web": "^1.31.1"
   }
 }

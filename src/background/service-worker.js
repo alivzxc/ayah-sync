@@ -46,7 +46,7 @@ const restored = chrome.storage.session
   .then((r) => {
     if (r?.qltState) Object.assign(state, r.qltState);
     // A sync that was mid-flight when the worker was recycled lost its socket.
-    if (state.sync?.status === 'working' && state.sync.mode !== 'cloud') {
+    if (state.sync?.status === 'working' && state.sync.mode !== 'cloud' && state.sync.mode !== 'device') {
       state.sync = { ...state.sync, status: 'error', error: 'The sync was interrupted. Try again.' };
     }
   })
@@ -67,14 +67,22 @@ async function hasOffscreen() {
   return contexts.length > 0;
 }
 
-async function ensureOffscreen() {
-  if (await hasOffscreen()) return;
+// The offscreen page does two jobs: live tab capture, and running the
+// on-device recogniser (Tilawa) for syncing. state.offscreenFor says which.
+async function ensureOffscreen(purpose = 'capture') {
+  if (await hasOffscreen()) {
+    if (state.offscreenFor === purpose) return;
+    await closeOffscreen();
+  }
   await chrome.offscreen.createDocument({
     url: OFFSCREEN_URL,
-    reasons: ['USER_MEDIA'],
+    reasons: purpose === 'device' ? ['WORKERS'] : ['USER_MEDIA'],
     justification:
-      'Capture the active tab audio to transcribe Quran recitation on-device.',
+      purpose === 'device'
+        ? 'Run the on-device Quran recitation recogniser (WebAssembly) on audio the page plays.'
+        : 'Capture the active tab audio to transcribe Quran recitation on-device.',
   });
+  state.offscreenFor = purpose;
 }
 
 async function closeOffscreen() {
@@ -260,8 +268,51 @@ async function deliver(tabId, key, timeline, complete, duration) {
   flushState();
 }
 
-async function startCloudSync(tab, key, force) {
-  // The video's length identifies it (and ads have their own). Wait out an ad.
+/** Ask the server whether this video is already synced (no GPU, no limits). */
+async function libraryTimeline(key) {
+  try {
+    const r = await fetch(`${CLOUD_URL}/v1/timeline?key=${encodeURIComponent(key)}`, { signal: AbortSignal.timeout(15000) });
+    const d = await r.json();
+    return d.complete && d.timeline?.ayahs?.length ? d.timeline : null;
+  } catch {
+    return null;
+  }
+}
+
+async function startDeviceSync(tab, key, force) {
+  const duration = await playingDuration(tab);
+  if (duration == null) return;
+  if (!force && key.startsWith('yt:')) {
+    tellCard(tab.id, { type: 'TL_PROGRESS', text: 'Looking for this video in the library…' });
+    const saved = await libraryTimeline(key);
+    if (state.sync.tabId !== tab.id || state.sync.status !== 'working') return;
+    if (saved) return deliver(tab.id, key, saved, true, duration);
+  }
+  tellCard(tab.id, { type: 'TL_PROGRESS', text: 'Getting ready to listen…' });
+  let init;
+  try {
+    await ensureOffscreen('device');
+    init = await chrome.runtime.sendMessage({ target: 'offscreen', type: 'LOCAL_INIT' });
+  } catch (err) {
+    init = { error: String(err?.message || err) };
+  }
+  if (state.sync.tabId !== tab.id || state.sync.status !== 'working') return;
+  if (!init?.ok) {
+    console.warn('[ayah-sync] on-device recogniser unavailable, using the cloud:', init?.error);
+    return startCloudSync(tab, key, force, duration);
+  }
+  await chrome.runtime.sendMessage({ target: 'offscreen', type: 'LOCAL_RESET', key, duration }).catch(() => {});
+  state.sync = { ...state.sync, mode: 'device', stage: 'listening' };
+  state.stream = { tabId: tab.id, device: true, key, duration };
+  streamQueue = [];
+  flushState();
+  tellCard(tab.id, { type: 'TL_PROGRESS', text: 'Listening… keep the video playing.' });
+  tellCard(tab.id, { type: 'STREAM_START', duration, pieceS: 1.5, firstS: 3 });
+}
+
+/** The playing video's length (it identifies the video; ads have their own),
+ * after waiting out an ad. Null if the sync was cancelled or failed. */
+async function playingDuration(tab) {
   let duration = 0;
   for (let i = 0; i < 120; i++) {
     let m = null;
@@ -280,6 +331,25 @@ async function startCloudSync(tab, key, force) {
     if (!m?.ad && i >= 20) break; // no playable video showed up
     await new Promise((r) => setTimeout(r, 1000));
   }
+  if (state.sync.tabId !== tab.id || state.sync.status !== 'working') return null;
+  if (!duration || !isFinite(duration)) {
+    syncFailed(tab, state.sync.waitingAd ? 'The ad is still playing. Press Sync again once the video starts.' : 'Start the video playing, then press Sync.');
+    return null;
+  }
+  return duration;
+}
+
+function syncFailed(tab, error) {
+  state.sync = { ...state.sync, status: 'error', error };
+  state.stream = null;
+  flushState();
+  tellCard(tab.id, { type: 'TL_PROGRESS', text: error, error: true });
+  tellCard(tab.id, { type: 'STREAM_STOP' });
+}
+
+async function startCloudSync(tab, key, force, known) {
+  const duration = known ?? (await playingDuration(tab));
+  if (duration == null) return;
   const fail = (error) => {
     state.sync = { ...state.sync, status: 'error', error };
     state.stream = null;
@@ -287,9 +357,6 @@ async function startCloudSync(tab, key, force) {
     tellCard(tab.id, { type: 'TL_PROGRESS', text: error, error: true });
     tellCard(tab.id, { type: 'STREAM_STOP' });
   };
-  if (!duration || !isFinite(duration)) {
-    return fail(state.sync.waitingAd ? 'The ad is still playing. Press Sync again once the video starts.' : 'Start the video playing, then press Sync.');
-  }
   let d;
   try {
     d = await cloudPost('/v1/start', { key, url: tab.url, duration, install: await installId(), force });
@@ -314,12 +381,22 @@ async function onStreamPiece(tabId, msg) {
     return;
   }
   streamQueue.push(msg);
-  if (streamQueue.length > 6) streamQueue.splice(0, streamQueue.length - 6); // fell behind: newest matter most
+  const keep = st.device ? 40 : 6;
+  if (streamQueue.length > keep) streamQueue.splice(0, streamQueue.length - keep); // fell behind: newest matter most
   if (streamBusy) return;
   streamBusy = true;
   try {
     while (streamQueue.length && state.stream === st) {
       const p = streamQueue.shift();
+      if (st.device) {
+        const r = await chrome.runtime
+          .sendMessage({ target: 'offscreen', type: 'LOCAL_PIECE', seg: p.seg, t0: p.t0, final: p.final, pcm: p.pcm })
+          .catch((err) => ({ error: String(err?.message || err) }));
+        tellCard(tabId, { type: 'STREAM_ACK', ok: !r?.error, ayahs: r?.timeline?.ayahs?.length || 0, error: r?.error });
+        if (state.stream !== st) break;
+        if (r?.timeline) await deliver(tabId, st.key, r.timeline, false, st.duration);
+        continue;
+      }
       const bin = atob(p.pcm);
       const bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
@@ -373,9 +450,9 @@ async function startSync(force = false, testTab = null) {
   flushState();
   tellCard(tab.id, { type: 'TL_PROGRESS', text: STAGE_TEXT.queued });
 
-  // A helper running on this computer is used first (free, private); otherwise
-  // the hosted one.
-  if (!(await pingHelper(700)).ok) return startCloudSync(tab, key, force);
+  // A helper running on this computer is used first (whole video at once);
+  // otherwise the library of synced videos, then on-device listening.
+  if (!(await pingHelper(700)).ok) return startDeviceSync(tab, key, force);
 
   // The page's own link to the video file: the helper's fallback when it can't
   // download from the page address (Instagram / TikTok often need a login).
@@ -499,7 +576,7 @@ async function startCapture() {
     return;
   }
 
-  await ensureOffscreen();
+  await ensureOffscreen('capture');
 
   state.capturing = true;
   state.tabId = tab.id;
@@ -650,7 +727,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       // restart (shows Stop for an orphaned capture instead of Start).
       (async () => {
         await restored; // ensure persisted state is loaded after a SW respawn
-        const live = await hasOffscreen();
+        const live = (await hasOffscreen()) && state.offscreenFor !== 'device';
         if (!live && state.capturing) {
           state.capturing = false;
           state.status = 'idle';

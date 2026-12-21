@@ -4,6 +4,10 @@ dist/
 dist-test/
 release/
 
+# on-device recogniser files, copied in by scripts/fetch-tilawa.mjs
+public/ort/
+public/tilawa/
+
 # helper: Python environment, downloaded audio and saved timelines
 server/.venv/
 server/cache/
