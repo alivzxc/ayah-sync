@@ -61,11 +61,13 @@ const MAX_DRIFT_MS = 7000;
 const MAX_LEAD = 4;
 
 // =============================================================== preferences
-chrome.storage?.local.get(['showTranslation', 'qltScript', 'qltFontSize', 'qltCardWidth', 'qltAmbient', 'qltLang'], (v) => {
+let showNext = false;
+chrome.storage?.local.get(['qltShowNext', 'showTranslation', 'qltScript', 'qltFontSize', 'qltCardWidth', 'qltAmbient', 'qltLang'], (v) => {
   if (v?.qltLang) lang = v.qltLang;
   ambient = v?.qltAmbient !== false;
   showTranslation = v?.showTranslation !== false;
   if (v?.qltScript) script = v.qltScript;
+  showNext = !!v?.qltShowNext;
   if (v?.qltFontSize) fontSize = v.qltFontSize;
   if (v?.qltCardWidth) cardWidth = v.qltCardWidth;
   applyPrefs();
@@ -75,6 +77,7 @@ chrome.storage?.onChanged.addListener((changes, area) => {
   if (area !== 'local') return;
   if (changes.showTranslation) showTranslation = changes.showTranslation.newValue !== false;
   if (changes.qltScript) script = changes.qltScript.newValue || 'uthmani';
+  if (changes.qltShowNext) showNext = !!changes.qltShowNext.newValue;
   if (changes.qltFontSize) fontSize = changes.qltFontSize.newValue || 24;
   if (changes.qltCardWidth) cardWidth = changes.qltCardWidth.newValue || 360;
   if (changes.qltLang) {
@@ -622,6 +625,7 @@ function loadTranslations(refs) {
 
 /** Build the card for `a` (only when it differs from what is shown). */
 function renderAyah(a, next) {
+  if (!showNext) next = null; // the next-verse preview is opt-in (it made the card jump)
   ensureCard();
   const text = arabicOf(a);
   if (shown && shown.ref === a.ref && text === builtText && shown.__next === next) return;
