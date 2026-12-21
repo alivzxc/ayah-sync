@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ayah Sync — rehal mark</title>
+<style>
+  @font-face { font-family: Figtree; src: url(../public/fonts/figtree.woff2); }
+  :root { --paper:#f4f2ed; --sheet:#fffefb; --ink:#16171a; --ink-2:#5c5e63; --ink-3:#9a9b9f; --rule:#e4e1da; --mono: ui-monospace,'Cascadia Mono',Consolas,monospace; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.5 Figtree,system-ui,sans-serif; }
+  .wrap { max-width:1200px; margin:0 auto; padding:48px 28px 80px; }
+  .lbl { font:500 11px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); }
+  h1 { font-size:36px; letter-spacing:-.02em; margin:10px 0 4px; font-weight:600; }
+  p.sub { color:var(--ink-2); margin:0 0 22px; max-width:720px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:16px; }
+  .tile { background:var(--sheet); border:1px solid var(--rule); border-radius:18px; padding:16px; }
+  .big { display:grid; place-items:center; height:190px; }
+  .big svg { width:150px; height:150px; filter: drop-shadow(0 12px 20px rgba(20,20,20,.13)); }
+  .small { display:flex; gap:10px; align-items:center; margin-top:10px; }
+  .tb { display:flex; align-items:center; gap:8px; padding:6px 9px; border-radius:9px; }
+  .tb.l { background:#f1f3f4; } .tb.d { background:#202124; }
+  .tb svg { width:16px; height:16px; } .tb svg.m { width:32px; height:32px; }
+  .lock { display:flex; align-items:center; gap:9px; font-weight:600; font-size:18px; letter-spacing:-.02em; margin-top:12px; }
+  .lock svg { width:28px; height:28px; }
+  .name { margin-top:12px; display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .name b { font-size:14px; }
+  .note { color:var(--ink-2); font-size:13px; margin:8px 0 0; }
+  .hero { display:flex; gap:28px; align-items:center; background:var(--sheet); border:1px solid var(--rule); border-radius:22px; padding:28px; margin-bottom:22px; }
+  .hero svg { width:220px; height:220px; }
+  .grid-ov { position:relative; }
+  .grid-ov::after { content:''; position:absolute; inset:0; pointer-events:none;
+    background-image: linear-gradient(rgba(15,107,85,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(15,107,85,.12) 1px, transparent 1px);
+    background-size: calc(100%/16) calc(100%/16); border-radius:22%; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="lbl">Ayah Sync · D1 rehal · polish</span>
+  <h1>The rehal mark, finished</h1>
+  <p class="sub">Drawn on a 64-unit grid. The two boards are flat-cut like real carved wood, with the back board a shade darker where it passes behind; an open mushaf rests in the V. One solid green, no glows or gradients.</p>
+  <div class="hero"><div class="grid-ov" id="hero"></div>
+    <div><span class="lbl">Construction</span>
+    <p class="note">Boards 6 units thick, cut square at the ends · cross at the optical centre (32, 37) · book spine on the centre line · 9-unit margin all round · reads at 16 px as an X with a bar on top.</p></div></div>
+  <div class="grid" id="root"></div>
+</div>
+<script>
+// Board: a flat-ended plank from A to B, thickness t.
+function board(ax, ay, bx, by, t) {
+  const dx = bx-ax, dy = by-ay, L = Math.hypot(dx,dy), nx = -dy/L*t/2, ny = dx/L*t/2;
+  const p = [[ax+nx,ay+ny],[bx+nx,by+ny],[bx-nx,by-ny],[ax-nx,ay-ny]];
+  return 'M' + p.map(q => q.map(v => v.toFixed(2)).join(' ')).join(' L') + 'Z';
+}
+const B1 = board(14, 17, 47, 53, 6), B2 = board(50, 17, 17, 53, 6);
+// Open book: each page arches up from the gutter and rolls over at the
+// outer edge; a thin page block underneath gives it thickness.
+const leaf = 'M32 26.6 C 28.6 23.2, 23 21.4, 15.6 21.9 C 13.9 22, 12.9 23, 12.9 24.6 L 12.9 28.6 C 19.8 27.6, 26.6 29, 32 32.6 Z';
+const block = 'M12.9 28.6 C 19.8 27.6, 26.6 29, 32 32.6 L 32 34.4 C 26.6 30.9, 19.8 29.6, 12.9 30.4 Z';
+const mirror = (d) => `<path d="${d}" transform="translate(64 0) scale(-1 1)"`;
+const book = (page, edge) => `<path d="${leaf}" fill="${page}"/>${mirror(leaf)} fill="${page}"/><path d="${block}" fill="${edge}"/>${mirror(block)} fill="${edge}"/>`;
+const lines = (c, o) => [0,1,2].map(i => {
+  const y = 24.4 + i*1.75, d = `M16.4 ${y} C 21 ${y-0.5}, 25.4 ${y+0.2}, 29.4 ${y+2}`;
+  return `<path d="${d}" stroke="${c}" stroke-width=".8" stroke-linecap="round" fill="none" opacity="${o}"/>${mirror(d)} stroke="${c}" stroke-width=".8" stroke-linecap="round" fill="none" opacity="${o}"/>`;
+}).join('');
+const starAt = (x, y, r, fill) => `<g transform="translate(${x} ${y})" fill="${fill}"><rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" rx="${r*.15}"/><rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" rx="${r*.15}" transform="rotate(45)"/></g>`;
+
+const mk = ({ bg, front, back, page, spine, text, star, outline, edge }) => `<svg viewBox="0 0 64 64">
+  ${outline ? `<rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="${bg}" stroke="#e4e1da"/>` : `<rect width="64" height="64" rx="15" fill="${bg}"/>`}
+  <path d="${B2}" fill="${back}"/>
+  <path d="${B1}" fill="${front}"/>
+  ${star ? starAt(32, 37.4, 2.6, star) : ''}
+  ${book(page, edge)}
+  ${text ? lines(text, .5) : ''}
+  <path d="M32 26.8 V32.4" stroke="${spine}" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+</svg>`;
+
+const V = [
+  ['R1', 'Green, paper book', 'The calm one you picked, finished. My pick.', { bg:'#0f6b55', front:'#fffefb', back:'#cfe4dc', page:'#f1d48f', edge:'#c9962b', spine:'#0f6b55' }],
+  ['R2', 'With written lines', 'Faint lines of text on the pages. Lovely large; disappears at 16 px, which is fine.', { bg:'#0f6b55', front:'#fffefb', back:'#cfe4dc', page:'#fffefb', edge:'#d6d1c4', spine:'#0f6b55', text:'#0f6b55' }],
+  ['R3', 'Carved star', 'A small ayah star cut where the boards cross, as on carved wooden rehals.', { bg:'#0f6b55', front:'#fffefb', back:'#cfe4dc', page:'#f1d48f', edge:'#c9962b', spine:'#0f6b55', star:'#0f6b55' }],
+  ['R4', 'Walnut wood', 'Wood-coloured stand on a deep green, paper book. Closest to a real rehal.', { bg:'#0b4d3d', front:'#c99a5b', back:'#9c7443', page:'#fffefb', edge:'#d6d1c4', spine:'#0b4d3d', text:'#0b4d3d' }],
+  ['R5', 'Night', 'Ink background, gold book. Strong on dark toolbars.', { bg:'#16171a', front:'#fffefb', back:'#8f9094', page:'#d9ae4f', edge:'#a47c2c', spine:'#16171a' }],
+  ['R6', 'Light', 'Paper tile, green stand. For light-mode marketing and the store page.', { bg:'#fffefb', front:'#0f6b55', back:'#7fb3a2', page:'#e2b860', edge:'#b0832a', spine:'#fffefb', outline:true }],
+  ['R7', 'Mono green', 'One colour only: for printing, stamps and the favicon.', { bg:'#0f6b55', front:'#fffefb', back:'#fffefb', page:'#fffefb', edge:'#fffefb', spine:'#0f6b55' }],
+  ['R8', 'Carved + walnut', 'R4 wood with the R3 carved star.', { bg:'#0b4d3d', front:'#c99a5b', back:'#9c7443', page:'#fffefb', edge:'#d6d1c4', spine:'#0b4d3d', star:'#0b4d3d' }],
+];
+document.getElementById('hero').innerHTML = mk(V[0][3]);
+document.getElementById('root').innerHTML = V.map(([id, name, note, o]) => { const s = mk(o); return `
+  <div class="tile"><div class="big">${s}</div>
+    <div class="small"><span class="tb l">${s}${s.replace('<svg','<svg class="m"')}</span><span class="tb d">${s}${s.replace('<svg','<svg class="m"')}</span></div>
+    <div class="lock">${s}Ayah Sync</div>
+    <div class="name"><b>${id}</b><span class="lbl">${name}</span></div><p class="note">${note}</p></div>`; }).join('');
+</script>
+</body>
+</html>

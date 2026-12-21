@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ayah Sync — logo variations</title>
+<style>
+  @font-face { font-family: Figtree; src: url(../public/fonts/figtree.woff2); }
+  :root { --paper:#f4f2ed; --sheet:#fffefb; --ink:#16171a; --ink-2:#5c5e63; --ink-3:#9a9b9f; --rule:#e4e1da;
+    --mono: ui-monospace,'Cascadia Mono',Consolas,monospace; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.5 Figtree,system-ui,sans-serif; }
+  .wrap { max-width:1200px; margin:0 auto; padding:48px 28px 80px; }
+  .lbl { font:500 11px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); }
+  h1 { font-size:36px; letter-spacing:-.02em; margin:10px 0 4px; font-weight:600; }
+  h2 { font-size:20px; margin:44px 0 4px; font-weight:600; }
+  p.sub { color:var(--ink-2); margin:0 0 18px; max-width:700px; }
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .tile { background:var(--sheet); border:1px solid var(--rule); border-radius:18px; padding:16px; }
+  .big { display:grid; place-items:center; height:150px; }
+  .big svg { width:112px; height:112px; filter: drop-shadow(0 10px 18px rgba(20,20,20,.14)); }
+  .small { display:flex; gap:10px; align-items:center; margin-top:10px; }
+  .tb { display:flex; align-items:center; gap:7px; padding:6px 9px; border-radius:9px; }
+  .tb.l { background:#f1f3f4; } .tb.d { background:#202124; }
+  .tb svg { width:16px; height:16px; } .tb svg.m { width:24px; height:24px; }
+  .name { margin-top:12px; display:flex; justify-content:space-between; align-items:baseline; }
+  .name b { font-size:14px; }
+  .lock { display:flex; align-items:center; gap:9px; font-weight:600; font-size:18px; letter-spacing:-.02em; margin-top:10px; }
+  .lock svg { width:26px; height:26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="lbl">Ayah Sync · logo variations · draft 2</span>
+  <h1>Logo variations</h1>
+  <p class="sub">Each tile shows the icon large, then at real Chrome toolbar size (16 px and 24 px) on light and dark toolbars, then next to the name. Tell me the letter and number you like, or mix them (“A3 shape in C1 colours”).</p>
+  <div id="root"></div>
+</div>
+<script>
+const P = { green:'#0f6b55', deep:'#0b4d3d', mint:'#dcefe7', ink:'#16171a', paper:'#fffefb', gold:'#c9962b', sand:'#f1d48f', night:'#122d40', night2:'#0b1b26', sky:'#7cc8ff' };
+const tile = (bg, inner, extra='') => `<svg viewBox="0 0 64 64">${extra}<rect width="64" height="64" rx="15" fill="${bg}"/>${inner}</svg>`;
+const star = (r, attrs) => `<g transform="translate(32 32)" ${attrs}><rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" rx="${r*.16}"/><rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" rx="${r*.16}" transform="rotate(45)"/></g>`;
+const bars = (hs, w, gap, fill, cy=32) => { const tot = hs.length*w + (hs.length-1)*gap; let x = 32 - tot/2;
+  return hs.map(h => { const s = `<rect x="${x}" y="${cy-h/2}" width="${w}" height="${h}" rx="${w/2}" fill="${fill}"/>`; x += w+gap; return s; }).join(''); };
+const crescent = (fill, s=1, dx=0) => `<path transform="translate(${dx} 0) translate(32 32) scale(${s}) translate(-32 -32)" d="M38 14a19 19 0 1 0 12 30A16 16 0 1 1 38 14z" fill="${fill}"/>`;
+
+const sets = [
+  { title:'A · Ayah marker', sub:'The eight-point star that ends every ayah, holding the voice.', items:[
+    ['A1','Original', tile(P.green, star(17,'fill="none" stroke="#fffefb" stroke-width="2.6" stroke-linejoin="round"') + bars([10,20,13],3.4,3.4,P.paper))],
+    ['A2','Solid star, bars cut out', tile(P.green, star(18,`fill="${P.paper}"`) + bars([10,20,13],3.6,3.2,P.green))],
+    ['A3','Gold on ink', tile(P.ink, star(17,`fill="none" stroke="${P.gold}" stroke-width="2.6" stroke-linejoin="round"`) + bars([10,20,13],3.4,3.4,P.sand))],
+    ['A4','Light tile', tile(P.mint, star(18,`fill="${P.green}"`) + bars([9,19,12],3.4,3.2,P.mint))],
+    ['A5','Five bars, thin star', tile(P.deep, star(19,'fill="none" stroke="#fffefb" stroke-opacity=".55" stroke-width="1.8"') + bars([7,14,22,14,7],2.6,2.6,P.paper))],
+    ['A6','Star badge, no tile', `<svg viewBox="0 0 64 64">${star(25,`fill="${P.green}"`)}${bars([12,24,16],4.2,3.6,P.paper)}</svg>`],
+  ]},
+  { title:'B · Follow line', sub:'A line of recitation with the current word riding it.', items:[
+    ['B1','Original', tile(P.ink, `<path d="M14 38 C 22 24, 28 24, 32 32 S 42 40, 50 26" fill="none" stroke="${P.gold}" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="32" r="4.6" fill="${P.paper}"/>`)],
+    ['B2','On green', tile(P.green, `<path d="M14 38 C 22 24, 28 24, 32 32 S 42 40, 50 26" fill="none" stroke="${P.mint}" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="32" r="5" fill="${P.sand}"/>`)],
+    ['B3','Read-along line', tile(P.paper, `<path d="M13 40 H51" stroke="${P.rule||'#e4e1da'}" stroke-width="4" stroke-linecap="round"/><path d="M13 40 H34" stroke="${P.green}" stroke-width="4" stroke-linecap="round"/><circle cx="34" cy="40" r="5" fill="${P.green}"/>` + bars([8,16,11,18,9],3,3,P.ink,24), `<rect width="64" height="64" rx="15" fill="none"/>`).replace('<rect width="64" height="64" rx="15" fill="#fffefb"/>','<rect x=".5" y=".5" width="63" height="63" rx="15" fill="#fffefb" stroke="#e4e1da"/>')],
+  ]},
+  { title:'C · Lantern crescent', sub:'Keeps the crescent from v0.2, made warmer.', items:[
+    ['C1','Original', tile(P.night, crescent(P.sand) + bars([9,16],2.6,2.4,P.sand).replace(/x="(\d+\.?\d*)"/g,(m,x)=>`x="${+x+13}"`))],
+    ['C2','Crescent + ayah star', tile(P.night, crescent(P.sand,.95,-3) + `<g transform="translate(44 31) scale(.32) translate(-32 -32)">${star(17,`fill="${P.sand}"`)}</g>`)],
+    ['C3','Green night', tile(P.deep, crescent(P.mint) + bars([9,16],2.6,2.4,P.mint).replace(/x="(\d+\.?\d*)"/g,(m,x)=>`x="${+x+13}"`))],
+  ]},
+  { title:'D · New ideas', sub:'Different routes, in case none of the above is right.', items:[
+    ['D1','Rehal (Quran stand)', tile(P.green, `<path d="M16 22 L32 40 L48 22" fill="none" stroke="${P.paper}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 46 L32 34 L44 46" fill="none" stroke="${P.paper}" stroke-opacity=".55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>` + bars([5,9,5],2.4,2.4,P.sand,16))],
+    ['D2','Speech + star', tile(P.ink, `<path d="M17 18h30a5 5 0 0 1 5 5v15a5 5 0 0 1-5 5H30l-8 7v-7h-5a5 5 0 0 1-5-5V23a5 5 0 0 1 5-5z" fill="${P.green}"/><g transform="translate(32 30.5) scale(.45) translate(-32 -32)">${star(17,`fill="${P.paper}"`)}</g>`)],
+    ['D3','Lowercase a + wave', tile(P.paper, `<text x="32" y="44" text-anchor="middle" font-family="Figtree" font-weight="700" font-size="40" fill="${P.ink}">a</text><path d="M44 18 q3 -4 6 0 t6 0" fill="none" stroke="${P.green}" stroke-width="3" stroke-linecap="round"/>`).replace('<rect width="64" height="64" rx="15" fill="#fffefb"/>','<rect x=".5" y=".5" width="63" height="63" rx="15" fill="#fffefb" stroke="#e4e1da"/>')],
+    ['D4','Arch window', tile(P.green, `<path d="M20 50V30a12 12 0 0 1 24 0v20z" fill="${P.paper}"/>` + bars([7,15,10],3,2.8,P.green,38))],
+  ]},
+];
+const root = document.getElementById('root');
+for (const s of sets) {
+  root.insertAdjacentHTML('beforeend', `<h2>${s.title}</h2><p class="sub">${s.sub}</p><div class="grid">${s.items.map(([id,name,svg]) => `
+    <div class="tile"><div class="big">${svg}</div>
+      <div class="small"><span class="tb l">${svg}${svg.replace('<svg','<svg class="m"')}</span><span class="tb d">${svg}${svg.replace('<svg','<svg class="m"')}</span></div>
+      <div class="lock">${svg}Ayah Sync</div>
+      <div class="name"><b>${id}</b><span class="lbl">${name}</span></div></div>`).join('')}</div>`);
+}
+</script>
+</body>
+</html>
