@@ -23,3 +23,5 @@ __pycache__/
 server/.presync_token
 server/presync_lists/.failed
 server/presync_lists/.done
+dist-store/
+brand/letter/src/

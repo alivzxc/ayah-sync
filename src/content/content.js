@@ -21,7 +21,7 @@ let dragState = null;
 let showTranslation = true;
 let script = 'uthmani'; // 'uthmani' | 'indopak'
 let fontSize = 24; // Arabic text size (px)
-let cardWidth = 360;
+let cardWidth = 380;
 let lang = 'en'; // translation language
 let trMap = {}; // ref -> translation text, for the non-English languages
 let ambient = true; // tint the card with the video's (or page's) colours
@@ -62,9 +62,13 @@ const MAX_LEAD = 4;
 
 // =============================================================== preferences
 let showNext = false;
-chrome.storage?.local.get(['qltShowNext', 'showTranslation', 'qltScript', 'qltFontSize', 'qltCardWidth', 'qltAmbient', 'qltLang'], (v) => {
+let theme = 'dark'; // dark (the brand's own) | light | auto | video
+const darkMedia = matchMedia('(prefers-color-scheme: dark)');
+darkMedia.addEventListener('change', () => applyTheme());
+chrome.storage?.local.get(['qltShowNext', 'showTranslation', 'qltScript', 'qltFontSize', 'qltCardWidth', 'qltAmbient', 'qltTheme', 'qltLang'], (v) => {
   if (v?.qltLang) lang = v.qltLang;
-  ambient = v?.qltAmbient !== false;
+  theme = v?.qltTheme || (v?.qltAmbient === true ? 'video' : 'dark');
+  ambient = theme === 'video';
   showTranslation = v?.showTranslation !== false;
   if (v?.qltScript) script = v.qltScript;
   showNext = !!v?.qltShowNext;
@@ -79,19 +83,20 @@ chrome.storage?.onChanged.addListener((changes, area) => {
   if (changes.qltScript) script = changes.qltScript.newValue || 'uthmani';
   if (changes.qltShowNext) showNext = !!changes.qltShowNext.newValue;
   if (changes.qltFontSize) fontSize = changes.qltFontSize.newValue || 24;
-  if (changes.qltCardWidth) cardWidth = changes.qltCardWidth.newValue || 360;
+  if (changes.qltCardWidth) cardWidth = changes.qltCardWidth.newValue || 380;
   if (changes.qltLang) {
     lang = changes.qltLang.newValue || 'en';
     trMap = {};
     rerender();
     loadTranslations(tl ? tl.ayahs.map((a) => a.ref) : shown ? [shown.ref, shown.__next?.ref] : []);
   }
-  if (changes.qltAmbient) {
-    ambient = changes.qltAmbient.newValue !== false;
-    paintAmbient(true);
+  if (changes.qltTheme) {
+    theme = changes.qltTheme.newValue || 'dark';
+    applyTheme();
   }
   applyPrefs();
-  if (changes.showTranslation || changes.qltScript) rerender();
+  if (changes.showTranslation || changes.qltScript || changes.qltShowNext) rerender();
+  paintSettings();
 });
 
 function applyPrefs() {
@@ -104,6 +109,72 @@ function applyPrefs() {
       ? "'QLT-IndoPak','Noto Naskh Arabic',serif"
       : "'QLT-Uthmani','Amiri Quran','Amiri',serif",
   );
+}
+
+function applyTheme() {
+  ambient = theme === 'video';
+  host?.setAttribute('data-theme', theme === 'dark' || (theme === 'auto' && darkMedia.matches) ? 'dark' : 'light');
+  paintAmbient(true);
+}
+
+function paintSettings() {
+  if (!els) return;
+  els.setLang.value = showTranslation ? lang : 'off';
+  els.setScript.value = script;
+  els.setTheme.value = theme;
+  els.setNext.checked = showNext;
+  els.sizeVal.textContent = String(fontSize);
+}
+
+// The verse, the settings and How it works share one space (#panes). Going
+// deeper slides left, going back slides right, and the card glides to its new
+// height. Pressing again half way carries on from wherever it had got to.
+const DEPTH = { body: 0, settings: 1, how: 2 };
+const GLIDE = { duration: 300, easing: 'cubic-bezier(.32, .72, 0, 1)' };
+let pane = 'body';
+let gliding = [];
+
+function showPane(next) {
+  const last = pane;
+  if (next === last) return;
+  pane = next;
+  const from = els.panes.offsetHeight;
+  for (const a of gliding) a.cancel();
+  gliding = [];
+  for (const k in DEPTH) {
+    els[k].classList.toggle('hidden', k !== next);
+    els[k].classList.remove('leaving', 'warm');
+  }
+  const open = next !== 'body';
+  els.gear.setAttribute('aria-expanded', String(open));
+  // The header becomes "< Settings" while they are open.
+  for (const e of [els.logo, els.where, els.gear]) e.classList.toggle('hidden', open);
+  for (const e of [els.back, els.setTitle]) e.classList.toggle('hidden', !open);
+  if (open) els.setTitle.textContent = next === 'how' ? 'How it works' : 'Settings';
+  if (open) els.back.focus({ preventScroll: true });
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const to = els.panes.offsetHeight;
+  const dx = DEPTH[next] > DEPTH[last] ? 1 : -1;
+  const old = els[last];
+  old.classList.remove('hidden');
+  old.classList.add('leaving'); // out of the flow, so only the new screen sets the height
+  els.panes.classList.add('gliding');
+  const run = (n, frames, o) => gliding.push(n.animate(frames, { ...GLIDE, ...o }));
+  run(els.panes, [{ height: `${from}px` }, { height: `${to}px` }]);
+  run(els[next], [{ transform: `translateX(${36 * dx}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }]);
+  run(old, [{ transform: 'none', opacity: 1 }, { transform: `translateX(${-36 * dx}px)`, opacity: 0 }], { duration: 170, fill: 'forwards' });
+  for (const n of open ? [els.setTitle, ...(last === 'body' ? [els.back] : [])] : [els.logo, els.where, els.gear])
+    run(n, [{ transform: `translateX(${10 * dx}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }]);
+  const mine = gliding;
+  mine[0].finished.then(() => {
+    if (gliding !== mine) return;
+    old.classList.add('hidden');
+    old.classList.remove('leaving');
+    els.panes.classList.remove('gliding');
+    for (const a of mine) a.cancel();
+    gliding = [];
+  }, () => {}); // cancelled by the next press
 }
 
 function rerender() {
@@ -160,6 +231,9 @@ async function installFonts(win) {
 }
 
 // ====================================================================== card
+// Generated by brand/mark/mark.mjs (themed).
+const LOGO = `<svg class="logo" viewBox="0 3.8 64 60" aria-hidden="true"><path class="pg" d="M30.6 20.6C24.6 13.2 14.6 9.2 2 8.6L8.4 31.6C17.6 31.8 25.4 34.8 30.6 41.4Z"/><path class="pg" d="M33.4,20.6C39.4,13.2 49.4,9.2 62,8.6L60.33,14.6C48.52,15.46 39.13,19.43 33.4,26.5Z"/><path class="l2" d="M33.4,28C39.06,21.02 48.29,17.06 59.9,16.13L58.22,22.19C47.4,23.35 38.79,27.26 33.4,33.9Z"/><path class="l3" d="M33.4,35.4C38.71,28.84 47.17,24.96 57.79,23.74L56.08,29.86C46.26,31.29 38.43,35.1 33.4,41.3Z"/><path class="pg" d="M32 44.8L54 59H42.2L32 52.6L21.8 59H10Z"/></svg>`;
+
 function ensureCard() {
   if (host && host.isConnected) return;
 
@@ -177,122 +251,163 @@ function ensureCard() {
 
       :host {
         all: initial;
-        --ar-size: 24px; --card-w: 360px;
+        --ar-size: 24px; --card-w: 380px;
         --ar-font: 'QLT-Uthmani','Amiri Quran','Amiri',serif;
-        --paper: #f6f1e4; --paper-2: #efe8d6; --ink: #1f1d18; --ink-2: #5e584b; --ink-3: #a39b86;
-        --rule: #ddd3bc; --green: #1f5f4b; --gilt: #a8802a; --wash: rgba(168,128,42,.20);
-        --shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 18px 50px -12px rgba(20,16,6,.55), 0 2px 6px rgba(20,16,6,.25);
+        --paper: #fffdf6; --paper-2: #f3eee0; --ink: #13241b; --ink-2: #4c5b52; --ink-3: #9aa297;
+        --rule: #e5dfce; --green: #0a6638; --on-green: #fffdf6; --mark-page: #0a6638;
+        --s1: #0a6638; --s2: #d3a94f; --s3: #2f86c1; --wash: #f3dfb0; --bad: #b3402e;
+        --shadow: 0 18px 44px -14px rgba(12,34,22,.42), 0 2px 6px rgba(12,34,22,.16);
       }
-      @media (prefers-color-scheme: dark) {
-        :host {
-          --paper: #181713; --paper-2: #211f1a; --ink: #ece5d3; --ink-2: #aaa28f; --ink-3: #6b6557;
-          --rule: #35322a; --green: #7cc4a6; --gilt: #d8b25e; --wash: rgba(216,178,94,.20);
-          --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 18px 50px -12px rgba(0,0,0,.8), 0 2px 6px rgba(0,0,0,.5);
-        }
+      :host([data-theme="dark"]) {
+        --paper: #0e2118; --paper-2: #183126; --ink: #f7f3e6; --ink-2: #b3c1b7; --ink-3: #6f8378;
+        --rule: #27402f; --green: #7cc997; --on-green: #0b2115; --mark-page: #fffdf6;
+        --s1: #58b579; --s2: #e6c98f; --s3: #6db7e8; --wash: #5b4b22; --bad: #ef9a88;
+        --shadow: 0 18px 44px -14px rgba(0,0,0,.75), 0 2px 6px rgba(0,0,0,.45);
       }
-      /* Ambient: the card takes a deep tint of the video's colours, so the
-         text tokens switch to their light-on-dark set. */
+      /* "Match the video": the card takes a deep tint of the video's colours. */
       :host([data-ambient]) {
-        --paper: #1b1a17; --paper-2: rgba(255,255,255,.07); --ink: #f5f1e8; --ink-2: rgba(245,241,232,.74);
-        --ink-3: rgba(245,241,232,.42); --rule: rgba(255,255,255,.14); --green: #a5e3c8; --gilt: #ecc97a;
-        --wash: rgba(236,201,122,.24);
-        --shadow: 0 1px 0 rgba(255,255,255,.07) inset, 0 18px 50px -12px rgba(0,0,0,.8), 0 2px 6px rgba(0,0,0,.5);
+        --paper: #1b1a17; --paper-2: rgba(255,255,255,.1); --ink: #f7f3e6; --ink-2: rgba(247,243,230,.76);
+        --ink-3: rgba(247,243,230,.44); --rule: rgba(255,255,255,.15); --green: #a5e3c0; --on-green: #10231a; --mark-page: #fffdf6;
+        --s1: #8fd6a8; --s2: #ecd29a; --s3: #8cc9f0; --wash: rgba(236,201,122,.3); --bad: #ffb3a3;
+        --shadow: 0 18px 44px -14px rgba(0,0,0,.75), 0 2px 6px rgba(0,0,0,.45);
         transition: --qlt-g1 1.4s ease, --qlt-g2 1.4s ease;
       }
       :host([data-ambient]) .card { background: linear-gradient(135deg, var(--qlt-g1, #1b1a17), var(--qlt-g2, #1b1a17)); }
       * { box-sizing: border-box; margin: 0; }
       .card {
         position: relative; width: var(--card-w); max-width: calc(100vw - 16px);
-        background: var(--paper); color: var(--ink);
-        border: 1px solid var(--rule); border-radius: 18px; overflow: hidden;
-        box-shadow: var(--shadow);
-        font-family: 'QLT-Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        background: var(--paper); color: var(--ink); border-radius: 20px; overflow: hidden;
+        box-shadow: var(--shadow); font: 400 14px/1.5 'QLT-Text', system-ui, 'Segoe UI', sans-serif;
       }
+      svg { display: block; }
+      button { all: unset; box-sizing: border-box; cursor: pointer; }
+      button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
 
-      /* Passage ribbon: where we are in the video, with a notch per ayah. */
-      .ribbon { position: relative; height: 14px; cursor: pointer; background: var(--paper-2); border-bottom: 1px solid var(--rule); }
-      .ribbon .span { position: absolute; top: 6px; height: 2px; background: var(--ink-3); opacity: .55; border-radius: 1px; }
-      .ribbon .tick { position: absolute; top: 4px; width: 1px; height: 6px; background: var(--ink-3); }
-      .ribbon .fill { position: absolute; top: 6px; left: 0; height: 2px; background: var(--green); border-radius: 1px; }
-      .ribbon .head { position: absolute; top: 3px; width: 2px; height: 8px; margin-left: -1px; background: var(--green); border-radius: 1px; }
-
-      .bar { display: flex; align-items: center; gap: 6px; padding: 9px 8px 0 14px; cursor: grab; user-select: none; }
+      .bar { display: flex; align-items: center; gap: 10px; padding: 13px 10px 6px 18px; cursor: grab; user-select: none; }
       .bar:active { cursor: grabbing; }
-      .where {
-        flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        font: 600 10.5px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
-        letter-spacing: .09em; text-transform: uppercase; color: var(--ink-2);
-      }
-      .where b { color: var(--green); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
-      .live { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--green); margin-right: 7px; vertical-align: 1px; }
-      .live.wait { background: var(--gilt); }
-      .live.err { background: #b3402e; }
-      .ctl { display: flex; align-items: center; position: relative; z-index: 8; }
-      .ctl button {
-        all: unset; cursor: pointer; width: 26px; height: 24px; display: grid; place-items: center;
-        color: var(--ink-2); border-radius: 6px;
-      }
-      .ctl button:hover { background: var(--paper-2); color: var(--ink); }
-      .ctl button:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
-      .ctl svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-      .ctl .sep { width: 1px; height: 14px; background: var(--rule); margin: 0 3px; }
+      .logo { width: 25px; height: 25px; flex: none; }
+      .logo .pg { fill: var(--mark-page); } .logo .l2 { fill: var(--s2); } .logo .l3 { fill: var(--s3); }
+      .where { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 7px; white-space: nowrap; overflow: hidden;
+        font-size: 15px; line-height: 1.3; font-weight: 650; letter-spacing: -.015em; }
+      .where .nm { overflow: hidden; text-overflow: ellipsis; }
+      .where b { color: var(--green); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+      .where .err { color: var(--bad); }
+      .ib { width: 30px; height: 30px; display: grid; place-items: center; color: var(--ink-2); border-radius: 9px; flex: none; }
+      .ib:hover { background: var(--paper-2); color: var(--ink); }
+      .ib[aria-expanded="true"] { background: var(--paper-2); color: var(--green); }
+      .ib svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: square; stroke-linejoin: miter; }
+      .back { display: flex; align-items: center; gap: 5px; height: 30px; margin-left: -8px; padding: 0 11px 0 7px; border-radius: 9px;
+        background: var(--paper-2); color: var(--ink); font-size: 13px; font-weight: 600; }
+      .back:hover { color: var(--green); }
+      .back svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+      .ctl { display: flex; position: relative; z-index: 8; }
+      /* Buttons ease in and out, and give a little when pressed. */
+      .ib, .back, .play, .go, .give span:last-child, select { transition: background-color .16s ease, color .16s ease, filter .16s ease, transform .22s cubic-bezier(.3, 1.4, .5, 1); }
+      .ib:active, .back:active, .play:active { transform: scale(.92); transition-duration: .16s, .16s, .16s, .07s; }
 
-      .body { padding: 6px 18px 16px; }
-      .status { font-size: 14px; line-height: 1.5; color: var(--ink-2); padding: 8px 0 2px; }
-      .arabic {
-        direction: rtl; text-align: right; font-family: var(--ar-font);
-        font-size: var(--ar-size); line-height: 2.05; color: var(--ink); padding-top: 2px;
-      }
-      .arabic .w { color: var(--ink-3); border-radius: 5px; padding: 0 1px; transition: color .18s ease, background-color .18s ease; }
+      .panes { position: relative; display: flow-root; }
+      .panes.gliding { overflow: hidden; }
+      .leaving { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; }
+      .warm { opacity: .001; }
+      .body { padding: 2px 20px 18px; }
+      .status { color: var(--ink-2); padding: 8px 0 2px; }
+      .arabic { direction: rtl; text-align: right; font-family: var(--ar-font); font-size: var(--ar-size); line-height: 2.05; color: var(--ink); }
+      .arabic .w { color: var(--ink-3); border-radius: 4px; padding: 0 1px; transition: color .18s ease; }
       .arabic .w.done { color: var(--ink); }
-      .arabic .w.cur { color: var(--ink); background: var(--wash); box-shadow: 0 0 0 2px var(--wash); }
+      /* Shorter than the line box, so it never touches the line above. */
+      .arabic .w.cur { color: var(--ink); background: linear-gradient(var(--wash), var(--wash)) center 58% / 100% 64% no-repeat; }
       /* Ayah number in its own drawn ring: fonts disagree on whether the
          end-of-ayah sign encloses its digits, so we don't rely on it. */
-      .arabic .end { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+      .arabic .end { display: inline-flex; align-items: center; justify-content: center;
         min-width: 1.9em; height: 1.9em; padding: 0 .3em; margin-right: .35em; vertical-align: middle;
-        border: 1.5px solid var(--gilt); border-radius: 999px; color: var(--gilt);
+        border: 1.5px solid var(--green); border-radius: 999px; color: var(--green);
         font: 600 .46em/1 'QLT-Text', system-ui, sans-serif; direction: rtl; }
       .trans { font-size: 15px; line-height: 1.5; color: var(--ink-2); margin-top: 6px; text-wrap: pretty;
         font-family: 'QLT-Text', 'QLT-IndoPak', system-ui, 'Segoe UI', 'Nirmala UI', sans-serif; }
       .trans:lang(ur) { font-size: 17px; line-height: 1.9; }
-      .next { margin-top: 13px; padding-top: 11px; border-top: 1px solid var(--rule); }
-      .next .lbl { font: 600 9.5px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
-      .next .arabic { font-size: calc(var(--ar-size) * .72); line-height: 1.95; color: var(--ink-3); padding-top: 3px;
+      .next { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule); }
+      .next .lbl { font-size: 12px; font-weight: 600; color: var(--ink-3); }
+      .next .arabic { font-size: calc(var(--ar-size) * .72); line-height: 1.95; color: var(--ink-3);
         display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
       .hidden { display: none !important; }
-      .card.pip { width: 100%; max-width: none; min-height: 100vh; border: 0; border-radius: 0; box-shadow: none; }
+
+      /* The livery line: three stripes that fill as the video plays, cut at
+         every ayah like the gaps in the mark. Click to jump. */
+      .ribbon { position: relative; height: 19px; cursor: pointer; overflow: hidden; }
+      .ribbon .span, .ribbon .fill { position: absolute; top: 5px; height: 9px;
+        background: linear-gradient(var(--s1) 0 4px, transparent 4px 5px, var(--s2) 5px 7px, transparent 7px 8px, var(--s3) 8px 9px); }
+      .ribbon .span { opacity: .26; }
+      .ribbon .fill { left: 0; }
+      .ribbon .tick { position: absolute; top: 5px; width: 2px; height: 9px; margin-left: -1px; background: var(--paper); z-index: 1; }
+      :host([data-ambient]) .ribbon .tick { background: var(--qlt-g2); }
+      .ribbon .head { position: absolute; top: 2px; width: 3px; height: 15px; margin-left: -1px; background: var(--ink); transform: skewX(-14deg); z-index: 2; }
+
+      .tools { display: flex; align-items: center; gap: 2px; padding: 3px 10px 10px 12px; position: relative; z-index: 7; }
+      .tools .sp { flex: 1; }
+      .play { flex: none; width: 38px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: var(--green); color: var(--on-green); margin: 0 3px; }
+      .play:hover { filter: brightness(1.12); }
+      .play svg { width: 14px; height: 14px; fill: currentColor; }
+      select { font: 600 12.5px/1.2 'QLT-Text', system-ui, 'Segoe UI', sans-serif; color: var(--ink); background: var(--paper-2);
+        border: 0; border-radius: 9px; height: 30px; padding: 0 8px; cursor: pointer; margin: 0; }
+      select { color-scheme: light; }
+      select option { color: #13241b; background: #fffdf6; }
+      :host([data-theme="dark"]) select, :host([data-ambient]) select { color-scheme: dark; }
+      :host([data-theme="dark"]) select option, :host([data-ambient]) select option { color: #f7f3e6; background: #183126; }
+      select:disabled { opacity: .45; cursor: not-allowed; }
+      #speed { appearance: none; width: 48px; text-align: center; text-align-last: center; padding: 0; background: none; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+      #speed:not(:disabled):hover { background: var(--paper-2); color: var(--ink); }
+      #vol { appearance: none; flex: 0 1 74px; min-width: 0; width: 74px; height: 20px; background: none; cursor: pointer; margin: 0 6px 0 2px; }
+      #vol::-webkit-slider-runnable-track { height: 3px; background: linear-gradient(90deg, var(--green) var(--v, 100%), var(--rule) var(--v, 100%)); }
+      #vol::-webkit-slider-thumb { appearance: none; width: 5px; height: 15px; margin-top: -6px; background: var(--green); transform: skewX(-14deg); }
+
+      .set { padding: 2px 20px 14px; }
+      .set label, .set .rowx { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 42px; border-bottom: 1px solid var(--rule); color: var(--ink); }
+      .set .go { width: 100%; cursor: pointer; }
+      .set .go:hover { color: var(--green); }
+      .set .go svg { width: 16px; height: 16px; margin-right: 6px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+      .how { padding: 0 20px 14px; }
+      .how ol { list-style: none; padding: 0; counter-reset: s; }
+      .how li { counter-increment: s; position: relative; padding: 10px 0 10px 32px; border-bottom: 1px solid var(--rule); color: var(--ink-2); font-size: 13.5px; line-height: 1.45; }
+      .how li::before { content: counter(s); position: absolute; left: 0; top: 8px; font-size: 19px; line-height: 1.3; font-weight: 650; color: var(--green); }
+      .how li b { display: block; font-size: 14.5px; font-weight: 650; color: var(--ink); }
+      .how p { margin-top: 11px; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+      .set select { max-width: 178px; }
+      .set input[type=checkbox] { appearance: none; width: 36px; height: 20px; border-radius: 6px; background: var(--ink-3); position: relative; cursor: pointer; flex: none; }
+      .set input[type=checkbox]::after { content: ''; position: absolute; inset: 3px auto 3px 3px; width: 14px; border-radius: 3px; background: var(--paper); transition: transform .15s ease; }
+      :host([data-ambient]) .set input[type=checkbox]::after { background: var(--qlt-g1); }
+      .set input[type=checkbox]:checked { background: var(--green); }
+      .set input[type=checkbox]:checked::after { transform: translateX(16px); }
+      .size { display: flex; align-items: center; gap: 2px; font-weight: 600; font-variant-numeric: tabular-nums; }
+      .give { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 12px 14px;
+        border-radius: 12px; background: #0a6638; color: #fffdf6; text-decoration: none; line-height: 1.35; font-size: 13px; }
+      .give b { display: block; font-size: 14.5px; font-weight: 650; }
+      .give span:last-child { background: #e6c98f; color: #13241b; font-weight: 650; border-radius: 8px; padding: 8px 12px; white-space: nowrap; }
+      .give:hover span:last-child { background: #f1dcae; }
+
+      .card.pip { width: 100%; max-width: none; min-height: 100vh; border-radius: 0; box-shadow: none; }
       .card.pip .bar { cursor: default; }
       .card.pip .rz { display: none; }
-
       .rz { position: absolute; z-index: 6; }
       .rz.e { right: 0; top: 30px; bottom: 14px; width: 7px; cursor: ew-resize; }
       .rz.w { left: 0; top: 30px; bottom: 14px; width: 7px; cursor: ew-resize; }
       .rz.se { right: 0; bottom: 0; width: 14px; height: 14px; cursor: nwse-resize; }
       .rz.sw { left: 0; bottom: 0; width: 14px; height: 14px; cursor: nesw-resize; }
-      @media (prefers-reduced-motion: reduce) { .arabic .w { transition: none; } }
+      @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     </style>
     <div class="card" role="complementary" aria-label="Quran verse">
-      <div class="ribbon hidden" id="ribbon" title="Jump to an ayah">
-        <div id="spans"></div><div class="fill" id="fill"></div><div class="head" id="head"></div>
-      </div>
       <div class="bar" id="bar">
+        ${LOGO}
+        <button class="ctl back hidden" id="back" title="Back"><svg viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>Back</button>
         <div class="where" id="where">Ayah Sync</div>
+        <div class="where hidden" id="setTitle">Settings</div>
         <div class="ctl">
-          <span id="seek" class="hidden" style="display:flex;align-items:center">
-            <button id="prev" title="Previous ayah" aria-label="Previous ayah"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
-            <button id="again" title="Repeat this ayah" aria-label="Repeat this ayah"><svg viewBox="0 0 16 16"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M3 2.6v2.6h2.6"/></svg></button>
-            <button id="nextBtn" title="Next ayah" aria-label="Next ayah"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
-            <span class="sep"></span>
-          </span>
-          <button id="playBtn" title="Pause" aria-label="Pause">
-            <svg id="icoPause" viewBox="0 0 16 16"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg>
-            <svg id="icoPlay" class="hidden" viewBox="0 0 16 16"><path d="M5.5 3.5v9l7-4.5z" fill="currentColor"/></svg>
-          </button>
-          <button id="pop" title="Keep on top of other tabs and apps" aria-label="Keep on top"><svg viewBox="0 0 16 16"><rect x="2.5" y="3" width="11" height="9" rx="1.5"/><rect x="8" y="7.5" width="4" height="3" rx=".6" fill="currentColor" stroke="none"/></svg></button>
-          <button id="close" title="Close" aria-label="Close"><svg viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
+          <button class="ib" id="gear" title="Settings" aria-label="Settings" aria-expanded="false"><svg viewBox="0 0 16 16"><path d="M2 4.5h6M12 4.5h2M2 11.5h2M8 11.5h6"/><path d="M8.5 2.5h3v4h-3zM4.5 9.5h3v4h-3z"/></svg></button>
+          <button class="ib" id="pop" title="Keep on top of other tabs and apps" aria-label="Keep on top"><svg viewBox="0 0 16 16"><path d="M2 3h12v9.5H2z"/><path d="M8 7.5h4v3H8z" fill="currentColor" stroke="none"/></svg></button>
+          <button class="ib" id="close" title="Close" aria-label="Close"><svg viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
         </div>
       </div>
-      <div class="body">
+      <div class="panes" id="panes">
+      <div class="body" id="body">
         <div class="status" id="status">Starting…</div>
         <div id="verse" class="hidden">
           <div class="arabic" id="arabic" lang="ar"></div>
@@ -303,19 +418,74 @@ function ensureCard() {
           </div>
         </div>
       </div>
+      <div class="set hidden" id="settings">
+        <label>Translation
+          <select id="setLang">
+            <option value="off">Hidden</option>
+            <option value="en">English</option><option value="ur">اردو</option><option value="id">Bahasa Indonesia</option>
+            <option value="bn">বাংলা</option><option value="tr">Türkçe</option><option value="fr">Français</option>
+          </select></label>
+        <label>Arabic script
+          <select id="setScript"><option value="uthmani">Uthmani</option><option value="indopak">IndoPak</option></select></label>
+        <div class="rowx">Arabic size
+          <span class="size"><button class="ib" id="sizeDown" aria-label="Smaller Arabic"><svg viewBox="0 0 16 16"><path d="M3.5 8h9"/></svg></button><span id="sizeVal">24</span><button class="ib" id="sizeUp" aria-label="Larger Arabic"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8 3.5v9"/></svg></button></span></div>
+        <label>Colours
+          <select id="setTheme"><option value="dark">Dark</option><option value="light">Light</option><option value="auto">Same as my device</option><option value="video">Match the video</option></select></label>
+        <label>Show the next verse<input type="checkbox" id="setNext" /></label>
+        <button class="rowx go" id="howBtn">How it works<svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+        <a class="give" href="https://ko-fi.com/alivzxc" target="_blank" rel="noopener noreferrer">
+          <span><b>Sadaqah Jariyah</b>Support Ayah Sync and keep it free</span><span>Give on Ko-fi</span></a>
+      </div>
+      <div class="how hidden" id="how"><ol>${__HOW__.map(([t, d]) => `<li><b>${t}</b>${d}</li>`).join('')}</ol><p>It can make mistakes, mostly when a reciter repeats a part. Please check with a mushaf.</p></div>
+      </div>
+      <div class="ribbon hidden" id="ribbon" title="Jump to an ayah">
+        <div id="spans"></div><div class="fill" id="fill"></div><div class="head" id="head"></div>
+      </div>
+      <div class="tools">
+        <button class="ib seek hidden" id="prev" title="Previous ayah" aria-label="Previous ayah"><svg viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+        <button class="play" id="playBtn" title="Pause" aria-label="Pause">
+          <svg id="icoPause" viewBox="0 0 16 16"><path d="M3 2h3.6v12H3zM9.4 2H13v12H9.4z"/></svg>
+          <svg id="icoPlay" class="hidden" viewBox="0 0 16 16"><path d="M3.5 1.5v13L14 8z"/></svg>
+        </button>
+        <button class="ib seek hidden" id="nextBtn" title="Next ayah" aria-label="Next ayah"><svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+        <button class="ib seek hidden" id="again" title="Repeat this ayah" aria-label="Repeat this ayah"><svg viewBox="0 0 16 16"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M3 2.2v3h3"/></svg></button>
+        <span class="sp"></span>
+        <select id="speed" class="media hidden" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+        <button class="ib media hidden" id="mute" title="Mute" aria-label="Mute"><svg viewBox="0 0 16 16"><path d="M2 6v4h2.6L8 12.8V3.2L4.6 6z"/><path id="waves" d="M10.6 5.6a3.4 3.4 0 0 1 0 4.8M12.4 3.8a6 6 0 0 1 0 8.4"/><path id="muted" class="hidden" d="m11 6 4 4M15 6l-4 4"/></svg></button>
+        <input type="range" id="vol" class="media hidden" min="0" max="1" step="0.02" aria-label="Volume" />
+      </div>
       <div class="rz w" data-dir="w"></div><div class="rz e" data-dir="e"></div>
       <div class="rz sw" data-dir="sw"></div><div class="rz se" data-dir="se"></div>
     </div>`;
 
   document.documentElement.appendChild(host);
+  pane = 'body';
+  gliding = [];
   const $ = (id) => shadow.getElementById(id);
   els = {
+    logo: shadow.querySelector('.logo'), how: $('how'), panes: $('panes'), back: $('back'), setTitle: $('setTitle'), body: $('body'), settings: $('settings'), gear: $('gear'), setLang: $('setLang'), setScript: $('setScript'), setTheme: $('setTheme'), setNext: $('setNext'), sizeVal: $('sizeVal'),
+    speed: $('speed'), mute: $('mute'), vol: $('vol'), waves: $('waves'), muted: $('muted'), media: shadow.querySelectorAll('.media'),
     ribbon: $('ribbon'), spans: $('spans'), fill: $('fill'), head: $('head'),
-    bar: $('bar'), where: $('where'), seek: $('seek'),
+    bar: $('bar'), where: $('where'), seek: shadow.querySelectorAll('.seek'),
     prev: $('prev'), again: $('again'), next: $('nextBtn'), close: $('close'), pop: $('pop'), play: $('playBtn'), icoPlay: $('icoPlay'), icoPause: $('icoPause'), card: shadow.querySelector('.card'),
     status: $('status'), verse: $('verse'), arabic: $('arabic'), trans: $('trans'),
     nextWrap: $('nextWrap'), nextArabic: $('nextArabic'),
   };
+
+  // Draw the hidden screens once, unseen, while nothing else is happening. The
+  // Urdu and Bengali names load system fonts, which made the first press stick.
+  requestIdleCallback(() => {
+    if (!els || pane !== 'body') return;
+    const warm = [els.settings, els.how];
+    for (const n of warm) { n.classList.add('leaving', 'warm'); n.classList.remove('hidden'); }
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      for (const n of warm) {
+        if (!n.classList.contains('warm')) continue; // opened in the meantime
+        n.classList.add('hidden');
+        n.classList.remove('leaving', 'warm');
+      }
+    }));
+  }, { timeout: 3000 });
 
   els.close.addEventListener('click', () => {
     if (tl) {
@@ -325,6 +495,42 @@ function ensureCard() {
       chrome.runtime.sendMessage({ type: 'STOP' }).catch(() => {});
     }
     hideCard();
+  });
+  // The page's own shortcuts (YouTube: arrows seek, M mutes) must not fire
+  // while someone is using the card's controls. The floating window has its own
+  // shortcuts (Space, arrows), so there only sliders and menus keep their keys.
+  host.addEventListener('keydown', (e) => {
+    if (host.ownerDocument === document || /^(SELECT|INPUT)$/.test(e.composedPath()[0]?.tagName)) e.stopPropagation();
+  });
+  const save = (o) => chrome.storage?.local.set(o);
+  els.gear.addEventListener('click', () => showPane('settings'));
+  els.back.addEventListener('click', () => showPane(pane === 'how' ? 'settings' : 'body')); // How it works -> Settings -> verse
+  $('howBtn').addEventListener('click', () => showPane('how'));
+  for (const e of [els.settings, els.back]) e.addEventListener('keydown', (k) => k.key === 'Escape' && els.back.click());
+  els.setLang.addEventListener('change', () =>
+    save(els.setLang.value === 'off' ? { showTranslation: false } : { showTranslation: true, qltLang: els.setLang.value }));
+  els.setScript.addEventListener('change', () => save({ qltScript: els.setScript.value }));
+  els.setTheme.addEventListener('change', () => save({ qltTheme: els.setTheme.value }));
+  els.setNext.addEventListener('change', () => save({ qltShowNext: els.setNext.checked }));
+  $('sizeDown').addEventListener('click', () => save({ qltFontSize: Math.max(16, fontSize - 2) }));
+  $('sizeUp').addEventListener('click', () => save({ qltFontSize: Math.min(44, fontSize + 2) }));
+  els.speed.addEventListener('change', () => {
+    const v = findVideo();
+    if (v) v.playbackRate = Number(els.speed.value);
+  });
+  els.vol.addEventListener('input', () => {
+    const v = findVideo();
+    if (!v) return;
+    v.volume = Number(els.vol.value);
+    v.muted = v.volume === 0;
+    paintMedia(v);
+  });
+  els.mute.addEventListener('click', () => {
+    const v = findVideo();
+    if (!v) return;
+    v.muted = !v.muted;
+    if (!v.muted && v.volume === 0) v.volume = 0.5;
+    paintMedia(v);
   });
   els.pop.addEventListener('click', togglePip);
   els.play.addEventListener('click', toggleMedia);
@@ -388,9 +594,10 @@ function ensureCard() {
   });
 
   applyPrefs();
+  paintSettings();
   installFonts(window);
   registerAmbientProps(window);
-  paintAmbient(true);
+  applyTheme();
   chrome.storage?.local.get('cardPos', (v) => {
     const p = v?.cardPos;
     if (!p || !host || !p.left) return;
@@ -414,6 +621,26 @@ function toggleMedia() {
   }
 }
 
+// Volume and speed follow the video, whoever changes them. Speed stays at 1x
+// until the video is fully synced: we can only time audio at normal speed.
+let mediaShown = '';
+function paintMedia(v) {
+  const vol = v.muted ? 0 : v.volume;
+  const locked = !!tl?.partial;
+  const now = `${vol}|${v.playbackRate}|${locked}`;
+  if (now === mediaShown) return;
+  mediaShown = now;
+  els.vol.value = vol;
+  els.vol.style.setProperty('--v', `${vol * 100}%`);
+  els.waves.classList.toggle('hidden', vol === 0);
+  els.muted.classList.toggle('hidden', vol !== 0);
+  els.mute.title = vol === 0 ? 'Unmute' : 'Mute';
+  els.mute.setAttribute('aria-label', els.mute.title);
+  els.speed.value = String(v.playbackRate);
+  els.speed.disabled = locked;
+  els.speed.title = locked ? 'Speed unlocks when the whole video is synced' : 'Playback speed';
+}
+
 let playShown = null;
 function setPlayIcon(playing) {
   if (!els || playShown === playing) return;
@@ -431,7 +658,7 @@ function togglePip() {
   if (!inPip) {
     const r = host.getBoundingClientRect();
     host.dataset.pipW = Math.round(Math.max(320, r.width));
-    host.dataset.pipH = Math.round(Math.max(220, r.height + 8));
+    host.dataset.pipH = Math.round(Math.max(220, r.height + 44));
     delete host.dataset.pipGone;
   }
   // Handled synchronously by pip-bridge.js in the page's script world, so this
@@ -491,6 +718,7 @@ function hideCard() {
   builtText = '';
   wordEls = [];
   playShown = null;
+  mediaShown = '';
   clearInterval(ambientTimer);
   ambientTimer = null;
   if (host && host.parentNode) host.parentNode.removeChild(host);
@@ -502,7 +730,7 @@ function setStatus(text, tone) {
   els.verse.classList.add('hidden');
   els.status.classList.remove('hidden');
   els.status.textContent = text;
-  els.where.innerHTML = `<span class="live ${tone || 'wait'}"></span>Ayah Sync`;
+  els.where.innerHTML = `<span class="nm ${tone || ''}">Ayah Sync</span>`;
   shown = null;
   builtText = '';
 }
@@ -639,8 +867,8 @@ function renderAyah(a, next) {
   const meta = a.surahMeta || {};
   const name = meta.englishName || `Surah ${a.surah}`;
   els.where.innerHTML = a.basmala
-    ? `<span class="live"></span>${name} <b>· opening</b>`
-    : `<span class="live"></span>${name} <b>${a.surah}:${a.ayah}</b>`;
+    ? `<span class="nm">${name}</span><b>Opening</b>`
+    : `<span class="nm">${name}</span><b>${a.surah}:${a.ayah}</b>`;
   els.where.title = meta.englishNameTranslation || '';
 
   els.arabic.textContent = '';
@@ -661,7 +889,7 @@ function renderAyah(a, next) {
 
   const tr = translationOf(a);
   els.trans.textContent = tr;
-  els.trans.lang = lang;
+  els.trans.lang = trMap[a.ref] ? lang : 'en'; // English until the other language arrives
   els.trans.classList.toggle('hidden', !showTranslation || !tr || !!a.basmala);
 
   const nextText = next ? arabicOf(next) : '';
@@ -739,7 +967,7 @@ function loadTimeline(timeline) {
   lastHref = location.href;
   ensureCard();
   loadTranslations(tl.ayahs.map((a) => a.ref));
-  els.seek.classList.remove('hidden');
+  for (const e of [...els.seek, ...els.media]) e.classList.remove('hidden');
   els.ribbon.classList.remove('hidden');
   // Ribbon: a line per recited passage, a notch at each ayah start.
   const pct = (t) => `${Math.min(100, (t / tl.duration) * 100).toFixed(3)}%`;
@@ -751,7 +979,8 @@ function loadTimeline(timeline) {
     s.style.width = pct(p.t1 - p.t0);
     els.spans.append(s);
   }
-  for (const a of tl.ayahs) {
+  // Past ~90 cuts the stripes would dissolve into dots.
+  for (const a of tl.ayahs.length > 90 ? [] : tl.ayahs) {
     const k = document.createElement('div');
     k.className = 'tick';
     k.style.left = pct(a.t0);
@@ -767,7 +996,7 @@ function clearTimeline() {
   tl = null;
   tlIdx = -2;
   if (els) {
-    els.seek.classList.add('hidden');
+    for (const e of [...els.seek, ...els.media]) e.classList.add('hidden');
     els.ribbon.classList.add('hidden');
   }
 }
@@ -801,6 +1030,7 @@ function tlTick() {
   }
 
   setPlayIcon(!v.paused);
+  paintMedia(v);
   const t = v.currentTime + LEAD_S;
   const i = ayahIndexAt(t);
   els.fill.style.width = els.head.style.left = `${Math.min(100, (v.currentTime / tl.duration) * 100)}%`;
@@ -949,7 +1179,7 @@ let cap = null;
 let streamAck = '';
 let streamAcks = 0;
 // What the capture is doing, readable from the page for troubleshooting.
-const capState = (x) => document.documentElement.setAttribute('data-ayah-sync', x);
+const capState = (x) => import.meta.env.VITE_STORE || document.documentElement.setAttribute('data-ayah-sync', x);
 
 function startStreaming(duration, opts = {}) {
   capState(cap ? 'already running' : 'starting');

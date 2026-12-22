@@ -1,35 +1,18 @@
-/* Paper-and-ink, after a printed mushaf: text does the work, one green for
-   action, gilt only where the recitation is. Same tokens as the verse card. */
+/* Ayah Sync brand: ivory, one green, and the three livery stripes (green,
+   sand, blue). Same tokens as the verse card in content.js. */
 :root {
-  --paper: #f6f1e4;
-  --paper-2: #efe8d6;
-  --ink: #1f1d18;
-  --ink-2: #5e584b;
-  --ink-3: #8f8773;
-  --rule: #ddd3bc;
-  --green: #1f5f4b;
-  --on-green: #f6f1e4;
-  --gilt: #a8802a;
-  --wash: rgba(168, 128, 42, 0.2);
-  --bad: #9c3423;
+  --paper: #fffdf6; --paper-2: #f3eee0; --ink: #13241b; --ink-2: #4c5b52; --ink-3: #7d877e;
+  --rule: #e5dfce; --green: #0a6638; --on-green: #fffdf6; --mark-page: #0a6638;
+  --s1: #0a6638; --s2: #d3a94f; --s3: #2f86c1; --wash: #f3dfb0; --bad: #b3402e;
   --ui: 'QLT-Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --text: 'QLT-Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  color-scheme: light dark;
+  --text: var(--ui);
+  color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #181713;
-    --paper-2: #211f1a;
-    --ink: #ece5d3;
-    --ink-2: #aaa28f;
-    --ink-3: #7a7364;
-    --rule: #35322a;
-    --green: #7cc4a6;
-    --on-green: #12241d;
-    --gilt: #d8b25e;
-    --wash: rgba(216, 178, 94, 0.2);
-    --bad: #e08a78;
-  }
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #0e2118; --paper-2: #183126; --ink: #f7f3e6; --ink-2: #b3c1b7; --ink-3: #8b9d92;
+    --rule: #27402f; --green: #7cc997; --on-green: #0b2115; --mark-page: #fffdf6;
+    --s1: #58b579; --s2: #e6c98f; --s3: #6db7e8; --wash: #5b4b22; --bad: #ef9a88;
 }
 
 * { box-sizing: border-box; }
@@ -37,7 +20,6 @@ html, body { margin: 0; }
 body {
   width: 340px;
   position: relative; /* the What's new card covers the popup */
-  --wn-accent: #1f5f4b;
   background: var(--paper);
   color: var(--ink);
   font: 14px/1.5 var(--text);
@@ -46,31 +28,19 @@ body {
 button { font: inherit; color: inherit; }
 button:focus-visible, input:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 
-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding: 14px 18px 0;
-}
-.mark {
-  font: 700 11px/1 var(--ui);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--green);
-}
+header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px 0; }
+.mark { display: flex; align-items: center; gap: 9px; font: 650 16px/1 var(--ui); letter-spacing: -.02em; color: var(--ink); }
+.logo { width: 28px; height: 28px; }
+.logo .pg { fill: var(--mark-page); } .logo .l2 { fill: var(--s2); } .logo .l3 { fill: var(--s3); }
+/* The livery line under the header. */
+.livery { height: 9px; margin: 13px 0 0; background: linear-gradient(var(--s1) 0 4px, transparent 4px 5px, var(--s2) 5px 7px, transparent 7px 8px, var(--s3) 8px 9px); }
 .helper { font: 500 11px/1 var(--ui); color: var(--ink-3); display: inline-flex; align-items: center; gap: 6px; }
 .helper i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); }
 .helper.on i { background: var(--green); }
 .helper.off i { background: var(--bad); }
 
 main { padding: 16px 18px 18px; }
-.eyebrow {
-  margin: 0 0 4px;
-  font: 600 10px/1.2 var(--ui);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
+.eyebrow { margin: 0 0 4px; font: 600 12.5px/1.2 var(--ui); color: var(--green); }
 h1 {
   margin: 0 0 14px;
   font: 500 19px/1.28 var(--text);
@@ -126,8 +96,10 @@ h1 {
 }
 .quiet:hover { border-color: var(--ink-3); color: var(--ink); }
 
-.meter { height: 3px; background: var(--rule); border-radius: 2px; overflow: hidden; }
-.meter i { display: block; height: 100%; width: 0; background: var(--green); transition: width 0.4s ease; }
+.meter { height: 9px; position: relative; overflow: hidden; }
+.meter::before, .meter i { background: linear-gradient(var(--s1) 0 4px, transparent 4px 5px, var(--s2) 5px 7px, transparent 7px 8px, var(--s3) 8px 9px); }
+.meter::before { content: ''; position: absolute; inset: 0; opacity: .26; }
+.meter i { display: block; position: relative; height: 100%; width: 0; transition: width 0.4s ease; }
 
 /* What was found in the video: one line per recited passage. */
 .passages { list-style: none; margin: 2px 0 0; padding: 0; }
@@ -145,10 +117,9 @@ h1 {
 .passages .at { color: var(--ink-3); font: 500 11px/1 var(--ui); font-variant-numeric: tabular-nums; margin-left: 8px; }
 
 .problem {
-  border-radius: 0 12px 12px 0;
+  border-radius: 12px;
   margin: 12px 0 0;
-  padding: 9px 11px;
-  border-left: 2px solid var(--bad);
+  padding: 10px 12px;
   background: var(--paper-2);
   font-size: 13px;
   line-height: 1.4;
@@ -240,3 +211,9 @@ label.set { cursor: pointer; }
 }
 
 body > .wn { border-radius: 0; }
+
+.give { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+  background: #0a6638; color: #fffdf6; text-decoration: none; font-size: 13px; line-height: 1.35; }
+.give b { display: block; font-size: 14.5px; font-weight: 650; }
+.give span:last-child { background: #e6c98f; color: #13241b; font-weight: 650; border-radius: 8px; padding: 8px 12px; white-space: nowrap; }
+.give:hover span:last-child { background: #f1dcae; }

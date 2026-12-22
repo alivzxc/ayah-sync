@@ -32,7 +32,7 @@ const state = {
 };
 
 const HELPER_URL = 'ws://127.0.0.1:8790';
-// The hosted helper (cloud/app.py), used when no local helper is running.
+// The library of already-synced videos (cloud/app.py). Only looked up, never sent audio.
 const CLOUD_URL = import.meta.env.VITE_CLOUD_URL || 'https://alivzxc--ayah-sync-api.us-east.modal.run';
 const trCache = {}; // lang -> Promise<{ref: text}>
 const HELPER_DOWN = 'The helper is not running. Open run.bat in the server folder, then try again.';
@@ -46,7 +46,7 @@ const restored = chrome.storage.session
   .then((r) => {
     if (r?.qltState) Object.assign(state, r.qltState);
     // A sync that was mid-flight when the worker was recycled lost its socket.
-    if (state.sync?.status === 'working' && state.sync.mode !== 'cloud' && state.sync.mode !== 'device') {
+    if (state.sync?.status === 'working' && state.sync.mode !== 'device') {
       state.sync = { ...state.sync, status: 'error', error: 'The sync was interrupted. Try again.' };
     }
   })
@@ -60,6 +60,10 @@ function flushState() {
 }
 
 // --- Offscreen lifecycle ----------------------------------------------------
+/** Chrome Web Store build: listens on this computer only. No local helper, no
+ *  tab capture. See scripts/build-store.mjs. */
+const STORE = !!import.meta.env.VITE_STORE;
+
 async function hasOffscreen() {
   const contexts = await chrome.runtime.getContexts({
     contextTypes: ['OFFSCREEN_DOCUMENT'],
@@ -114,10 +118,10 @@ async function resolveDisplayTabId() {
 // manifest rather than hardcoding a source path (the old hardcoded path made the
 // re-injection fallback silently fail, so the card never appeared on tabs that
 // were open before the extension was (re)loaded).
-function contentScriptFiles() {
+function contentScriptFiles(world) {
   try {
     const cs = chrome.runtime.getManifest().content_scripts || [];
-    return cs[0]?.js || [];
+    return cs.find((c) => c.world === world)?.js || [];
   } catch {
     return [];
   }
@@ -134,6 +138,7 @@ async function tellCard(tabId, message) {
     try {
       const files = contentScriptFiles();
       if (files.length) {
+        await chrome.scripting.executeScript({ target: { tabId }, files: contentScriptFiles('MAIN'), world: 'MAIN' });
         await chrome.scripting.executeScript({ target: { tabId }, files });
         await chrome.tabs.sendMessage(tabId, message);
       }
@@ -209,40 +214,7 @@ function summarize(timeline) {
 
 const IDLE_SYNC = { status: 'idle', tabId: null, key: null, stage: null, pct: 0, summary: null, error: null };
 
-// --- Cloud sync ----------------------------------------------------------------
-async function installId() {
-  const r = await chrome.storage.local.get('qltInstall').catch(() => ({}));
-  if (r.qltInstall) return r.qltInstall;
-  const id = crypto.randomUUID();
-  await chrome.storage.local.set({ qltInstall: id }).catch(() => {});
-  return id;
-}
-
-async function cloudHealth(timeoutMs = 4000) {
-  try {
-    const r = await fetch(`${CLOUD_URL}/v1/health`, { signal: AbortSignal.timeout(timeoutMs) });
-    const d = await r.json();
-    return d.ok ? { ok: true, cloud: true, model: d.model, device: 'cloud' } : null;
-  } catch {
-    return null;
-  }
-}
-
-async function cloudPost(path, body, isJson = true) {
-  const r = await fetch(`${CLOUD_URL}${path}`, {
-    method: 'POST',
-    headers: { 'Content-Type': isJson ? 'application/json' : 'application/octet-stream' },
-    body: isJson ? JSON.stringify(body) : body,
-    signal: AbortSignal.timeout(120000),
-  });
-  let d = {};
-  try {
-    d = await r.json();
-  } catch {}
-  if (!r.ok || d.error) throw new Error(d.error || `The sync server answered ${r.status}. Try again in a minute.`);
-  return d;
-}
-
+// --- Library of synced videos, and on-device listening --------------------------
 let streamQueue = [];
 let streamBusy = false;
 
@@ -298,8 +270,8 @@ async function startDeviceSync(tab, key, force) {
   }
   if (state.sync.tabId !== tab.id || state.sync.status !== 'working') return;
   if (!init?.ok) {
-    console.warn('[ayah-sync] on-device recogniser unavailable, using the cloud:', init?.error);
-    return startCloudSync(tab, key, force, duration);
+    console.warn('[ayah-sync] recogniser failed to start:', init?.error);
+    return syncFailed(tab, 'Ayah Sync could not start listening on this computer. Reload the page and press Sync again.');
   }
   await chrome.runtime.sendMessage({ target: 'offscreen', type: 'LOCAL_RESET', key, duration }).catch(() => {});
   state.sync = { ...state.sync, mode: 'device', stage: 'listening' };
@@ -347,32 +319,6 @@ function syncFailed(tab, error) {
   tellCard(tab.id, { type: 'STREAM_STOP' });
 }
 
-async function startCloudSync(tab, key, force, known) {
-  const duration = known ?? (await playingDuration(tab));
-  if (duration == null) return;
-  const fail = (error) => {
-    state.sync = { ...state.sync, status: 'error', error };
-    state.stream = null;
-    flushState();
-    tellCard(tab.id, { type: 'TL_PROGRESS', text: error, error: true });
-    tellCard(tab.id, { type: 'STREAM_STOP' });
-  };
-  let d;
-  try {
-    d = await cloudPost('/v1/start', { key, url: tab.url, duration, install: await installId(), force });
-  } catch (err) {
-    return fail(err.message || 'Could not reach the sync server.');
-  }
-  if (d.complete) return deliver(tab.id, key, d.timeline, true, duration);
-  state.sync = { ...state.sync, mode: 'cloud', stage: 'listening' };
-  state.stream = { tabId: tab.id, session: d.session, key, duration };
-  streamQueue = [];
-  flushState();
-  tellCard(tab.id, { type: 'TL_PROGRESS', text: 'Listening… keep the video playing.' });
-  if (d.timeline?.ayahs?.length) deliver(tab.id, key, d.timeline, false, duration);
-  tellCard(tab.id, { type: 'STREAM_START', duration });
-}
-
 async function onStreamPiece(tabId, msg) {
   await restored;
   const st = state.stream;
@@ -381,51 +327,18 @@ async function onStreamPiece(tabId, msg) {
     return;
   }
   streamQueue.push(msg);
-  const keep = st.device ? 40 : 6;
-  if (streamQueue.length > keep) streamQueue.splice(0, streamQueue.length - keep); // fell behind: newest matter most
+  if (streamQueue.length > 40) streamQueue.splice(0, streamQueue.length - 40); // fell behind: newest matter most
   if (streamBusy) return;
   streamBusy = true;
   try {
     while (streamQueue.length && state.stream === st) {
       const p = streamQueue.shift();
-      if (st.device) {
-        const r = await chrome.runtime
-          .sendMessage({ target: 'offscreen', type: 'LOCAL_PIECE', seg: p.seg, t0: p.t0, final: p.final, pcm: p.pcm })
-          .catch((err) => ({ error: String(err?.message || err) }));
-        tellCard(tabId, { type: 'STREAM_ACK', ok: !r?.error, ayahs: r?.timeline?.ayahs?.length || 0, error: r?.error });
-        if (state.stream !== st) break;
-        if (r?.timeline) await deliver(tabId, st.key, r.timeline, false, st.duration);
-        continue;
-      }
-      const bin = atob(p.pcm);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      const q = `session=${st.session}&seg=${encodeURIComponent(p.seg)}&t0=${p.t0}&final=${p.final ? 1 : 0}`;
-      let d;
-      try {
-        try {
-          d = await cloudPost(`/v1/piece?${q}`, bytes, false);
-        } catch (err) {
-          // Usually a network blip: send it once more (the server ignores repeats).
-          if (/expired|limit|longer|more audio/i.test(err.message)) throw err;
-          await new Promise((r) => setTimeout(r, 1000));
-          d = await cloudPost(`/v1/piece?${q}`, bytes, false);
-        }
-        tellCard(tabId, { type: 'STREAM_ACK', ok: true, ayahs: d.timeline?.ayahs?.length || 0 });
-      } catch (err) {
-        tellCard(tabId, { type: 'STREAM_ACK', ok: false, error: String(err.message || err).slice(0, 80) });
-        if (/expired|limit|longer|more audio/i.test(err.message)) {
-          state.stream = null;
-          state.sync = { ...state.sync, status: state.sync.summary ? 'ready' : 'error', error: err.message };
-          flushState();
-          tellCard(tabId, { type: 'STREAM_STOP' });
-          if (!state.sync.summary) tellCard(tabId, { type: 'TL_PROGRESS', text: err.message, error: true });
-          break;
-        }
-        continue; // still failing: skip this piece, the server leaves a gap for it
-      }
+      const r = await chrome.runtime
+        .sendMessage({ target: 'offscreen', type: 'LOCAL_PIECE', seg: p.seg, t0: p.t0, final: p.final, pcm: p.pcm })
+        .catch((err) => ({ error: String(err?.message || err) }));
+      tellCard(tabId, { type: 'STREAM_ACK', ok: !r?.error, ayahs: r?.timeline?.ayahs?.length || 0, error: r?.error });
       if (state.stream !== st) break;
-      await deliver(tabId, st.key, d.timeline || { ayahs: [] }, !!d.complete, st.duration);
+      if (r?.timeline) await deliver(tabId, st.key, r.timeline, false, st.duration);
     }
   } finally {
     streamBusy = false;
@@ -433,8 +346,8 @@ async function onStreamPiece(tabId, msg) {
 }
 
 // Lets the automated tests start a sync without clicking the popup.
-self.qltStartSync = (force, tab) => startSync(force, tab);
-self.qltDebug = () => ({ stream: state.stream, queued: streamQueue.length, busy: streamBusy, sync: state.sync.status, error: state.sync.error });
+if (!STORE) self.qltStartSync = (force, tab) => startSync(force, tab);
+if (!STORE) self.qltDebug = () => ({ stream: state.stream, queued: streamQueue.length, busy: streamBusy, sync: state.sync.status, error: state.sync.error });
 
 async function startSync(force = false, testTab = null) {
   const [tab] = testTab ? [testTab] : await chrome.tabs.query({ active: true, currentWindow: true });
@@ -452,7 +365,7 @@ async function startSync(force = false, testTab = null) {
 
   // A helper running on this computer is used first (whole video at once);
   // otherwise the library of synced videos, then on-device listening.
-  if (!(await pingHelper(700)).ok) return startDeviceSync(tab, key, force);
+  if (STORE || !(await pingHelper(700)).ok) return startDeviceSync(tab, key, force);
 
   // The page's own link to the video file: the helper's fallback when it can't
   // download from the page address (Instagram / TikTok often need a login).
@@ -677,10 +590,14 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       return true;
 
     case 'PING_HELPER':
+      if (STORE) {
+        sendResponse({ ok: true, builtIn: true });
+        return false;
+      }
       (async () => {
         const local = await pingHelper(800);
         if (local.ok) return sendResponse(local);
-        sendResponse((await cloudHealth()) || { ok: false });
+        sendResponse({ ok: true, builtIn: true }); // no helper: on-device listening
       })();
       return true;
 

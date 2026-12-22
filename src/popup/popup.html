@@ -1,17 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="./popup.css" />
     <link rel="stylesheet" href="./whats-new.css" />
+    <link rel="stylesheet" href="./letter.css" />
     <title>Ayah Sync</title>
   </head>
   <body>
     <header>
-      <span class="mark">Ayah Sync</span>
+      <span class="mark"><svg class="logo" viewBox="0 3.8 64 60" aria-hidden="true"><path class="pg" d="M30.6 20.6C24.6 13.2 14.6 9.2 2 8.6L8.4 31.6C17.6 31.8 25.4 34.8 30.6 41.4Z"/><path class="pg" d="M33.4,20.6C39.4,13.2 49.4,9.2 62,8.6L60.33,14.6C48.52,15.46 39.13,19.43 33.4,26.5Z"/><path class="l2" d="M33.4,28C39.06,21.02 48.29,17.06 59.9,16.13L58.22,22.19C47.4,23.35 38.79,27.26 33.4,33.9Z"/><path class="l3" d="M33.4,35.4C38.71,28.84 47.17,24.96 57.79,23.74L56.08,29.86C46.26,31.29 38.43,35.1 33.4,41.3Z"/><path class="pg" d="M32 44.8L54 59H42.2L32 52.6L21.8 59H10Z"/></svg>Ayah Sync</span>
       <span class="helper" id="helper" title=""><i id="helperDot"></i><span id="helperText">Checking…</span></span>
     </header>
+    <div class="livery" aria-hidden="true"></div>
 
     <main>
       <!-- One of these stages is shown at a time. -->
@@ -20,7 +22,7 @@
         <h1 id="tabTitle">—</h1>
         <button class="primary" id="syncBtn">Sync verses to this video</button>
         <p class="note">
-          One pass over the audio, then every word follows the video — pause, rewind and replay freely.
+          Keep the video playing. Each word lights up as it is recited, and you can pause or rewind freely.
         </p>
         <button class="link" id="liveBtn">It’s a live stream — listen instead</button>
       </section>
@@ -95,9 +97,18 @@
         </select>
       </label>
       <label class="set">
-        <span>Match the video’s colours</span>
-        <input type="checkbox" class="switch" id="ambient" checked />
+        <span>Colours</span>
+        <select id="theme" class="pick">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+          <option value="auto">Same as my device</option>
+          <option value="video">Match the video</option>
+        </select>
       </label>
+      <a class="give" href="https://ko-fi.com/alivzxc" target="_blank" rel="noopener noreferrer">
+        <span><b>Sadaqah Jariyah</b>Support Ayah Sync and keep it free</span><span>Give on Ko-fi</span>
+      </a>
+      <div class="more"><button id="howBtn">How it works</button><button id="letterBtn">A letter for you</button></div>
     </section>
 
     <script type="module" src="./popup.js"></script>

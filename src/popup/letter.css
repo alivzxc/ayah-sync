@@ -1,0 +1,71 @@
+/* The maker's letter. Paper and ink stay the same in light and dark. */
+@font-face { font-family: 'Letter'; src: url('/fonts/letter.woff2') format('woff2'); }
+@font-face { font-family: 'Letter Ur'; src: url('/fonts/letter-ur.woff2') format('woff2'); }
+@font-face { font-family: 'Letter Bn'; src: url('/fonts/letter-bn.woff2') format('woff2'); }
+.has-letter body { min-height: 590px; overflow: hidden; }
+.lt { --p: #fffdf6; --pen: #1b3a6b; --hand: 'Letter'; --size: 18.5px; --lh: 1.36;
+  position: fixed; inset: 0; z-index: 20; overflow: hidden; background: linear-gradient(#16382a, #07150e 78%); opacity: 0; transition: opacity .2s ease; color-scheme: light; }
+.lt.in { opacity: 1; } .lt.gone { opacity: 0; }
+.lt[data-lang='ur'] { --hand: 'Letter Ur', 'Letter'; --size: 18px; --lh: 2.05; }
+.lt[data-lang='bn'] { --hand: 'Letter Bn', 'Letter'; --size: 17px; --lh: 1.55; }
+
+/* The envelope: one glass pocket (path in letter.js), three cards behind it. */
+.lt-env { position: absolute; inset: 0; z-index: 0; cursor: pointer; }
+.lt-card { position: absolute; display: block; border-radius: 13px; box-shadow: 0 1px 2px rgb(0 0 0 / .25), 0 8px 18px rgb(0 0 0 / .28); }
+.lt-c3 { left: 176px; top: 226px; width: 116px; height: 140px; background: #6db7e8; transform: rotate(15deg); }
+.lt-c2 { left: 128px; top: 203px; width: 134px; height: 146px; transform: rotate(7deg); background: linear-gradient(#0a6638 0 0) 0 0 / 100% 74% no-repeat, linear-gradient(#e6c98f 0 0) 0 100% / 100% 24% no-repeat, #fffdf6; }
+.lt-c2 svg { position: absolute; right: 12px; top: 13px; width: 34px; }
+.lt-paper { left: 53px; top: 196px; width: 152px; height: 150px; background: var(--p); transform: rotate(-6deg); }
+.lt-from { position: absolute; inset: 0; padding: 14px 16px; color: #13241b; }
+.lt-from small { display: block; font: 550 13px/1.3 var(--ui); color: #8b9189; }
+.lt-from b { display: block; margin-top: 1px; font: 25px/1.2 'Letter'; color: var(--pen); }
+.lt-from span { display: block; font: 17px/1.3 var(--hand); color: var(--pen); }
+.lt[data-lang='ur'] .lt-from span { font-size: 15px; line-height: 1.9; }
+.lt-from svg { position: absolute; right: 14px; bottom: 13px; width: 32px; }
+.lt-pocket { position: absolute; left: 25px; top: 292px; width: 290px; height: 182px; }
+/* A shadow of its own: a filter on the pocket would switch off the glass blur. */
+.lt-pocket::before { content: ''; position: absolute; inset: 60px 14px -14px; border-radius: 30px; background: #000; opacity: .5; filter: blur(18px); clip-path: inset(120px -60px -60px); }
+.lt-pocket i, .lt-pocket svg { position: absolute; inset: 0; width: 290px; height: 182px; }
+.lt-pocket i { clip-path: path('M.75 22C.75 9 9 .75 20 .75Q23.5 .75 27 3L141.500 72.500Q146 75 150.500 72.300L262 3Q265.500 .75 269 .75C281 .75 289.250 9 289.250 22V160C289.250 173 281 181.250 268 181.250H22C9 181.250 .75 173 .75 160Z'); -webkit-backdrop-filter: blur(5px) saturate(1.2); backdrop-filter: blur(5px) saturate(1.2); background: linear-gradient(rgb(70 168 114 / .5), rgb(10 92 52 / .8)); }
+.lt.read .lt-c2, .lt.read .lt-c3, .lt.read .lt-pocket, .lt.read .lt-from { display: none; }
+.lt.read .lt-paper { inset: 14px; width: auto; height: auto; transform: none; }
+
+.lt-sheet { position: absolute; inset: 14px; z-index: 1; display: flex; flex-direction: column; color: var(--pen); opacity: 0; pointer-events: none; }
+.lt.read .lt-sheet { opacity: 1; pointer-events: auto; transition: opacity .2s; }
+.lt-top { display: flex; justify-content: space-between; align-items: center; padding: 10px 10px 0 14px; }
+.lt-top select { height: 30px; border: 0; border-radius: 8px; background: transparent; color: #4c5b52; font: 600 12.5px/1 var(--ui); padding: 0 4px; margin-left: -4px; cursor: pointer; }
+.lt-top select:hover, .lt-x:hover { background: #f3eee0; }
+.lt-x { width: 30px; height: 30px; border: 0; border-radius: 8px; background: none; display: grid; place-items: center; cursor: pointer; }
+.lt-x svg { width: 16px; height: 16px; fill: none; stroke: #4c5b52; stroke-width: 1.6; }
+.lt-body { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 22px 14px; font: var(--size)/var(--lh) var(--hand); outline: none; scrollbar-width: thin; scrollbar-color: #d8cfb8 transparent; }
+.lt-body p { margin: 0 0 .62em; }
+.lt-body .lt-sign { font-family: 'Letter'; font-size: 25px; line-height: 1.3; margin: -.1em 0 0; direction: ltr; }
+.lt[data-lang='ur'] .lt-sign { text-align: right; }
+.lt-writing span { opacity: 0; animation: lt-ink .3s ease-out forwards; }
+@keyframes lt-ink { from { opacity: 0; } to { opacity: 1; } }
+.lt-foot { display: flex; gap: 8px; padding: 12px 14px 14px; border-top: 1px solid #ebe4d1; }
+.lt-foot a, .lt-foot button { flex: 1; min-height: 40px; display: grid; place-items: center; text-align: center; padding: 4px 8px; border: 0; border-radius: 11px; font: 600 13.5px/1.35 var(--ui); text-decoration: none; cursor: pointer; }
+.lt-foot a { background: #0a6638; color: #fffdf6; } .lt-foot button { background: #f3eee0; color: #13241b; }
+.lt-foot a:hover, .lt-foot button:hover { filter: brightness(1.06); }
+.lt :is(a, select, .lt-x, .lt-news):focus-visible { outline: 2px solid #2f86c1; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .lt, .lt * { transition: none !important; } }
+
+/* How it works, and the two links at the foot of the popup. */
+.more { display: flex; justify-content: center; gap: 22px; margin-top: 13px; }
+.more button { border: 0; background: none; padding: 3px 0; font: 600 12.5px/1.3 var(--ui); color: var(--ink-2); cursor: pointer; }
+.more button:hover { color: var(--green); }
+.how { position: fixed; inset: 0; z-index: 9; background: var(--paper); padding: 14px 20px 20px; overflow-y: auto; }
+.how-back { display: flex; align-items: center; gap: 5px; height: 32px; margin-left: -8px; padding: 0 12px 0 8px; border: 0; border-radius: 9px; background: var(--paper-2); font: 600 13px/1 var(--ui); cursor: pointer; }
+.how-back svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.how h2 { margin: 18px 0 6px; font: 650 24px/1.15 var(--ui); letter-spacing: -.025em; }
+.how ol { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.how li { counter-increment: s; position: relative; padding: 13px 0 13px 34px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 13.5px; line-height: 1.45; }
+.how li:first-child { border-top: 0; }
+.how li::before { content: counter(s); position: absolute; left: 0; top: 11px; font: 650 19px/1.2 var(--ui); color: var(--green); }
+.how b { display: block; font-size: 14.5px; font-weight: 650; color: var(--ink); }
+.how p { margin: 4px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--paper-2); font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+
+/* Buttons ease in and out, and give a little when pressed. */
+.more button, .how-back, .primary, .give span:last-child, .lt-foot a, .lt-foot button, .lt-x, .wn-btn { transition: background-color .16s ease, color .16s ease, filter .16s ease, transform .22s cubic-bezier(.3, 1.4, .5, 1); }
+:is(.more button, .how-back, .primary, .lt-foot a, .lt-foot button, .lt-x, .wn-btn):active { transform: scale(.96); }
+@media (prefers-reduced-motion: reduce) { .more button, .how-back, .primary, .wn-btn { transition: none; } }

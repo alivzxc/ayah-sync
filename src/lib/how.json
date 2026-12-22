@@ -1,0 +1,6 @@
+[
+  ["You press Sync", "Ayah Sync checks whether this video has been synced before. If it has, the verses appear straight away."],
+  ["It listens", "If not, it listens on your own computer while the video plays. Keep it playing at normal speed."],
+  ["It finds the ayah", "A model trained on Quran recitation matches what it hears to the text of the Quran."],
+  ["Every word gets a time", "That is how the card stays in step when you pause, rewind or jump."]
+]

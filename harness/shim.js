@@ -47,6 +47,10 @@
       return view === 'helper' ? { ok: false } : { ok: true, model: 'openai/whisper-large-v3', device: 'cuda' };
     }
     if (msg.type === 'TL_HELLO') return window.__qlt.timeline ? { timeline: window.__qlt.timeline } : {};
+    if (msg.type === 'TR_GET') {
+      const all = await (await fetch(`/tr/${msg.lang}.json`)).json();
+      return { map: Object.fromEntries(msg.refs.map((r) => [r, (all.verses || all)[r]])) };
+    }
     return { ok: true };
   }
 

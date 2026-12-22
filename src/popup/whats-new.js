@@ -52,9 +52,9 @@
       const n = pending; pending = null; if (cfg.badge) cfg.badge.classList.remove('has-new');
       const w = el('div', 'wn');
       w.innerHTML = '<div class="wn-card" role="dialog" aria-label="What is new"><div class="wn-kick"></div><h3></h3><ul></ul><button class="wn-btn" type="button"></button></div>';
-      w.querySelector('.wn-kick').textContent = "What's new  ·  v" + cfg.version;
+      w.querySelector('.wn-kick').textContent = "What's new in " + cfg.version;
       w.querySelector('h3').textContent = n.title;
-      n.items.forEach(([t, d], i) => { const li = el('li'), ic = el('i'), box = el('div'), b = el('b'), sp = el('span'); ic.textContent = i + 1; b.textContent = t; sp.textContent = d; box.append(b, sp); li.append(ic, box); w.querySelector('ul').append(li); });
+      n.items.forEach(([t, d]) => { const li = el('li'), b = el('b'), sp = el('span'); b.textContent = t; sp.textContent = d; li.append(b, sp); w.querySelector('ul').append(li); });
       const btn = w.querySelector('.wn-btn'); btn.textContent = cfg.button; btn.onclick = close;
       w.addEventListener('click', e => { if (e.target === w) close(); });
       document.addEventListener('keydown', onKey, true);

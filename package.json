@@ -1,6 +1,6 @@
 {
   "name": "ayah-sync",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Follows Quran recitation videos word by word and shows the translation.",
   "type": "module",
   "scripts": {
@@ -10,6 +10,7 @@
     "fetch-tilawa": "node scripts/fetch-tilawa.mjs",
     "dev": "vite",
     "build": "vite build",
+    "build:store": "node scripts/build-store.mjs",
     "preview": "vite preview"
   },
   "devDependencies": {
